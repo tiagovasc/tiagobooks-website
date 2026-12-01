@@ -40,10 +40,10 @@ test('preview rendering never changes canonical editing state and saves are gate
   assert(html.includes("if(loadingLibrary||content&&content.hasAttribute('data-warm-preview'))return;"));
 });
 test('public preview is bounded, strips private data, preserves counts and reading order',()=>{
-  const books=Array.from({length:200},(_,i)=>({id:String(i),title:'Book '+i,read_status:i===99?'reading':'read',date_read:i===99?'':'2026-01-01',notes:'private',_sync_versions:{secret:true},description:'large'}));
+  const books=Array.from({length:200},(_,i)=>({id:String(i),title:'Book '+i,owned:i!==0,read_status:i===99?'reading':'read',date_read:i===99?'':'2026-01-01',notes:'private',_sync_versions:{secret:true},description:'large'}));
   const tbr={books:[{id:'t',sources:['online'],title:'TBR',notes:'private',sightings:[{visit_id:'v',photographed_at:'2026-01',local_photo:'private'}]}]};
-  const p=makeLibraryPreview(books,tbr,3);assert.equal(p.owned.total,200);assert.equal(p.owned.books.length,64);assert.equal(p.owned.books[0].id,'99');
-  assert.equal(p.owned.counts['2026-01'],199);assert(!JSON.stringify(p).includes('private'));assert(!JSON.stringify(p).includes('_sync_versions'));
+  const p=makeLibraryPreview(books,tbr,3);assert.equal(p.owned.total,199);assert.equal(p.owned.books.length,64);assert.equal(p.owned.books[0].id,'99');
+  assert.equal(p.owned.counts['2026-01'],198);assert(!JSON.stringify(p).includes('private'));assert(!JSON.stringify(p).includes('_sync_versions'));
   assert.equal(p.owned.facets.reading,1);assert.equal(p.owned.facets.read,199);
   assert.equal(p.totals.online,1);assert.equal(p.totals.instagram,0);
 });

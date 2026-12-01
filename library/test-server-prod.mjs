@@ -4,7 +4,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 
 // ---- an in-memory stand-in for the hosted storage table ----
-const seed=Array.from({length:40},(_,i)=>({id:String(i+1),title:'Book '+(i+1),rating:i%6}));
+const seed=Array.from({length:40},(_,i)=>({id:String(i+1),title:'Book '+(i+1),rating:i%6,owned:i%2===0}));
 Object.assign(seed[0],{acquisition_basis:'purchase_receipt',acquired_date:'2001-08-19',acquisition_events:[{date:'2001-08-19',shop:'Example shop'}],notes:'Purchased on 19 August',acquisition_source:'Receipt 19 August'});
 let row={id:'library',books:seed,revision:7};
 let storageDown=false, reads=0,conflictFavoriteOnce=false;
@@ -45,7 +45,7 @@ const save=(books,revision,cookie)=>fetch(base+'/save',{method:'POST',headers:{C
 
 test('public first-page preview is compact, private-field-free and revision validated',async()=>{
   const response=await fetch(base+'/api/library-preview');assert.equal(response.status,200);
-  const preview=await response.json();assert.equal(preview.schema,2);assert.equal(preview.revision,String(row.revision));assert.equal(preview.owned.total,row.books.length);
+  const preview=await response.json();assert.equal(preview.schema,2);assert.equal(preview.revision,String(row.revision));assert.equal(preview.owned.total,row.books.filter(b=>b.owned).length);
   assert(preview.owned.books.length<=64);assert(Object.values(preview.tbr).every(books=>books.length<=48));
   for(const book of preview.owned.books){assert.equal(book.notes,undefined);assert.equal(book.acquisition_source,undefined);assert.equal(book._sync_versions,undefined);}
   for(const books of Object.values(preview.tbr))for(const book of books)for(const sighting of book.sightings)assert.match(sighting.photographed_at,/^\d{4}-\d{2}$/);
