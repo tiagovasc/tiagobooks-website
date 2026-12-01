@@ -64,7 +64,8 @@ window.LibraryRevamp = (() => {
     $('browseColumns').hidden=s.view!=='table'||tbr()||matchMedia('(max-width:760px)').matches;
     if(tbr()){
       let chips=$('tbrBrowseChips');if(!chips){chips=document.createElement('div');chips.id='tbrBrowseChips';chips.className='browse-chips';$('tbrIntro').after(chips);chips.onclick=e=>{const b=e.target.closest('[data-browse-clear]');if(b)change({[b.dataset.browseClear]:'all'})};}
-      chips.innerHTML=extra.concat(s.source!=='all'?['source']:[],s.own!=='all'?['own']:[]).map(k=>`<button type="button" data-browse-clear="${k}">${escape(k==='rating'?'Five stars':s[k])} ×</button>`).join('');chips.hidden=!chips.innerHTML;
+      const showOwnershipChip=s.own==='not-owned'||(s.own==='owned'&&s.favorites);
+      chips.innerHTML=extra.concat(s.source!=='all'?['source']:[],showOwnershipChip?['own']:[]).map(k=>`<button type="button" data-browse-clear="${k}">${escape(k==='rating'?'Five stars':s[k])} ×</button>`).join('');chips.hidden=!chips.innerHTML;
     }
     if(!tbr()){
       const read=books.filter(b=>b.read_status==='read'),year=String(new Date().getFullYear());
