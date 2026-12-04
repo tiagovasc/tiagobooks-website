@@ -6,12 +6,14 @@
 html.layout-pending :is(body>main,body>.wrap,body>.notch,body>.section-tools,body>.date-rail){visibility:hidden}
 html.layout-pending.layout-waiting body::after{content:'Loading…';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font:14px/1.4 var(--font);color:var(--muted)}
 .library-sync-slot{display:flow-root;min-height:35px;font:12px/1.3 var(--font)}
-.paused-filters{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
-.paused-filters[hidden],body.tbr-mode #pausedFilters{display:none!important}
-.paused-filters button{position:relative;border:0;background:transparent;color:var(--muted);font:inherit;padding:8px 10px;cursor:pointer;white-space:nowrap}
-.paused-filters button[aria-pressed=true]{color:var(--ink)}
-.paused-filters button[aria-pressed=true]::after{content:'';position:absolute;left:10px;right:10px;bottom:2px;height:2px;background:var(--accent)}
-.paused-filters .n{margin-left:4px;font-size:11px;color:var(--muted)}
+.tab-filters{display:flex;align-items:center;gap:8px;height:52px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.tab-filters::-webkit-scrollbar{display:none}
+.tab-pills{display:flex;gap:6px;flex:none}
+.tab-pills button{border:0;border-radius:15px;background:var(--code-bg);color:var(--muted);font:400 13px/1.2 var(--font);min-height:30px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.tab-pills button:hover{color:var(--ink)}.tab-pills button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+.tab-pills .n{margin-left:4px;opacity:.65}
+.tab-filters :focus-visible{outline-offset:-3px}
+body.tbr-mode #results{display:none!important}
 .pause-plan{margin-top:8px}
 .unified-nav{display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:thin;padding:10px 0;font:500 13px/1.3 var(--font);white-space:nowrap;max-width:100%}
 .unified-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 12px;border-radius:999px;color:var(--muted);text-decoration:none}
@@ -563,12 +565,17 @@ dialog.drawer,dialog.drawer::backdrop{right:calc(100% - 100vw)}
 .library-tools #filtersBtn .i{display:none}.filter-word{font-size:13px}.library-tools #favoriteFilter span{font-size:13px}
 .library-tools .pill-select.icon-select{width:66px}.library-tools .pill-select.icon-select .lbl{display:inline}.library-tools .pill-select.icon-select>.i{display:none}
 .library-tools .spacer{display:none}.library-tools .n-row2{padding:4px 0}
-.library-summary{display:flex;flex-wrap:wrap;gap:7px;font-size:13px;color:var(--muted);margin:0 0 20px}.library-summary a{color:inherit;text-decoration:none}.library-summary a:hover{color:var(--accent)}
-.library-intro{display:none}.browse-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.browse-chips button{border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);padding:8px 12px}
+.library-intro{display:none}.tab-filters .browse-chips,.tab-filters .results{display:flex;flex:none;flex-wrap:nowrap;gap:8px;margin:0}.tab-filters .browse-chips button,.tab-filters .results button{display:inline-flex;align-items:center;gap:6px;min-height:30px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);padding:4px 12px;font:13px/1.2 var(--font);white-space:nowrap;cursor:pointer}
 #browseSheet{width:min(480px,calc(100vw - 32px));max-height:85dvh;margin:auto;padding:24px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;overflow:auto;overscroll-behavior:contain}
 #browseSheet::backdrop{background:#0009;backdrop-filter:blur(3px)}
 .browse-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.browse-heading h2{font-size:20px;margin:0}.browse-heading button{font-size:28px;background:none;border:0;color:inherit;width:44px;height:44px}
-#browseOptions{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+#browseOptions{display:grid;gap:24px}.browse-section h3{font:500 13px/1.3 var(--font);color:var(--muted);margin:0 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts .field{flex:1 1 160px}
+.opt{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:20px;background:transparent;color:var(--ink);font:14px/1.2 var(--font);cursor:pointer}
+.opt:hover{background:var(--code-bg)}.opt[aria-pressed=true]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 16%,transparent)}
+.opt svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}.opt .n{font-size:12px;color:var(--muted)}.opt-more{border-color:transparent;color:var(--accent)}
+#browseSheet #filtersPop .field:has(#ownFilter,#subjFilter),#browseSheet #filtersPop .pop-actions,#browseSheet #tbrFilterPanel{display:none!important}
+.public-library #browseOwner,.tbr-mode #browseOwner{display:none}
 #browseSheet .field{display:grid;gap:7px;font:13px var(--font)}
 #browseSheet select{width:100%;min-width:0;min-height:44px;padding:9px;background:var(--page);border:1px solid var(--line);border-radius:8px;color:var(--ink);font:14px var(--font)}
 #browseSheet details{margin-top:20px}#browseSheet summary{cursor:pointer;font-size:13px;padding:8px 0}
@@ -584,10 +591,7 @@ body .tile .t-author{margin-top:4px}body .tile .t-meta{justify-content:flex-star
 .tile .cv{margin-bottom:10px}.visitor-title{font-size:28px;line-height:1.2;margin:0 0 10px}.visitor-status{font-size:13px;line-height:1.8;color:var(--muted)}.visitor-status .off{display:none}
 .my-review{display:inline-flex;min-height:44px;align-items:center;color:var(--accent)}
 #tbrSources{display:none!important}.tbr-mode #statusSeg,.tbr-mode #statusNext{display:none!important}
-#tbrBrowseTabs{display:none;gap:3px;overflow:auto;scrollbar-width:none}.tbr-mode #tbrBrowseTabs{display:flex}
-#tbrBrowseTabs button{white-space:nowrap;color:var(--muted);background:none;border:0;min-height:44px;padding:8px}
-#tbrBrowseTabs button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px var(--brand)}
-body.tbr-mode #tbrMain{padding-bottom:24px}.tbr-intro{margin-bottom:18px!important}.tbr-intro h2{font-size:22px}.tbr-intro p{margin:5px 0}
+body.tbr-mode #tbrMain{padding-bottom:24px}
 :root[data-cover-size=large] .grid,:root[data-cover-size=large] .tbr-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(min-width:761px) and (max-width:1100px){body .grid,body .tbr-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.library-tools .n-row2{flex-wrap:wrap}.library-tools .statusbar{flex-basis:60%}}
 @media(max-width:760px){
@@ -606,7 +610,6 @@ body.tbr-mode #tbrMain{padding-bottom:24px}.tbr-intro{margin-bottom:18px!importa
  .library-tools #favoriteFilter,.library-tools .pill-select,.library-tools .browse-desktop{display:none!important}
  .library-tools #add{width:32px;min-width:32px;padding:5px}.library-tools #add .lbl{display:none}.library-tools #menuBtn{width:28px;min-width:28px}
  #main.wrap,body.tbr-mode #tbrMain{padding-top:calc(var(--notch-h) + 54px)}
- .library-summary{font-size:12px;gap:6px;margin-bottom:16px}.grid .gh{margin-bottom:16px}
  body .grid,body .tbr-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 12px}
  :root[data-cover-size=large] .grid,:root[data-cover-size=large] .tbr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  body .tile .t-title,body .tbr-copy h3{font-size:13px;line-height:1.35;min-height:0;height:auto;-webkit-line-clamp:2}
@@ -622,7 +625,7 @@ body.tbr-mode #tbrMain{padding-bottom:24px}.tbr-intro{margin-bottom:18px!importa
 #readingYears{display:flex;align-items:end;gap:6px;margin:0 0 22px;max-width:480px;overflow:auto;padding:3px}
 #readingYears a{display:flex;flex:1;min-width:18px;flex-direction:column;justify-content:end;text-align:center;color:var(--muted);text-decoration:none;font-size:11px}
 #readingYears a>span{display:block;min-height:3px;background:var(--accent);opacity:.5;border-radius:2px}#readingYears a:hover>span,#readingYears a[aria-current]>span{opacity:1}
-#readingYears small{font-size:11px;margin-top:4px}#summaryColumns{color:var(--accent);font:inherit;background:none;border:0;padding:0 6px;cursor:pointer}
+#readingYears small{font-size:11px;margin-top:4px}
 .collection-picker{display:block;margin-bottom:12px}.n-row2>.collection-picker{margin-bottom:0}
 .date-open,.date-up{display:none}
 #dateSheet{box-sizing:border-box;max-height:85dvh;width:min(480px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:24px;overflow:auto}
@@ -671,8 +674,6 @@ body.tbr-mode .library-tools #statusSeg{display:flex!important}
 .library-tools .pill-select.icon-select{width:40px;min-height:44px}
 .library-tools .pill-select.icon-select .lbl{display:none}
 .library-tools .pill-select.icon-select>.i{display:block}
-#tbrBrowseTabs{margin:0 0 18px}
-#summaryColumns{display:none}
 @media(min-width:761px){body .grid,body .tbr-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #tbrDialog{inset:0;margin:auto;width:min(620px,calc(100vw - 36px));height:fit-content;max-height:calc(100dvh - 48px);border-radius:22px;box-shadow:0 24px 80px #0005}
 #tbrDialog::backdrop{background:#0007;backdrop-filter:blur(5px)}
@@ -749,3 +750,51 @@ body.mobile-menu-open{overflow:hidden}
 @media(max-width:760px){.m-label{font-size:12px}.month-flow .tile::before{right:-12px}
  :root:not([data-cover-size=large]) .month-flow .tile:nth-of-type(3n)::before,:root[data-cover-size=large] .month-flow .tile:nth-of-type(2n)::before{right:0}}
 .month-flow .tile.m-end::before{right:0}
+
+/* One starting line for every section (4 Dec 2026): the same gap under the toolbar, then a 32px slot that holds a heading, a month name or nothing. */
+body #main.wrap,body.tbr-mode #tbrMain{padding-top:calc(var(--notch-h) + 24px)}
+#content>.group:first-child,#tbrContent>.tbr-section:first-child{margin-top:0}
+body .gh,body .has-timeline .gh{height:20px;margin:0 0 12px;align-items:center}
+body:is([data-tab=reading],[data-tab=next]) .gh>:not(.sr){visibility:hidden}
+#tbrFavoriteMessage:empty{display:none}
+#content>.lhead{height:32px;padding-bottom:0}#content>.lhead+.group{margin-top:0}
+.tbr-heading{height:20px;margin-bottom:12px}.tbr-heading h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tbr-heading br{display:none}.tbr-heading span{margin-left:8px}
+#tbrContent:has(>.tbr-section:first-child>.tbr-grid:first-child){padding-top:32px}
+#tbrContent:has(>.tbr-section:first-child>.tbr-list:first-child){padding-top:68px}#tbrContent:has(>.tbr-section:first-child>.tbr-heading+.tbr-list){padding-top:36px}
+@media(max-width:760px){#tbrContent:has(>.tbr-section:first-child>.tbr-list:first-child){padding-top:34px}#tbrContent:has(>.tbr-section:first-child>.tbr-heading+.tbr-list){padding-top:2px}}
+#browseSheet{padding-bottom:0}.browse-actions{bottom:0;padding:16px 0 24px;z-index:1}@media(max-width:760px){.browse-actions{padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
+
+/* Library menus (4 Dec 2026): large section names over a hairline, small filter chips below, both on the books' left edge. :root:root outranks the older toolbar rules. */
+:root:root .notch.library-tools{box-shadow:none;background:transparent;border-radius:0;padding:0 18px 0 var(--menu-pad,18px)}
+:root:root .library-tools .n-row2{padding:0;min-height:56px;border-bottom:1px solid var(--line)}
+:root:root .library-tools .statusbar{align-self:stretch;display:flex;border-radius:0}
+:root:root .library-tools #statusSeg{gap:26px;height:56px;align-items:stretch;margin:0;border-radius:0}
+:root:root .library-tools #statusSeg button{position:relative;padding:0;min-height:56px;border-radius:0;background:none!important;box-shadow:none!important;font:500 17px/1 var(--font);letter-spacing:-.01em;color:var(--muted)}
+:root:root .library-tools #statusSeg button:is(:hover,[aria-pressed=true]){color:var(--ink)}
+:root:root .library-tools #statusSeg button[aria-pressed=true]{font-weight:600}
+:root:root .library-tools #statusSeg button::after{display:none}
+:root:root .library-tools #statusSeg button[aria-pressed=true]::after{content:'';display:block;position:absolute;left:0;right:0;bottom:0;top:auto;width:auto;height:2px;border-radius:0;background:var(--brand)}
+:root:root .library-tools #statusSeg .n{display:none}
+:root:root .library-tools #statusSeg [aria-pressed=true] .n{display:inline;font:400 13px/1 var(--font);color:var(--muted);margin-left:6px}
+:root:root #statusNext{background:var(--page)}
+:root:root .library-tools .filter-word{display:none}
+@media(max-width:760px){
+ :root:root .notch.library-tools{padding:0 8px 0 var(--menu-pad,12px)}
+ :root:root .n-more-inner{position:relative}
+ :root:root .library-tools .n-row2{border-bottom:0;min-height:0;gap:6px 0}
+ :root:root .library-tools .statusbar{border-bottom:1px solid var(--line)}
+ :root:root .library-tools #statusSeg{gap:22px;height:48px}
+ :root:root .library-tools #statusSeg button{min-height:48px;font-size:16px}
+ :root:root .library-tools #statusSeg [aria-pressed=true] .n{display:none}
+ :root:root body .library-tools #favoriteFilter,:root:root .library-tools #filterCount{display:none!important}
+ :root:root .library-tools #filtersBtn{display:inline-flex;width:auto;min-width:0;flex:none;gap:8px;padding:0 8px 0 0;order:0;color:var(--ink);background:none}
+ :root:root .library-tools .filter-word{display:inline;font:500 15px/1 var(--font)}
+ :root:root .library-tools #viewSwitch{order:1}:root:root .library-tools .pill-select{order:2}:root:root .library-tools :is(#add,#menuBtn){order:3}
+ /* Beside the button: only what has been chosen, each removable with a tap. */
+ :root:root .tab-filters{position:absolute;left:88px;right:92px;bottom:0;height:44px}
+ :root:root:not(.public-library) .tab-filters{right:156px}
+ :root:root .tab-pills button[aria-pressed=false]{display:none}
+ :root:root .tab-pills button[aria-pressed=true]::after{content:'×';margin-left:8px}
+}
+/* Sort lives only in the toolbar now, so tablets need its icon too. */
+@media(min-width:761px) and (max-width:1000px){:root:root body:not(.tbr-mode) #sortLabel,:root:root body.tbr-mode #tbrSortLabel{display:inline-grid!important}}

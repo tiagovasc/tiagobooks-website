@@ -34,3 +34,40 @@ test('a failed visitor library load keeps a retry path and never suggests adding
  assert.match(content.innerHTML,/did not load/);assert.doesNotMatch(content.innerHTML,/Add a book|Your library is empty/);
  assert.equal(elements.empty.hidden,true);assert.equal(ready,1);elements.retryLoad.click();assert.equal(retried,1);assert.match(content.innerHTML,/Loading the library/);
 });
+const {pillsFor,cleared,within}=context.window.LibraryRevamp;
+const base={topic:'all',format:'all',rating:'all',own:'all',subject:'all',enrich:'all',show:'all',year:'',favorites:false,pauseFilter:'all'};
+test('every section offers only filters that split its books',()=>{
+ const books=[{read_status:'read',rating:5,format:'Paperback',tags:['Unfinished']},{read_status:'read',rating:3,format:'Audiobook',favorite:true,tags:[]}];
+ const keys=(tab,list,s=base)=>Array.from(pillsFor(tab,s,list),p=>p.key);
+ assert.deepEqual(keys('read',books),['favorites','five','audio','unfinished']);
+ assert.deepEqual(keys('reading',[{owned:true},{owned:false}]),['owned','notOwned']);
+ assert.deepEqual(keys('reading',[{owned:true},{owned:true}]),[]);
+ assert.deepEqual(keys('reading',[{owned:true}],{...base,own:'owned'}),['owned'],'an active filter stays visible');
+ assert.deepEqual(keys('paused',[{pause_plan:'return'},{pause_plan:'unfinished'}]),['later','shelved']);
+ assert.equal(pillsFor('tbr',{...base,source:'online'},[]).find(p=>p.on).key,'online');
+});
+test('leaving a section clears its filters but keeps the view, sort and cover size',()=>{
+ const s={...base,view:'list',sort:'title',size:'large',status:'read',year:'2026',show:'unfinished',favorites:true,topic:'art'};
+ assert.deepEqual({...cleared(s)},{...base,view:'list',sort:'title',size:'large',status:'read'});
+ assert.equal(cleared(s,true).topic,'art');
+});
+test('read, unread and unfinished filters use reading status and the visible Unfinished mark',()=>{
+ assert.equal(matches({read_status:'unread'},{...base,show:'unread'}),true);assert.equal(matches({read_status:'next'},{...base,show:'unread'}),false);
+ assert.equal(matches({read_status:'read',unfinished:true},{...base,show:'unfinished'}),true);assert.equal(matches({read_status:'read',tags:[]},{...base,show:'unfinished'}),false);
+});
+test('panel choices count only books the row under the tabs still shows',()=>{
+ const books=[{read_status:'read',tags:['Art'],favorite:true},{read_status:'unread',tags:[]}];
+ assert.equal(within(books,{...base,show:'unread'},'topic').length,1);assert.equal(within(books,{...base,favorites:true},'topic')[0],books[0]);
+ assert.equal(within(books,{...base,topic:'art'},'topic').length,2);
+});
+test('the filter panel stays open to clicks and the menu-closing handler ignores it',()=>{
+ const html=readFileSync(new URL('../library/index.html',import.meta.url),'utf8');
+ assert.match(html,/closest\("#menuBtn,#filtersBtn,#columnsBtn,#browseSheet"\)/);
+ assert.doesNotMatch(source,/librarySummary|More filters/);
+});
+test('phones keep section filters behind the Filter button and list only chosen ones',()=>{
+ const css=readFileSync(new URL('../public/unified.css',import.meta.url),'utf8'),html=readFileSync(new URL('../library/index.html',import.meta.url),'utf8');
+ const phone=css.slice(css.lastIndexOf('@media(max-width:760px)'));
+ assert.match(phone,/\.tab-pills button\[aria-pressed=false\]\{display:none\}/);assert.match(phone,/\.filter-word\{display:inline/);
+ assert.match(html,/id="filtersBtn"[^]*?<span class="filter-word">Filter<\/span>/);assert.match(source,/section\('Show',quick\(s,books,tab\)\)/);
+});

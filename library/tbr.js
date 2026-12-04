@@ -78,15 +78,12 @@ if(typeof document!=='undefined')init();
 function init(){
   const $=id=>document.getElementById(id), body=document.body, search=$('search');
   const status=$('statusSeg'),bar=status.parentElement;
-  bar.insertAdjacentHTML('beforeend','<div id="tbrBrowseTabs" role="group" aria-label="To read collection"><button type="button" data-tbr-tab="all">All</button><button type="button" data-tbr-tab="favorites">Favourites</button><button type="button" data-tbr-tab="owned">Already owned</button></div>');
   $('notchMore').querySelector('.n-more-inner').insertAdjacentHTML('beforeend','<div id="tbrSources"><nav class="seg" id="tbrSourceTabs" aria-label="TBR source">'+['all','instagram','bookshops','online'].map(k=>`<button type="button" data-source="${k}" aria-pressed="${k==='all'}">${SOURCE_VIEWS[k]}</button>`).join('')+'</nav><select id="tbrSourceMobile" aria-label="TBR source">'+['all','instagram','bookshops','online'].map(k=>`<option value="${k}" ${k==='all'?'selected':''}>${SOURCE_VIEWS[k]}</option>`).join('')+'</select></div>');
   $('filtersPop').insertAdjacentHTML('beforeend','<div id="tbrFilterPanel"><label class="field"><span>Ownership</span><select id="tbrOwnership" aria-label="Filter TBR by ownership"><option value="all">All books</option><option value="owned">Owned</option><option value="not-owned">Not owned</option></select></label><div class="pop-actions"><button class="linkbtn" type="button" data-tbr-clear>Clear filters</button></div></div>');
   $('sort').closest('label').id='sortLabel';
   $('sortLabel').insertAdjacentHTML('afterend','<label id="tbrSortLabel" class="pill-select icon-select" title="Sort"><svg class="i" aria-hidden="true"><use href="#i-sort"/></svg><span class="lbl">Sort</span><select id="tbrSort" aria-label="Sort TBR books"><option value="recent">Newest photos</option><option value="oldest">Oldest photos</option><option value="title">Title</option><option value="author">Author</option></select></label>');
-  $('main').insertAdjacentHTML('afterend','<main class="wrap" id="tbrMain" hidden><div id="tbrIntro"></div><p id="tbrFavoriteMessage" role="status"></p><div id="tbrFilters" class="tbr-toolbar"></div><div id="tbrContent" aria-live="polite"></div></main><dialog id="tbrDialog" aria-labelledby="tbrDetailTitle"><div class="tbr-dialog-head"><span>TBR · Book shops</span><button type="button" class="tbr-close" aria-label="Close book details">×</button></div><div class="tbr-detail" id="tbrDetail"></div></dialog>');
+  $('main').insertAdjacentHTML('afterend','<main class="wrap" id="tbrMain" hidden><h2 class="sr">To be read</h2><p id="tbrFavoriteMessage" role="status"></p><div id="tbrFilters" class="tbr-toolbar"></div><div id="tbrContent" aria-live="polite"></div></main><dialog id="tbrDialog" aria-labelledby="tbrDetailTitle"><div class="tbr-dialog-head"><span>TBR · Book shops</span><button type="button" class="tbr-close" aria-label="Close book details">×</button></div><div class="tbr-detail" id="tbrDetail"></div></dialog>');
   $('tbrDialog').querySelector('.tbr-dialog-head').insertAdjacentHTML('afterbegin','<button type="button" id="tbrPrev" aria-label="Previous book">←</button><button type="button" id="tbrNext" aria-label="Next book">→</button>');
-  // Keep TBR in the shared reading-status navigation; its own facets belong with its content.
-  $('tbrIntro').after($('tbrBrowseTabs'));
   $('tbrPrev').onclick=()=>stepTbr(-1);$('tbrNext').onclick=()=>stepTbr(1);
   function stepTbr(delta,id){const list=filtered(),at=list.findIndex(b=>id?(b.library_id===id||b.book_id===id):b.id===openId);if(at>=0&&list[at+delta])openBook(list[at+delta].id);}
   let moreObserver=null,openId=null,pagingList=[];
@@ -156,6 +153,17 @@ function init(){
   function place(b){if(source!=='bookshops')return `<span class="tbr-place">${escape(source==='all'?sourceLabel(b):SOURCES[source])}${discoveryDateHTML(b,source)}</span>`;const s=b.sightings[0];return `<span class="tbr-place" title="${escape(placeLabel(s))}"><span class="tbr-city">${escape(s.city)}</span><span class="tbr-shop">${escape(s.bookshop)}</span><span class="tbr-date"><time datetime="${escape(s.photographed_at.slice(0,7))}">${date(s.photographed_at)}</time>${b.sightings.length>1?` · ${b.sightings.length} photos`:''}</span></span>`;}
   function card(b){return `<div role="button" tabindex="0" class="tbr-book ${favoriteIds.has(b.id)?'is-favorite':''}" data-tbr-id="${escape(b.id)}" data-tbr-month="${discoveryMonth(b,source)}" title="${escape(b.title)}" aria-label="${escape(b.title+' by '+(b.author||'uncredited')+'. '+(source==='bookshops'?placeLabel(b.sightings[0]):source==='all'?sourceLabel(b):SOURCES[source]))}">${cover(b)}${favorite(b)}<span class="tbr-copy"><h3 title="${escape(b.title)}">${escape(b.title)}</h3><span class="tbr-author">${escape(b.author||'Author not identified')}</span></span>${place(b)}</div>`;}
   function filtered(){return filterCatalogue((books||[]).filter(b=>(!window.LibraryRevamp||window.LibraryRevamp.matches(b,{topic,format,rating}))&& (ownership==='all'||(ownership==='owned')===ownedIds.has(b.id))),{source,query:search.value,city,shop,sort,favoritesOnly:!!window.FAVORITES_ONLY,favoriteIds});}
+  // Books each filter would show with the current search, before any of them is chosen.
+  function filterCounts(){
+    const found=k=>filterCatalogue((books||[]).filter(b=>!window.LibraryRevamp||window.LibraryRevamp.matches(b,{topic,format,rating})),{source:k,query:search.value,sort:'title'});
+    const every=found('all');
+    return {all:every.length,bookshops:found('bookshops').length,online:found('online').length,instagram:found('instagram').length,favorites:every.filter(b=>favoriteIds.has(b.id)).length,owned:every.filter(b=>ownedIds.has(b.id)).length};
+  }
+  function places(){
+    if(source!=='bookshops')return null;
+    const all=sourceBooks(books||[],source).flatMap(b=>b.sightings),list=xs=>[...new Set(xs)].sort();
+    return {cities:list(all.map(s=>s.city)),shops:list(all.filter(s=>!city||s.city===city).map(s=>s.bookshop))};
+  }
   function sorting(){return sortOptions(source).map(([value,label])=>`<option value="${value}">${label}</option>`).join('');}
   function syncTimeline(list){
     window.setDiscoveryTimeline?.({active:true,chronological:['recent','oldest'].includes(sort),entries:list.map(b=>({id:b.id,month:discoveryMonth(b,source)})),jump(month){
@@ -171,11 +179,8 @@ function init(){
     $('tbrContent').inert=false;$('tbrContent').removeAttribute('data-warm-preview');
     const warm=!books&&window.LibraryWarm?.read(),list=filtered(),collection=books?sourceBooks(books,source):(warm?.tbr[source]||[]);pagingList=list;
     syncTimeline(list);
-    const total=books?list.length:warm?.totals[source];
-    $('tbrIntro').innerHTML=`<div class="tbr-intro"><div><p class="tbr-eyebrow">To be read</p><h2>${SOURCE_VIEWS[source]}</h2><p>${source==='all'?'Interesting books I’ve saved over the years.':source==='bookshops'?'Books that caught my eye on bookshop visits, starting with the most recent photos.':source==='online'?'Books I found online and saved to explore.':'Books discovered on Instagram and saved to explore.'}</p></div>${total!==undefined?`<span class="tbr-count">${number(total)} ${total===1?'book':'books'}${books&&list.length!==collection.length?' of '+number(collection.length):''}</span>`:''}</div>`;
     $('tbrSort').innerHTML=sorting();$('tbrSort').value=sort;$('tbrSortLabel').classList.toggle('is-active',sort!=='recent');
     $('tbrOwnership').value=ownership;
-    $('tbrBrowseTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tbrTab===(window.FAVORITES_ONLY?'favorites':ownership==='owned'?'owned':'all'))));
     const activeFilters=Number(ownership!=='all')+Number(!!city)+Number(!!shop);
     $('filtersBtn').classList.toggle('is-active',!!activeFilters);$('filtersBtn').setAttribute('aria-label',activeFilters?'Filters, '+activeFilters+' active':'Filters');$('filterCount').textContent=activeFilters;$('filterCount').hidden=!activeFilters;
     const filter=$('tbrFilters');filter.innerHTML='';
@@ -268,9 +273,15 @@ function init(){
   }
   status.addEventListener('click',e=>{if(active&&e.target.closest('[data-status]'))enter(false,source);},true);
   document.addEventListener('click',e=>{
-    const tabChoice=e.target.closest('[data-tbr-tab]');if(tabChoice){ownership=tabChoice.dataset.tbrTab==='owned'?'owned':'all';window.setFavoritesFilter(tabChoice.dataset.tbrTab==='favorites');render();return;}
     const heart=e.target.closest('[data-tbr-favorite]');if(heart){e.preventDefault();setFavorite(heart.dataset.tbrFavorite);return;}
-    const collection=e.target.closest('[data-collection]');if(collection){enter(collection.dataset.collection==='tbr',source);return;}
+    const collection=e.target.closest('[data-collection]');if(collection){
+      const on=collection.dataset.collection==='tbr';
+      // Filters belong to one section, so choosing TBR in the menu always opens all of it.
+      if(on){topic=format=rating=ownership='all';window.FAVORITES_ONLY=false;}
+      enter(on,on?'all':source);
+      if(on)window.setFavoritesFilter(false);
+      return;
+    }
     const tab=e.target.closest('[data-source]');if(tab){sources(tab.dataset.source);address();render();load();return;}
     if(!active)return;
     const b=e.target.closest('[data-tbr-id]');if(b){if(!b.matches('.tbr-book')||window.opensBook(e,b))openBook(b.dataset.tbrId);return;}
@@ -366,10 +377,10 @@ function init(){
     restoringAddress=false;if(early)address();
   }
   window.TBRBrowse={
-    step:stepTbr,neighbors:id=>{const list=filtered(),at=list.findIndex(b=>b.library_id===id||b.book_id===id);return {prev:at>0,next:at>=0&&at<list.length-1};},enter:on=>enter(on),books:()=>books||[],count:()=>filtered().length,
+    step:stepTbr,neighbors:id=>{const list=filtered(),at=list.findIndex(b=>b.library_id===id||b.book_id===id);return {prev:at>0,next:at>=0&&at<list.length-1};},enter:on=>enter(on),books:()=>books||[],filterCounts,places,count:()=>filtered().length,
     state:()=>({view,sort,source,topic,format,rating,size,own:ownership,city,shop,favorites:!!window.FAVORITES_ONLY}),
     clear:()=>{topic=format=rating=ownership='all';city=shop='';search.value='';sources('all');window.setFavoritesFilter(false);render();},
-    set:patch=>{if(patch.view)views(patch.view);if(patch.sort)sort=patch.sort;if(patch.topic)topic=patch.topic;if(patch.format)format=patch.format;if(patch.rating)rating=patch.rating;if(patch.size)size=patch.size;if(patch.source)sources(patch.source);if(patch.own)ownership=patch.own;if(patch.favorites!==undefined)window.setFavoritesFilter(patch.favorites);limit=0;render();}
+    set:patch=>{if(patch.view)views(patch.view);if(patch.sort)sort=patch.sort;if(patch.topic)topic=patch.topic;if(patch.format)format=patch.format;if(patch.rating)rating=patch.rating;if(patch.size)size=patch.size;if(patch.source)sources(patch.source);if(patch.own)ownership=patch.own;if(patch.city!==undefined){city=patch.city;shop='';}if(patch.shop!==undefined)shop=patch.shop;if(patch.favorites!==undefined)window.setFavoritesFilter(patch.favorites);limit=0;render();}
   };
   $('tbrFilterPanel').insertAdjacentHTML('afterbegin','<label class="field"><span>Source</span><select id="browseSource">'+Object.entries(SOURCE_VIEWS).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')+'</select></label>');
   $('browseSource').addEventListener('change',e=>{sources(e.target.value);render();});

@@ -624,7 +624,7 @@ span.favorite{cursor:default}
           <button type="button" data-view="list" aria-pressed="false" title="List view. Click for table" aria-label="List view. Click to switch to table"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></button>
           <button type="button" data-view="table" aria-pressed="false" title="Table view. Click for covers" aria-label="Table view. Click to switch to covers"><svg class="i" aria-hidden="true"><use href="#i-table"/></svg></button>
         </div>
-        <button class="nbtn icon-btn" id="filtersBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="filtersPop" aria-label="Filters" title="Filters"><svg class="i" aria-hidden="true"><use href="#i-filter"/></svg><span class="badge" id="filterCount" hidden></span></button>
+        <button class="nbtn icon-btn" id="filtersBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="filtersPop" aria-label="Filters" title="Filters"><svg class="i" aria-hidden="true"><use href="#i-filter"/></svg><span class="filter-word">Filter</span><span class="badge" id="filterCount" hidden></span></button>
         <label class="pill-select icon-select" title="Sort"><svg class="i" aria-hidden="true"><use href="#i-sort"/></svg><span class="lbl">Sort</span>
           <select id="sort" aria-label="Sort books">
             <option value="dateread">Date read, newest</option>
@@ -643,6 +643,7 @@ span.favorite{cursor:default}
         <button class="nbtn primary" id="add" type="button" aria-label="Add book"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span class="lbl">Add book</span></button>
         <button class="round" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menuPop" aria-label="Library menu and saving"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg><span class="save-dot" id="dot"></span></button>
       </div>
+      <div class="tab-filters" id="tabFilters"><div class="tab-pills" id="tabPills" role="group" aria-label="Filter this section"></div><div class="browse-chips" id="browseChips" hidden></div><div class="results" id="results" hidden></div></div>
     </div>
   </div>
 
@@ -696,7 +697,6 @@ span.favorite{cursor:default}
 <main class="wrap" id="main" tabindex="-1">
   <p class="library-intro">Books I own.</p>
   <noscript><div class="empty-state"><h2>JavaScript is needed</h2><p>This library loads its books in the browser. Turn on JavaScript to browse it.</p></div></noscript>
-  <div class="results" id="results" hidden></div>
   <div id="content" aria-busy="true"><div class="boot-grid" role="status" aria-label="Loading the library"><span class="boot-card"></span><span class="boot-card"></span><span class="boot-card"></span><span class="boot-card"></span><span class="boot-card"></span><span class="boot-card"></span><span class="boot-card"></span><span class="boot-card"></span><span class="boot-card"></span><span class="boot-card"></span><span class="boot-card"></span><span class="boot-card"></span></div></div>
   <div class="empty-state" id="empty" hidden>
     <h2 id="emptyTitle">No books match</h2>
@@ -993,25 +993,31 @@ var SEED = [];
   function searchTerms(){ var q=fold(($("search").value||"").trim()); return q?q.split(/\s+/):[]; }
   function haystack(b){ return fold([b.title,b.subtitle,b.author,b.additional_authors,b.subject,b.notes,(b.tags||[]).join(" "),b.publisher,b.isbn13,b.publication_year||""].join(" ")); }
   function needsReview(b){ return b.enriched && (b.enrich_status==="no_match" || !b.cover || b.enrich_confidence==="low" || b.enrich_confidence==="medium"); }
-  function passes(b,terms){
-    if(window.LibraryRevamp&&!window.LibraryRevamp.matches(b,ui))return false;
-    if(ui.enrich==="yes" && !b.enriched) return false;
-    if(ui.enrich==="no" && b.enriched) return false;
-    if(ui.enrich==="review" && !needsReview(b)) return false;
-    if(ui.own==="owned" && !b.owned) return false;
-    if(ui.own==="not" && b.owned) return false;
-    if(ui.subject!=="all"){ var sj=b.subject||"(none)"; if(sj!==ui.subject) return false; }
+  // f is the filter state to test against; menu and filter counts pass one with some choices cleared.
+  function passes(b,terms,f){
+    f=f||ui;
+    if(window.LibraryRevamp&&!window.LibraryRevamp.matches(b,f))return false;
+    if(f.enrich==="yes" && !b.enriched) return false;
+    if(f.enrich==="no" && b.enriched) return false;
+    if(f.enrich==="review" && !needsReview(b)) return false;
+    if(f.own==="owned" && !b.owned) return false;
+    if(f.own==="not" && b.owned) return false;
+    if(f.subject!=="all"){ var sj=b.subject||"(none)"; if(sj!==f.subject) return false; }
     if(terms.length){ var h=haystack(b); for(var i=0;i<terms.length;i++){ if(h.indexOf(terms[i])<0) return false; } }
     return true;
   }
   function emptyFacets(){ var f={all:0,favorites:0}; STATUSES.forEach(function(s){f[s]=0;}); return f; }
-  function computeFacets(){ var t=searchTerms(), f=emptyFacets(); state.books.forEach(function(b){ if(passes(b,t)&&(!ui.favorites||b.favorite)){ if(b.owned)f.all++; if(b.favorite)f.favorites++; f[b.read_status]=(f[b.read_status]||0)+1; } }); facets=f; }
+  // Menu counts follow the search only: filters belong to one section and are cleared on leaving it.
+  function menuState(){return window.LibraryRevamp?window.LibraryRevamp.cleared(ui):ui;}
+  function inTab(b){return ui.status==="all"?!!b.owned:b.read_status===ui.status;}
+  function tabBooks(){var t=searchTerms(),f=window.LibraryRevamp.cleared(ui,true);return state.books.filter(function(b){return inTab(b)&&passes(b,t,f);});}
+  function computeFacets(){ var t=searchTerms(), f=emptyFacets(), m=menuState(); state.books.forEach(function(b){ if(passes(b,t,m)){ if(b.owned)f.all++; if(b.favorite)f.favorites++; f[b.read_status]=(f[b.read_status]||0)+1; } }); facets=f; }
   function getView(){
-    var t=searchTerms(), f=emptyFacets(), list=[];
+    var t=searchTerms(), f=emptyFacets(), list=[], m=menuState();
     state.books.forEach(function(b){
-      if(!passes(b,t)||ui.favorites&&!b.favorite) return;
+      if(!passes(b,t,m)) return;
       if(b.owned)f.all++; if(b.favorite)f.favorites++; f[b.read_status]=(f[b.read_status]||0)+1;
-      if(ui.status==="all" ? !b.owned : b.read_status!==ui.status) return;
+      if(!inTab(b)||!passes(b,[])||ui.favorites&&!b.favorite) return;
       if(ui.status==='paused'&&ui.pauseFilter!=='all'&&b.pause_plan!==ui.pauseFilter)return;
       list.push(b);
     });
@@ -1366,16 +1372,10 @@ var SEED = [];
     });
     $("statusSeg").innerHTML=h;
     requestAnimationFrame(updateStatusScroll);
-    renderPausedFilters();
+    document.body.dataset.tab=inTbr?'tbr':ui.status;
     document.querySelector('.library-intro').textContent={all:'Books I own.',read:'Books I’ve read.',reading:'Books I’m reading right now.',next:'Books I plan to read next.',unread:'Books I own but haven’t read.',paused:'Books I started reading but have paused for now.'}[ui.status]||'Books I own.';
   }
   var PAUSE_LABELS={'return':'For later','unfinished':'Shelved'};
-  function renderPausedFilters(){
-    var row=$('pausedFilters');if(!row){row=document.createElement('div');row.id='pausedFilters';row.className='paused-filters';row.setAttribute('role','group');row.setAttribute('aria-label','Paused books');$('notchMore').querySelector('.n-more-inner').appendChild(row);row.addEventListener('click',function(e){var b=e.target.closest('[data-pause-filter]');if(!b)return;ui.pauseFilter=b.dataset.pauseFilter;renderView(false);window.dispatchEvent(new Event('resize'));});}
-    row.hidden=ui.status!=='paused'||document.body.classList.contains('tbr-mode');if(row.hidden)return;
-    var counts={all:0,'return':0,'unfinished':0},terms=searchTerms();state.books.forEach(function(b){if(b.read_status!=='paused'||!passes(b,terms)||ui.favorites&&!b.favorite)return;counts.all++;if(PAUSE_LABELS[b.pause_plan])counts[b.pause_plan]++;});
-    row.innerHTML=[['all','All'],['return','For later'],['unfinished','Shelved']].map(function(pair){return '<button type="button" data-pause-filter="'+pair[0]+'" aria-pressed="'+(ui.pauseFilter===pair[0])+'">'+pair[1]+' <span class="n">'+fmtN(counts[pair[0]])+'</span></button>';}).join('');
-  }
   function refreshCounts(){ computeFacets(); renderStatusSeg(); buildOwnFilter(); }
   function activeFilters(){ return (ui.own!=="all"?1:0)+(ui.subject!=="all"?1:0)+(ui.enrich!=="all"?1:0)+(ui.favorites?1:0); }
   function defaultSort(){return ui.status==='unread'?'acquired':'dateread';}
@@ -1386,16 +1386,14 @@ var SEED = [];
     var dot=sortLabel.querySelector('.sort-active-dot');if(!dot){dot=document.createElement('span');dot.className='sort-active-dot';dot.setAttribute('aria-hidden','true');sortLabel.prepend(dot);}dot.hidden=!custom;
     $('filtersBtn').classList.toggle('is-active',!!fc);$('filtersBtn').setAttribute('aria-label',fc?'Filters, '+fc+' active':'Filters');
     badge.hidden=!fc;badge.textContent=String(fc);
-    if(!q&&!fc&&!custom){el.hidden=true;el.innerHTML='';return;}
+    if(!q&&!custom&&ui.subject==='all'&&ui.enrich==='all'){el.hidden=true;el.innerHTML='';return;}
     var chips=[];
     function chip(key,label,action){return '<button type="button" class="active-chip" data-clear="'+key+'" aria-label="'+esc(action)+'" title="'+esc(action)+'"><span class="chip-text">'+esc(label)+'</span><span class="chip-x" aria-hidden="true">×</span></button>';}
-    if(ui.favorites)chips.push(chip('favorites','Favorites','Show all books in this section'));
     if(custom)chips.push(chip('sort','Sort: '+sort.options[sort.selectedIndex].text,'Reset sorting to '+(ui.status==='unread'?'recently acquired':'date read, newest')));
     if(q)chips.push(chip('search','Search: '+q,'Clear search'));
-    if(ui.own!=='all')chips.push(chip('own',ui.own==='owned'?'Owned books':'Not owned','Remove ownership filter'));
     if(ui.subject!=='all')chips.push(chip('subject','Subject: '+ui.subject,'Remove subject filter'));
     if(ui.enrich!=='all')chips.push(chip('enrich','Metadata: '+$('enrichFilter').options[$('enrichFilter').selectedIndex].text,'Remove metadata filter'));
-    el.innerHTML='<span><b>'+countBooks(view.list.length)+'</b></span>'+chips.join('')+(chips.length>1?'<button type="button" data-clear="all">Reset sort &amp; filters</button>':'');el.hidden=false;
+    el.innerHTML=chips.join('')+(chips.length>1?'<button type="button" data-clear="all">Reset sort &amp; filters</button>':'');el.hidden=false;
   }
   function renderEmpty(){
     if(ui.favorites&&!$('search').value.trim()&&activeFilters()===1){
@@ -1516,6 +1514,9 @@ var SEED = [];
     var bounds=notch.getBoundingClientRect(), left=innerWidth>760?Math.max(222,bounds.left+18):16, right=bounds.right-18;
     setNotchMetric("--books-left",left+"px");
     setNotchMetric("--books-width",Math.max(0,right-left)+"px");
+    // The menus share the books' left edge at every width.
+    var books=$(document.body.classList.contains("tbr-mode")&&$("tbrMain")?"tbrMain":"main").getBoundingClientRect();
+    if(books.width)setNotchMetric("--menu-pad",Math.max(8,Math.round(books.left-bounds.left))+"px");
   }
 
   // ---------- toast (drops from the notch) ----------
@@ -1813,7 +1814,7 @@ var SEED = [];
   $('statusNext').addEventListener('click',function(){$('statusSeg').scrollBy({left:Math.max(160,$('statusSeg').clientWidth*.75),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
   $('statusSeg').addEventListener('scroll',updateStatusScroll,{passive:true});
   window.addEventListener('resize',updateStatusScroll);
-  $("statusSeg").addEventListener("click",function(e){ var b=e.target.closest("button[data-status]"); if(!b) return; var previous=ui.status;ui.status=b.getAttribute("data-status");if(ui.status==="unread"&&previous!=="unread")ui.sort="acquired";else if(previous==="unread"&&acquisitionSort())ui.sort="dateread";$("sort").value=ui.sort;saveUI();renderView(false); });
+  $("statusSeg").addEventListener("click",function(e){ var b=e.target.closest("button[data-status]"); if(!b) return; var previous=ui.status;ui.status=b.getAttribute("data-status");if(window.LibraryRevamp){Object.assign(ui,window.LibraryRevamp.cleared(ui));window.FAVORITES_ONLY=false;buildFilters();}if(ui.status==="unread"&&previous!=="unread")ui.sort="acquired";else if(previous==="unread"&&acquisitionSort())ui.sort="dateread";$("sort").value=ui.sort;saveUI();renderView(false); });
   $("sort").addEventListener("change",function(){ ui.sort=this.value; saveUI(); renderView(false); });
   $("ownFilter").addEventListener("change",function(){ ui.own=this.value; renderView(false); });
   $("subjFilter").addEventListener("change",function(){ ui.subject=this.value; renderView(false); });
@@ -1837,7 +1838,7 @@ var SEED = [];
   $("menuBtn").addEventListener("click",function(){ togglePop("menuBtn","menuPop"); });
   $("filtersBtn").addEventListener("click",function(){ togglePop("filtersBtn","filtersPop"); });
   $("columnsBtn").addEventListener("click",function(){ togglePop("columnsBtn","columnsPop"); });
-  document.addEventListener("click",function(e){ if(!anyPopOpen()) return; if(e.target.closest(".pop")||e.target.closest("#menuBtn,#filtersBtn,#columnsBtn")) return; closePops(); });
+  document.addEventListener("click",function(e){ if(!anyPopOpen()) return; if(e.target.closest(".pop")||e.target.closest("#menuBtn,#filtersBtn,#columnsBtn,#browseSheet")) return; closePops(); });
   $('appearanceBtn').addEventListener('click',function(){var dark=ui.theme==='dark'||(ui.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);ui.theme=dark?'light':'dark';saveUI();applyTheme();});
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){if(ui.theme==='auto')applyTheme();});
   $("themeSwitch").addEventListener("click",function(e){ var b=e.target.closest("button[data-theme]"); if(!b) return; ui.theme=b.getAttribute("data-theme"); saveUI(); applyTheme(); });
@@ -1978,7 +1979,7 @@ var SEED = [];
   }
   function showWarmLibrary(){
     var data=window.LibraryWarm&&window.LibraryWarm.read();
-    if(['topic','format','rating','own','subject','enrich'].some(function(k){return ui[k]&&ui[k]!=='all';})||ui.year)return;
+    if(['topic','format','rating','own','subject','enrich','show'].some(function(k){return ui[k]&&ui[k]!=='all';})||ui.year)return;
     if(!data||!data.owned.onlyOwned||ui.view!=='covers'||ui.status!=='all'||ui.sort!=='dateread'||ui.favorites||searchTerms().length)return;
     warmPresentation=data.owned;renderStatusSeg();
     var books=data.owned.books.map(normalize);sortList(books);
@@ -2018,7 +2019,7 @@ var SEED = [];
   // Do not lose edits: flush a pending save when the page is hidden, and warn before leaving with an unsaved or failed save.
   document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="hidden"&&saveTimer&&!publicView()){ clearTimeout(saveTimer); saveTimer=null; saveNow(); } });
   window.addEventListener("beforeunload",function(e){ if(SERVER_MODE&&!publicView()&&(window.LibrarySync?!!window.librarySyncStatus?.storageError:(saveTimer||serverSaveState==="saving"||serverSaveState==="error"))){ e.preventDefault(); e.returnValue=""; } });
-  window.LibraryRevamp?.mount({ui:ui,books:function(){return state.books;},count:function(){return view.list.length;},syncView:syncViewSwitch,buildFilters:buildFilters,render:function(){renderView(false);},refreshDrawer:function(){if(drawer.open)renderDrawer();}});
+  window.LibraryRevamp?.mount({ui:ui,books:function(){return state.books;},inTab:inTab,tabBooks:tabBooks,count:function(){return view.list.length;},syncView:syncViewSwitch,buildFilters:buildFilters,render:function(){renderView(false);},refreshDrawer:function(){if(drawer.open)renderDrawer();}});
   applyTheme(); syncViewSwitch(); measureNotch();
   if(SERVER_MODE){
     // The library name is a browser-only label (books.json is a bare array), so reuse the saved one.
