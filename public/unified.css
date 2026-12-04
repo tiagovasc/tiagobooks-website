@@ -739,3 +739,13 @@ body.mobile-menu-open{overflow:hidden}
 @media(max-width:760px){.public-library .lrow .l-rating{display:none!important}.lrow .l-meta{flex-wrap:wrap;gap:4px 8px}.lrow .l-cv{align-self:start}.cradle{background:var(--surface)!important;min-height:0!important;padding:18px!important}.cradle .d-cover{max-height:190px!important;width:auto!important;max-width:130px!important}}
 
 @media(max-width:760px){.cradle .d-cv{height:190px;width:130px}.cradle{padding-top:60px!important}.d-bar button{width:44px;height:44px;color:var(--ink);background:var(--sunk)}}
+
+/* Read covers, one continuous grid (4 Dec 2026): a rule above the covers names each month where it begins and breaks where it ends. */
+.month-flow .tile{position:relative;padding-top:32px;scroll-margin-top:calc(var(--notch-h) + 32px)}
+.month-flow .tile::before{content:'';position:absolute;top:21px;left:0;right:-20px;border-top:1px solid var(--muted);opacity:.5}
+.month-flow .m-start::after{content:'';position:absolute;top:20px;left:0;width:28px;border-top:3px solid var(--brand)}
+.m-label{position:absolute;top:0;left:0;font:400 13px/1.2 var(--font);color:var(--muted);white-space:nowrap}.m-label b{font-weight:600;color:var(--ink)}
+@media(min-width:761px){.month-flow .tile:nth-of-type(4n)::before{right:0}}
+@media(max-width:760px){.m-label{font-size:12px}.month-flow .tile::before{right:-12px}
+ :root:not([data-cover-size=large]) .month-flow .tile:nth-of-type(3n)::before,:root[data-cover-size=large] .month-flow .tile:nth-of-type(2n)::before{right:0}}
+.month-flow .tile.m-end::before{right:0}

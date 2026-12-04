@@ -1250,7 +1250,7 @@ var SEED = [];
     return {reset:function(){generation++;cancel();cancel=function(){};busy=false;},start:function(warm){if(warm)ready(true);else check();},check:check,append:append};
   }
   window.bookColumns=bookColumns;window.bookRowBatch=bookRowBatch;window.createBookPager=createBookPager;
-  function pageSize(){return bookRowBatch(view.list,view.rendered,ui.view==='covers'?bookColumns(content,'grid'):1,ui.view==='table'?null:groupOf);}
+  function pageSize(){return bookRowBatch(view.list,view.rendered,ui.view==='covers'?bookColumns(content,'grid'):1,ui.view==='table'||monthFlow()?null:groupOf);}
   var pager=createBookPager({active:function(){return !document.body.classList.contains('tbr-mode');},more:function(){return view.rendered<view.list.length;},images:function(){return Array.from(content.querySelectorAll('img.cv-img[loading="lazy"]'));},settled:function(){window.dispatchEvent(new Event('library-first-covers-ready'));},append:function(){appendBatch(pageSize());},near:function(){return sentinel.getBoundingClientRect().top<innerHeight+Math.min(1000,innerHeight);}});
   var view={list:[],rendered:0,key:null,box:null,counts:{}};
   var warmPresentation=null;
@@ -1282,7 +1282,30 @@ var SEED = [];
     pager.start(!keep);
     if(window.SiteLayout)window.SiteLayout.ready();
   }
+  // Read covers form one unbroken grid; each month is named above its first book instead of starting a new section.
+  function monthFlow(){return ui.view==='covers'&&ui.status==='read'&&shortDates();}
+  function flowBox(){
+    var box=content.querySelector('.month-flow>.grid');
+    if(!box){var sec=document.createElement('section');sec.className='group month-flow';sec.innerHTML='<div class="grid"></div>';content.appendChild(sec);box=sec.firstChild;}
+    return box;
+  }
+  function markMonths(){
+    if(!monthFlow())return;
+    var prev=null,prevKey=null;
+    Array.prototype.forEach.call(content.querySelectorAll('.month-flow .tile'),function(el){
+      var b=findBook(el.dataset.id),k=b?groupOf(b):prevKey,start=k!==prevKey;
+      if(start&&!el.querySelector('.m-label')){
+        var dated=/^\d{4}-\d{2}$/.test(k),name=dated?monthName(k):groupLabel(k).text,year=dated?k.slice(0,4):'';
+        el.insertAdjacentHTML('afterbegin','<span class="m-label" aria-hidden="true"><b>'+esc(name)+'</b> '+year+'</span>');
+        // The tile is a button, so the heading for screen readers sits beside it.
+        if(!el.previousElementSibling||el.previousElementSibling.tagName!=='H2')el.insertAdjacentHTML('beforebegin','<h2 class="sr">'+esc((name+' '+year).trim())+', '+countBooks(view.counts[k]||0)+'</h2>');
+      }
+      el.classList.toggle('m-start',start);if(prev)prev.classList.toggle('m-end',start);
+      prev=el;prevKey=k;
+    });
+  }
   function startGroup(k){
+    if(monthFlow())return flowBox();
     var lab=groupLabel(k), n=view.counts[k]||0, sec=document.createElement("section");
     sec.className="group"; sec.dataset.date=k;
     sec.innerHTML='<div class="gh">'+(lab.dm?dotMatrix(lab.dm,ui.view==="list"?4:5):'<span class="gtext">'+esc(lab.text)+'</span>')+
@@ -1307,7 +1330,7 @@ var SEED = [];
         if(html&&view.box) view.box.insertAdjacentHTML("beforeend",html);
       }
       view.rendered=end;
-      markLoaded(content); trackTimelineCards();
+      markMonths(); markLoaded(content); trackTimelineCards();
     }
     var lm=$("loadmore");
     lm.hidden=view.rendered>=view.list.length;
@@ -1327,7 +1350,7 @@ var SEED = [];
       if(!html) return;
       var tmp=document.createElement(isTr?"tbody":"div"); tmp.innerHTML=html; el.replaceWith(tmp.firstElementChild);
     });
-    markLoaded(content); trackTimelineCards();
+    markMonths(); markLoaded(content); trackTimelineCards();
   }
 
   // ---------- notch: status counts, filters, results ----------
@@ -1844,7 +1867,7 @@ var SEED = [];
 
   // Month navigation is derived from the filtered/sorted list, including unloaded batches.
   var dateRail=document.createElement('aside');dateRail.className='date-rail editorial-rail';dateRail.setAttribute('aria-label','Reading date navigation');dateRail.hidden=true;document.body.appendChild(dateRail);
-  var dateKeys=[], currentDate='', timelineCounts={}, nearbyCards=new Set(), discoveryTimeline=null;
+  var dateKeys=[], currentDate='', timelineCounts={}, nearbyCards=new Set(), discoveryTimeline=null, railPick='';
   window.setDiscoveryTimeline=function(config){
     if(!!discoveryTimeline!==!!config){
       if(timelineObserver)timelineObserver.disconnect();nearbyCards.clear();
@@ -1880,8 +1903,11 @@ var SEED = [];
     dateRail.innerHTML='<div class="date-context"><div class="archive-label">'+(discoveryTimeline?'Saved books':'Library')+'</div><div id="railYear" data-rail-year></div><div class="date-month" id="railMonth"></div><div class="date-count" id="railCount"></div></div><nav class="date-track" aria-label="Jump to a '+monthLabel+' month">'+html+'</nav><select class="mobile-month" aria-label="Jump to '+monthLabel+' month">'+dateKeys.map(function(k){return '<option value="'+k+'">'+monthName(k)+' '+k.slice(0,4)+'</option>';}).join('')+'</select>';currentDate='';updateTimeline();
   }
   function updateTimeline(){
-    if(dateRail.hidden)return;var root=discoveryTimeline?$('tbrContent'):content,nodes=timelineObserver?Array.from(nearbyCards):root.querySelectorAll(discoveryTimeline?'[data-tbr-month]':'[data-id]'), mid=innerHeight/2, chosen=null, best=Infinity;
-    Array.prototype.forEach.call(nodes,function(el){if(!el.isConnected){nearbyCards.delete(el);return;}if(discoveryTimeline?!el.hasAttribute('data-tbr-month'):!el.hasAttribute('data-id'))return;var rect=el.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return;var b=discoveryTimeline?null:findBook(el.dataset.id),key=discoveryTimeline?el.dataset.tbrMonth:b&&b.date_read?groupOf(b):'';if(!key)return;var dist=Math.abs((rect.top+rect.bottom)/2-mid);if(dist<best){best=dist;chosen=key;}});
+    if(dateRail.hidden)return;var root=discoveryTimeline?$('tbrContent'):content,nodes=timelineObserver?Array.from(nearbyCards):root.querySelectorAll(discoveryTimeline?'[data-tbr-month]':'[data-id]'), mid=innerHeight/2, chosen=null, chosenEl=null, best=Infinity;
+    Array.prototype.forEach.call(nodes,function(el){if(!el.isConnected){nearbyCards.delete(el);return;}if(discoveryTimeline?!el.hasAttribute('data-tbr-month'):!el.hasAttribute('data-id'))return;var rect=el.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return;var b=discoveryTimeline?null:findBook(el.dataset.id),key=discoveryTimeline?el.dataset.tbrMonth:b&&b.date_read?groupOf(b):'';if(!key)return;var dist=Math.abs((rect.top+rect.bottom)/2-mid);
+      // A row can hold several months: prefer the one just picked in the rail, otherwise the first in the row.
+      var tie=!discoveryTimeline&&chosenEl&&Math.abs(dist-best)<1;
+      if(tie?key===railPick||(chosen!==railPick&&!!(el.compareDocumentPosition(chosenEl)&4)):dist<best){best=dist;chosen=key;chosenEl=el;}});
     if(!chosen)chosen=currentDate||dateKeys[0];if(!chosen||chosen===currentDate)return;var track=dateRail.querySelector('.date-track'),year=chosen.slice(0,4),yearButton=Array.from(track.querySelectorAll('button:not(.month-tick)')).find(function(b){return b.dataset.date.slice(0,4)===year;}),anchor=currentDate&&currentDate.slice(0,4)!==year&&track.clientHeight?yearButton.offsetTop-track.scrollTop:null;currentDate=chosen;
     window.enhanceDateRail?.(dateRail);
     $('railYear').textContent=year;$('railMonth').textContent=monthName(chosen);$('railCount').textContent=countBooks(timelineCounts[chosen]||0);
@@ -1889,7 +1915,7 @@ var SEED = [];
     dateRail.querySelectorAll('[data-date]').forEach(function(el){var active=el.classList.contains('month-tick')&&el.dataset.date===chosen;el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','date');else el.removeAttribute('aria-current');if(el.classList.contains('month-tick'))el.hidden=el.dataset.date.slice(0,4)!==year;else el.classList.toggle('current-year',el.dataset.date.slice(0,4)===year);});
     if(track.clientHeight){if(anchor!==null)track.scrollTop=yearButton.offsetTop-anchor;var active=track.querySelector('.active');if(active){var top=active.offsetTop,bottom=top+active.offsetHeight;if(top<track.scrollTop)track.scrollTop=top;else if(bottom>track.scrollTop+track.clientHeight)track.scrollTop=bottom-track.clientHeight;}}
   }
-  function jumpToReadingMonth(k){if(discoveryTimeline){discoveryTimeline.jump(k);return;}var idx=view.list.findIndex(function(b){return groupOf(b)===k;});if(idx<0)return;ensureRendered(idx);var node=content.querySelector('[data-id="'+cssq(view.list[idx].id)+'"]');if(node){var heading=node.closest('.group');(heading||node).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}}
+  function jumpToReadingMonth(k){if(discoveryTimeline){discoveryTimeline.jump(k);return;}var idx=view.list.findIndex(function(b){return groupOf(b)===k;});if(idx<0)return;railPick=k;ensureRendered(idx);var node=content.querySelector('[data-id="'+cssq(view.list[idx].id)+'"]');if(node){var heading=monthFlow()?node:node.closest('.group');(heading||node).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});updateTimeline();}}
   dateRail.addEventListener('click',function(e){var el=e.target.closest('[data-date]');if(el)jumpToReadingMonth(el.dataset.date);});
   dateRail.addEventListener('change',function(e){if(e.target.matches('.mobile-month'))jumpToReadingMonth(e.target.value);});
 
