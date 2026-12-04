@@ -9,7 +9,7 @@ html.layout-pending.layout-waiting body::after{content:'Loading…';position:fix
 .tab-filters{display:flex;align-items:center;gap:8px;height:52px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
 .tab-filters::-webkit-scrollbar{display:none}
 .tab-pills{display:flex;gap:6px;flex:none}
-.tab-pills button{border:0;border-radius:15px;background:var(--code-bg);color:var(--muted);font:400 13px/1.2 var(--font);min-height:30px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.tab-pills button{border:0;border-radius:15px;background:var(--code-bg);color:var(--muted);font:400 12px/1.2 var(--font);min-height:28px;padding:5px 11px;cursor:pointer;white-space:nowrap}
 .tab-pills button:hover{color:var(--ink)}.tab-pills button[aria-pressed=true]{background:var(--ink);color:var(--page)}
 .tab-pills .n{margin-left:4px;opacity:.65}
 .tab-filters :focus-visible{outline-offset:-3px}
@@ -764,18 +764,18 @@ body:is([data-tab=reading],[data-tab=next]) .gh>:not(.sr){visibility:hidden}
 @media(max-width:760px){#tbrContent:has(>.tbr-section:first-child>.tbr-list:first-child){padding-top:34px}#tbrContent:has(>.tbr-section:first-child>.tbr-heading+.tbr-list){padding-top:2px}}
 #browseSheet{padding-bottom:0}.browse-actions{bottom:0;padding:16px 0 24px;z-index:1}@media(max-width:760px){.browse-actions{padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
 
-/* Library menus (4 Dec 2026): large section names over a hairline, small filter chips below, both on the books' left edge. :root:root outranks the older toolbar rules. */
+/* Library menus (4 Dec 2026): section names over a hairline, filter chips below, both on the books' left edge. Each level is quieter than the one above: the site menu (14px, 12px on tablets), sections, then chips; only the site menu uses the yellow underline. :root:root outranks the older toolbar rules. */
 :root:root .notch.library-tools{box-shadow:none;background:transparent;border-radius:0;padding:0 18px 0 var(--menu-pad,18px)}
-:root:root .library-tools .n-row2{padding:0;min-height:56px;border-bottom:1px solid var(--line)}
+:root:root .library-tools .n-row2{padding:0;min-height:48px;border-bottom:1px solid var(--line)}
 :root:root .library-tools .statusbar{align-self:stretch;display:flex;border-radius:0}
-:root:root .library-tools #statusSeg{gap:26px;height:56px;align-items:stretch;margin:0;border-radius:0}
-:root:root .library-tools #statusSeg button{position:relative;padding:0;min-height:56px;border-radius:0;background:none!important;box-shadow:none!important;font:500 17px/1 var(--font);letter-spacing:-.01em;color:var(--muted)}
+:root:root .library-tools #statusSeg{gap:24px;height:48px;align-items:stretch;margin:0;border-radius:0}
+:root:root .library-tools #statusSeg button{position:relative;padding:0;min-height:48px;border-radius:0;background:none!important;box-shadow:none!important;font:400 13px/1 var(--font);color:var(--muted)}
 :root:root .library-tools #statusSeg button:is(:hover,[aria-pressed=true]){color:var(--ink)}
-:root:root .library-tools #statusSeg button[aria-pressed=true]{font-weight:600}
+:root:root .library-tools #statusSeg button[aria-pressed=true]{font-weight:500}
 :root:root .library-tools #statusSeg button::after{display:none}
-:root:root .library-tools #statusSeg button[aria-pressed=true]::after{content:'';display:block;position:absolute;left:0;right:0;bottom:0;top:auto;width:auto;height:2px;border-radius:0;background:var(--brand)}
+:root:root .library-tools #statusSeg button[aria-pressed=true]::after{content:'';display:block;position:absolute;left:0;right:0;bottom:0;top:auto;width:auto;height:1px;border-radius:0;background:var(--ink)}
 :root:root .library-tools #statusSeg .n{display:none}
-:root:root .library-tools #statusSeg [aria-pressed=true] .n{display:inline;font:400 13px/1 var(--font);color:var(--muted);margin-left:6px}
+:root:root .library-tools #statusSeg [aria-pressed=true] .n{display:inline;font:400 11px/1 var(--font);color:var(--muted);margin-left:5px}
 :root:root #statusNext{background:var(--page)}
 :root:root .library-tools .filter-word{display:none}
 @media(max-width:760px){
@@ -783,12 +783,12 @@ body:is([data-tab=reading],[data-tab=next]) .gh>:not(.sr){visibility:hidden}
  :root:root .n-more-inner{position:relative}
  :root:root .library-tools .n-row2{border-bottom:0;min-height:0;gap:6px 0}
  :root:root .library-tools .statusbar{border-bottom:1px solid var(--line)}
- :root:root .library-tools #statusSeg{gap:22px;height:48px}
- :root:root .library-tools #statusSeg button{min-height:48px;font-size:16px}
+ :root:root .library-tools #statusSeg{gap:22px;height:46px}
+ :root:root .library-tools #statusSeg button{min-height:46px;font-size:14px}
  :root:root .library-tools #statusSeg [aria-pressed=true] .n{display:none}
  :root:root body .library-tools #favoriteFilter,:root:root .library-tools #filterCount{display:none!important}
  :root:root .library-tools #filtersBtn{display:inline-flex;width:auto;min-width:0;flex:none;gap:8px;padding:0 8px 0 0;order:0;color:var(--ink);background:none}
- :root:root .library-tools .filter-word{display:inline;font:500 15px/1 var(--font)}
+ :root:root .library-tools .filter-word{display:inline;font:400 14px/1 var(--font)}
  :root:root .library-tools #viewSwitch{order:1}:root:root .library-tools .pill-select{order:2}:root:root .library-tools :is(#add,#menuBtn){order:3}
  /* Beside the button: only what has been chosen, each removable with a tap. */
  :root:root .tab-filters{position:absolute;left:88px;right:92px;bottom:0;height:44px}
@@ -797,4 +797,4 @@ body:is([data-tab=reading],[data-tab=next]) .gh>:not(.sr){visibility:hidden}
  :root:root .tab-pills button[aria-pressed=true]::after{content:'×';margin-left:8px}
 }
 /* Sort lives only in the toolbar now, so tablets need its icon too. */
-@media(min-width:761px) and (max-width:1000px){:root:root body:not(.tbr-mode) #sortLabel,:root:root body.tbr-mode #tbrSortLabel{display:inline-grid!important}}
+@media(min-width:761px) and (max-width:1000px){:root:root body:not(.tbr-mode) #sortLabel,:root:root body.tbr-mode #tbrSortLabel{display:inline-grid!important}:root:root .library-tools #statusSeg button{font-size:12px}:root:root .tab-pills button{font-size:11px}}
