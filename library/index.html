@@ -198,12 +198,12 @@
   /* Quiet cover feedback: no layout movement or per-scroll JavaScript. */
   .tile .cv,.l-cv,.tcover{transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease}
   @media (hover:hover) and (pointer:fine){
-    .tile:hover .cv{transform:translateY(-3px) scale(1.012);box-shadow:0 0 0 1px rgba(145,172,152,.24),0 0 24px 2px rgba(145,172,152,.13),0 14px 24px -12px rgba(0,0,0,.5)}
-    .lrow:hover .l-cv,tr[data-id]:hover .tcover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(145,172,152,.22),0 0 16px rgba(145,172,152,.12)}
+    .tile .cv:hover{transform:translateY(-3px) scale(1.012);box-shadow:0 0 0 1px rgba(145,172,152,.24),0 0 24px 2px rgba(145,172,152,.13),0 14px 24px -12px rgba(0,0,0,.5)}
+    .lrow .l-cv:hover,tr[data-id]:hover .tcover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(145,172,152,.22),0 0 16px rgba(145,172,152,.12)}
   }
   .tile:focus-visible .cv,.lrow:focus-visible .l-cv{box-shadow:0 0 0 1px rgba(145,172,152,.3),0 0 24px 2px rgba(145,172,152,.13)}
   @media (prefers-reduced-motion:reduce){
-    .tile:hover .cv,.lrow:hover .l-cv,tr[data-id]:hover .tcover{transform:none}
+    .tile .cv:hover,.lrow .l-cv:hover,tr[data-id]:hover .tcover{transform:none}
   }
   .t-title{font:600 14px/1.3 var(--sans);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
   .t-author{margin-top:3px;font-size:13px;line-height:1.35;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -232,7 +232,6 @@
   .lcard{background:var(--surface);border-radius:20px;padding:4px 22px;box-shadow:0 0 0 1px var(--line)}
   .lrow{width:100%;padding:14px 0;border:0;border-bottom:1px dotted var(--line-2);background:none;text-align:left;color:inherit;border-radius:0}
   .lrow:last-child{border-bottom:0}
-  .lrow:hover .l-title{text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
   .lrow:focus-visible{outline-offset:-2px;border-radius:12px}
   .l-cv{display:flex;align-items:flex-end;justify-content:center;width:60px;height:90px}
   .l-cv .cv-img{box-shadow:0 8px 16px -10px rgba(0,0,0,.45)}
@@ -538,7 +537,8 @@ body.has-timeline .wrap{margin-left:250px;width:calc(100% - 290px);max-width:136
 button,a,select,summary,[role="button"]{-webkit-tap-highlight-color:transparent}
 .round,.nbtn,.seg button,.details-btn,.mini-link,.dseg button,.own,.m-item{transition:background-color .15s,color .15s,transform .12s}
 .round:active,.nbtn:active,.seg button:active,.details-btn:active,.mini-link:active,.dseg button:active,.own:active,.m-item:active,.to-top:active{transform:scale(.96)}
-.tile:active .cv{transform:scale(.985)}
+.tile .cv:active{transform:scale(.985)}
+.tile .cv,.l-cv,.phone-row .tcover{cursor:pointer}
 /* Covers sit on a soft tile while they load, so nothing is blank and nothing jumps */
 .tile .cv,.l-cv,.tcover{background:color-mix(in srgb,var(--sunk) 70%,transparent)}
 /* First paint: a quiet skeleton shelf while the library loads */
@@ -559,7 +559,7 @@ button,a,select,summary,[role="button"]{-webkit-tap-highlight-color:transparent}
 .tile .cv{position:relative}
 .l-cv,.tcover{position:relative}
 .is-favorite .cv::after,.is-favorite .l-cv::after,.is-favorite .tcover::after{content:"";position:absolute;inset:0;border:2px solid var(--brand);border-radius:inherit;pointer-events:none;z-index:2}
-.tile.is-favorite:hover .cv,.tile.is-favorite:active .cv,.lrow.is-favorite:hover .l-cv,tr.is-favorite:hover .tcover{transform:none}
+.tile.is-favorite .cv:hover,.tile.is-favorite .cv:active,.lrow.is-favorite .l-cv:hover,tr.is-favorite:hover .tcover{transform:none}
 .favorite{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 40px;padding:9px;border:0;border-radius:7px;background:rgba(24,24,24,.94);color:#f5f5f7;cursor:pointer;line-height:1}
 .favorite svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 .favorite.is-favorite{color:var(--brand)}
@@ -1618,12 +1618,17 @@ var SEED = [];
   var drawerPushed=false;
   function bookHash(id){ return "#book/"+encodeURIComponent(id); }
   function hashBookId(){ var m=/^#book\/(.+)$/.exec(location.hash); if(!m) return null; try{ return decodeURIComponent(m[1]); }catch(e){ return null; } }
+  // Opening or closing a book changes only the address fragment. The list underneath must then be left alone:
+  // rebuilding it would drop loaded rows and jump to the top. Every popstate listener honours event.detailOnly.
+  function detailStep(open,hash,search,last){ return search===last&&(open||/^#(book|tbr)\//.test(hash)); }
+  var detailSearch=null;
+  window.noteDetailAddress=function(){ detailSearch=location.search; };
   function openDrawer(id,focusTitle,fromHistory){
     var b=findBook(id); if(!b) return;
     closePops(); dBook=b; dReturnId=id;
     if(!drawer.open){
       drawer.showModal(); renderDrawer(); void drawer.offsetWidth; drawer.classList.add("open");
-      if(fromHistory===true) drawerPushed=true; else if(fromHistory!=="initial"){ try{ history.pushState({book:id},"",bookHash(id)); drawerPushed=true; }catch(e){} }
+      if(fromHistory===true) drawerPushed=true; else if(fromHistory!=="initial"){ try{ history.pushState({book:id},"",bookHash(id)); drawerPushed=true; window.noteDetailAddress(); }catch(e){} }
     } else { renderDrawer(); try{ history.replaceState({book:id},"",bookHash(id)); }catch(e){} }
     $("dScroll").scrollTop=0;
     if(focusTitle) $("dTitleIn").focus(); else $("dClose").focus();
@@ -1652,7 +1657,10 @@ var SEED = [];
     drawer.addEventListener("transitionend",function h(e){ if(e.target===drawer){ drawer.removeEventListener("transitionend",h); finish(); } });
     setTimeout(finish,450);
   }
-  window.addEventListener("popstate",function(){
+  window.addEventListener("popstate",function(e){
+    var tbrDialog=$("tbrDialog");
+    e.detailOnly=detailStep(drawer.open||!!(tbrDialog&&tbrDialog.open),location.hash,location.search,detailSearch);
+    window.noteDetailAddress();
     var id=hashBookId();
     if(id===null){ drawerPushed=false; if(drawer.open) closeDrawerView(); return; }
     var b=findBook(id); if(!b) return;
@@ -1698,11 +1706,15 @@ var SEED = [];
     var tr=e.target.closest("tr"); var b=tr&&findBook(tr.getAttribute("data-id")); if(!b) return;
     b.read_status=e.target.value;if(b.read_status==='paused'&&!b.pause_plan)b.pause_plan='return'; tr.setAttribute("data-status",b.read_status); refreshCounts(); saveNow();
   });
+  // Only the thumbnail opens a book; the title, author and other text stay selectable.
+  // Screen readers activate the focused card itself with a click that has no pointer behind it (detail 0).
+  function opensBook(e,card){ return !!e.target.closest('.cv,.l-cv,.tcover,.tbr-cover,[data-act="details"]')||(e.target===card&&e.detail===0); }
+  window.opensBook=opensBook;
   content.addEventListener("keydown",function(e){
     if(e.target.matches('.tile,.lrow,tr.phone-row')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDrawer(e.target.dataset.id);}
   });
   content.addEventListener("click",function(e){
-    var phoneRow=e.target.closest("tr.phone-row");if(phoneRow){openDrawer(phoneRow.dataset.id);return;}
+    var phoneRow=e.target.closest("tr.phone-row");if(phoneRow){if(opensBook(e,phoneRow))openDrawer(phoneRow.dataset.id);return;}
     var favorite=e.target.closest('[data-act="favorite"]');
     if(favorite){
       var host=favorite.closest('[data-id]'),book=host&&findBook(host.dataset.id);
@@ -1717,7 +1729,7 @@ var SEED = [];
     var ratingButton=e.target.closest('.tile .stars button,.lrow .stars button');
     if(ratingButton){var host=ratingButton.closest('[data-id]'), book=findBook(host.dataset.id), n=Number(ratingButton.dataset.n);book.rating=book.rating===n?0:n;saveNow();refreshBookEls(book);return;}
 
-    var card=e.target.closest(".tile,.lrow"); if(card){ openDrawer(card.getAttribute("data-id")); return; }
+    var card=e.target.closest(".tile,.lrow"); if(card){ if(opensBook(e,card)) openDrawer(card.getAttribute("data-id")); return; }
     var tr=e.target.closest("tr[data-id]"); if(!tr) return; var b=findBook(tr.getAttribute("data-id")); if(!b) return;
     var star=e.target.closest(".stars button");
     if(star){ var n=parseInt(star.getAttribute("data-n"),10); b.rating=(b.rating===n)?0:n; var box=tr.querySelector(".stars"); box.setAttribute("data-rating",b.rating); box.innerHTML=starsHTML(b.rating); saveNow(); return; }

@@ -20,3 +20,22 @@ test('a batch fills four whole rows across month changes; grouped views still br
   assert.equal(fixture({view:'covers',status:'read',sort:'dateread'}).pageSize(),16);
   assert.equal(fixture({view:'covers',status:'all',sort:'dateread'}).pageSize(),13);
 });
+test('opening or closing a book leaves the list alone; a changed list address does not',()=>{
+  const context={};vm.createContext(context);vm.runInContext(cut('  function detailStep(','\n'),context);
+  const step=context.detailStep,read='?status=read';
+  assert.equal(step(true,'',read,read),true);
+  assert.equal(step(false,'#book/12',read,read),true);
+  assert.equal(step(false,'#tbr/a',read,read),true);
+  assert.equal(step(false,'',read,read),false);
+  assert.equal(step(true,'','?status=all',read),false);
+  assert.equal(step(false,'#book/12',read,null),false);
+});
+test('only the thumbnail, the Open button or assistive activation of the card opens a book',()=>{
+  const context={};vm.createContext(context);vm.runInContext(cut('  function opensBook(','\n'),context);
+  const card={closest:()=>null},title={closest:()=>null},cover={closest:()=>cover};
+  assert.equal(context.opensBook({target:cover,detail:1},card),true);
+  assert.equal(context.opensBook({target:title,detail:1},card),false);
+  assert.equal(context.opensBook({target:title,detail:0},card),false);
+  assert.equal(context.opensBook({target:card,detail:1},card),false);
+  assert.equal(context.opensBook({target:card,detail:0},card),true);
+});

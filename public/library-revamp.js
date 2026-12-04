@@ -100,7 +100,7 @@ window.LibraryRevamp = (() => {
       if(e.target.id==='browseShow')change({favorites:e.target.value==='favorites',rating:e.target.value==='5'?'5':'all'});
     });
     $('browseChips').onclick=e=>{const b=e.target.closest('[data-browse-clear]');if(b)change({[b.dataset.browseClear]:b.dataset.browseClear==='year'?'':'all'})};
-    addEventListener('popstate',()=>{if(pendingAddress){history.replaceState(null,'',pendingAddress);pendingAddress=null;return;}if($('browseSheet').open)close(false);restoring=true;read();api.buildFilters();api.render();restoring=false;refresh()});
+    addEventListener('popstate',e=>{if(pendingAddress){history.replaceState(null,'',pendingAddress);pendingAddress=null;return;}if(e.detailOnly)return;if($('browseSheet').open)close(false);restoring=true;read();api.buildFilters();api.render();restoring=false;refresh()});
     addEventListener('library-browse-render',refresh);
     addEventListener('resize',refresh);
     // New code against an older server remains safe: visitor markup never reads private fields.
