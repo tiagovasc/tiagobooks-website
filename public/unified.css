@@ -759,6 +759,18 @@ body:is([data-tab=reading],[data-tab=next]) .gh>:not(.sr){visibility:hidden}
 #browseSheet{padding-bottom:0}.browse-actions{flex:none;padding:16px 0 24px}/* Only the options scroll: a button strip that sticks inside the panel left a stray yellow line at some window sizes. */
 #browseSheet[open]{display:flex;flex-direction:column;overflow:hidden}.browse-scroll{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin-inline:-24px;padding:2px 24px 6px}@media(max-width:760px){.browse-scroll{margin-inline:-20px;padding-inline:20px}}@media(max-width:760px){.browse-actions{padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
 
+/* Talks, Podcast and Interviews on phones (13 Dec 2026): what it is, who with and when come first, then the picture, then the details. Wider screens keep the picture beside the text. reading-flow keeps the keyboard in the order seen. */
+@media(max-width:760px){
+ .ep{display:flex;flex-direction:column;gap:0;reading-flow:flex-visual}
+ .ep-body{display:contents}
+ .ep-body h2{order:1;margin:0 0 4px}
+ .ep-body .ep-guest{order:2;margin:0}
+ .ep-body>time,.ep-body .media-meta{order:3;margin-top:9px}
+ .ep>.ep-video,.ep>.ep-thumb{order:4;width:100%;align-self:stretch;margin:16px 0 14px}
+ .ep-body .ep-desc{order:5}
+ .ep-body .ep-actions{order:6}
+}
+
 /* Phones are for readers (13 Dec 2026): the heart is a small mark on the cover, not a button, and a tap on it opens the book. Visitors can never press it, so it is not enlarged for touch on tablets either. */
 @media(max-width:760px){
  :is(.tile,.lrow,.tbr-book) .favorite{width:20px;height:20px;flex-basis:20px;padding:4px;border-radius:5px;pointer-events:none}
