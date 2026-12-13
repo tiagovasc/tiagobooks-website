@@ -112,12 +112,12 @@ window.LibraryRevamp = (() => {
     el.innerHTML=html;if(f)((key&&el.querySelector(key))||el.querySelector('button,select'))?.focus({preventScroll:true});
   }
   function tabRow(s,tab,books,count){
-    // Tapping the chosen chip again returns to every book, so the row needs no "All". Only a lone choice shows a total: the books now listed.
+    // Tapping the chosen chip again returns to every book, so the row needs no "All". Only a lone choice shows a total, after the last chip so no chip moves.
     const pills=pillsFor(tab,s,tbr()?[]:books),single=pills.filter(p=>p.on).length===1&&(tbr()?books.length:api.books().length)>0;
     // Anything else that narrows the list shows here too, so a chosen filter never moves the books.
     const covered=k=>pills.some(p=>p.on&&k in p.set),names={rating:'Five stars',favorites:'Favourites',own:s.own==='owned'?'Owned':'Not owned',show:title(s.show||'all'),source:PILLS[s.source]?.label,pauseFilter:s.pauseFilter==='return'?'For later':'Shelved'};
     const extra=['topic','format','rating','year','favorites','own','show','source','pauseFilter','city','shop'].filter(k=>s[k]&&s[k]!=='all'&&!covered(k)&&!(k==='pauseFilter'&&tab!=='paused'));
-    swap($('tabPills'),pills.map(p=>`<button type="button" data-pill="${p.key}" aria-pressed="${p.on}">${escape(p.label)}${p.on&&single?` <span class="n">${num(count)}</span>`:''}</button>`).join(''));
+    swap($('tabPills'),pills.map(p=>`<button type="button" data-pill="${p.key}" aria-pressed="${p.on}">${escape(p.label)}</button>`).join('')+(single?`<span class="pill-count">${num(count)}<span class="pill-word"> ${count===1?'book':'books'}</span></span>`:''));
     swap($('browseChips'),extra.map(k=>{const name=names[k]||title(String(s[k]));return `<button type="button" data-browse-clear="${k}" aria-label="Remove filter: ${escape(name)}">${escape(name)} <span aria-hidden="true">×</span></button>`;}).join(''));
     $('browseChips').hidden=!extra.length;
     return extra.length+['subject','enrich'].filter(k=>!tbr()&&s[k]&&s[k]!=='all').length;
@@ -151,7 +151,7 @@ window.LibraryRevamp = (() => {
   }
   function mount(bridge){
     api=bridge;Object.assign(api.ui,{topic:'all',format:'all',rating:'all',size:'compact',year:'',show:'all'});read();
-    document.body.insertAdjacentHTML('beforeend','<dialog id="browseSheet" aria-labelledby="browseTitle"><div class="browse-heading"><h2 id="browseTitle">Filters</h2><button type="button" id="browseClose" aria-label="Close filters">×</button></div><div id="browseOptions"></div><div id="browseOwner"></div><details id="browseColumns"><summary>Table columns</summary></details><div class="browse-actions"><button type="button" id="browseClear">Clear</button><button type="button" id="browseApply">Show books</button></div></dialog>');
+    document.body.insertAdjacentHTML('beforeend','<dialog id="browseSheet" aria-labelledby="browseTitle"><div class="browse-heading"><h2 id="browseTitle">Filters</h2><button type="button" id="browseClose" aria-label="Close filters">×</button></div><div class="browse-scroll"><div id="browseOptions"></div><div id="browseOwner"></div><details id="browseColumns"><summary>Table columns</summary></details></div><div class="browse-actions"><button type="button" id="browseClear">Clear</button><button type="button" id="browseApply">Show books</button></div></dialog>');
     $('browseOwner').append($('filtersPop'));$('browseColumns').append($('columnsPop'));$('columnsPop').hidden=false;
     $('filtersBtn').addEventListener('click',e=>{e.stopImmediatePropagation();open()},true);
     $('browseClose').onclick=()=>close();$('browseApply').onclick=()=>close();$('browseClear').onclick=reset;

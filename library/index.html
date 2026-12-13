@@ -1161,8 +1161,8 @@ var SEED = [];
   // ---------- table (every field, inline editing) ----------
   var COLUMN_KEY="tiago-books-columns-v1";
   var COLUMNS=[
-    ["cover","Cover",62],["title","Title",300],["author","Author",145],["read_status","Status",116],
-    ["date_read","Date read",118],["acquisition_order","Acquisition order",130],["acquired_date","Acquired",140],["goodreads_date_added","Goodreads added",140],["acquisition_basis","Order basis",150],["owned","Bought",88],["favorite","Favorite",88],["rating","Rating",126],["subject","Subject",120],["notes","Notes",190],
+    ["cover","Cover",62],["title","Title",280],["author","Author",145],["read_status","Status",148],
+    ["date_read","Date read",106],["acquisition_order","Acquisition order",130],["acquired_date","Acquired",140],["goodreads_date_added","Goodreads added",140],["acquisition_basis","Order basis",150],["owned","Bought",88],["favorite","Favorite",88],["rating","Rating",126],["subject","Subject",120],["notes","Notes",190],
     ["subtitle","Subtitle",260],["additional_authors","Additional authors",200],["format","Format",120],["pages","Pages",85],
     ["publication_year","Publication year",125],["publisher","Publisher",190],["isbn13","ISBN",150],["description","Description",300],
     ["tags","Tags",180],["sources","Sources",170],["notes_url","Notes link",190],["review_url","Review link",190],
@@ -1364,11 +1364,13 @@ var SEED = [];
     var h="";
     var displayFacets=loadingLibrary&&warmPresentation?warmPresentation.facets:facets;
     var inTbr=document.body.classList.contains('tbr-mode');
+    // Before the catalogue arrives, an invisible number of the usual length keeps the section names where they will stay.
+    var hold={read:'000',reading:'0',next:'00',paused:'00',all:'0,000'};
     [['read',LABEL.read],['reading',LABEL.reading],['next',LABEL.next],['paused',LABEL.paused],['all','Library'],['tbr','TBR']].forEach(function(p){
       if(p[0]==='tbr'){var total=$('statusSeg').dataset.tbrCount;h+='<button type="button" data-collection="tbr" aria-pressed="'+inTbr+'">TBR'+(total?' <span class="n">'+fmtN(Number(total))+'</span>':'')+'</button>';return;}
       var n=displayFacets[p[0]]||0, on=!inTbr&&ui.status===p[0];
 
-      h+='<button type="button" data-status="'+p[0]+'" aria-pressed="'+on+'"'+(loadingLibrary||n||on?'':' class="zero"')+'>'+p[1]+(loadingLibrary&&!warmPresentation?'':' <span class="n">'+fmtN(n)+'</span>')+'</button>';
+      h+='<button type="button" data-status="'+p[0]+'" aria-pressed="'+on+'"'+(loadingLibrary||n||on?'':' class="zero"')+'>'+p[1]+(loadingLibrary&&!warmPresentation?' <span class="n is-held" aria-hidden="true">'+hold[p[0]]+'</span>':' <span class="n">'+fmtN(n)+'</span>')+'</button>';
     });
     $("statusSeg").innerHTML=h;
     requestAnimationFrame(updateStatusScroll);

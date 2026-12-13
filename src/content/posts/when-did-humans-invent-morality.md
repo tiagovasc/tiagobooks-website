@@ -17,7 +17,7 @@ artwork:
   source: https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/stanze-di-raffaello/stanza-della-segnatura/scuola-di-atene.html
 ---
 
-**_A book review of&nbsp;‘_Moral Revolution'&nbsp;_by_ Jason Vallotton and Kris Vallotton**
+**_A book review of&nbsp;‘_Moral Revolution_’ by_ Jason Vallotton and Kris Vallotton**
 
 Between 800 and 200 BC, almost every major civilization on the planet underwent a shift that forever changed societies and gave birth to modern man. This period saw the rise of figures ranging from Zarathustra in Persia to Buddha in India, Confucius and Lao-Tse in China, the prophets in Israel, and King Numa in Rome, alongside much of early philosophy involving Zeno and Socrates. Humans became increasingly interested in speculative thought and longed for transcendence, while religion became increasingly abstract, monotheistic, prophetic, and centred around morality. This era is known as the Axial Age, a term coined by the German philosopher Karl Jaspers in the late 1940s. In this book, however, Eugene Halton attempts to restore credit for this discovery to John Stuart Stuart-Glennie in 1873, who originally coined it the "moral revolution."
 

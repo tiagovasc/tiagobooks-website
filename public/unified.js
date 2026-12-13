@@ -29,10 +29,9 @@ const phoneMenu=matchMedia('(max-width:760px)'),menuLinks=more?.querySelector('.
 let menuDialog;
 function closeMore(){if(menuDialog?.open)menuDialog.close();moreButton?.setAttribute('aria-expanded','false')}
 if(moreButton&&menuLinks&&menuActions){
-  menuDialog=document.createElement('dialog');menuDialog.id='mobileSiteMenu';menuDialog.setAttribute('aria-labelledby','mobileSiteMenuTitle');
-  menuDialog.innerHTML='<div class="mobile-menu-heading"><h2 id="mobileSiteMenuTitle">Explore the website</h2><button type="button" class="mobile-menu-close" aria-label="Close website menu" autofocus>×</button></div><div class="mobile-menu-utilities"></div><nav class="mobile-menu-links" aria-label="Website sections"></nav>';
+  menuDialog=document.createElement('dialog');menuDialog.id='mobileSiteMenu';menuDialog.setAttribute('aria-label','Website menu');
+  menuDialog.innerHTML='<button type="button" class="mobile-menu-close" aria-label="Close website menu" autofocus>×</button><nav class="mobile-menu-links" aria-label="Website sections"></nav><div class="mobile-menu-utilities"></div>';
   more.append(menuDialog);moreButton.setAttribute('aria-controls',menuDialog.id);document.body.classList.add('mobile-nav-ready');
-  for(const action of menuActions.children){const text=document.createElement('span');text.className='mobile-action-label';text.textContent=action.id==='appearanceBtn'?'Appearance':action.id==='editAccess'?'Edit writing':'Search';text.setAttribute('aria-hidden','true');action.append(text)}
   moreButton.addEventListener('click',()=>{
     if(!phoneMenu.matches)return;
     if(menuDialog.open){closeMore();return}
@@ -104,6 +103,8 @@ window.enhanceDateRail=function(rail){
   const top=document.createElement('button');top.className='date-up';top.type='button';top.textContent='↑';top.setAttribute('aria-label','Back to top');
   top.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
   rail.append(open,top);
+  const track=rail.querySelector('.date-track');
+  if(track){const edges=()=>{track.classList.toggle('more-above',track.scrollTop>2);track.classList.toggle('more-below',track.scrollHeight-track.clientHeight-track.scrollTop>2)};track.addEventListener('scroll',edges,{passive:true});new ResizeObserver(edges).observe(track);new MutationObserver(edges).observe(track,{subtree:true,attributes:true,attributeFilter:['hidden']});edges()}
   const label=()=>{const sel=rail.querySelector('select');open.textContent=sel?.selectedOptions[0]?.textContent||'Choose date'};label();if(rail._dateLabel)removeEventListener('scroll',rail._dateLabel);rail._dateLabel=label;addEventListener('scroll',label,{passive:true});
   open.onclick=()=>{
     let dialog=document.getElementById('dateSheet');if(!dialog){dialog=document.createElement('dialog');dialog.id='dateSheet';dialog.setAttribute('aria-labelledby','dateSheetTitle');document.body.append(dialog);}
@@ -126,6 +127,39 @@ if(chips){const next=document.createElement('button');next.type='button';next.cl
 const article=document.querySelector('article[data-entry-kind=post]');
 if(article){
   document.body.classList.add('reading-article');
-  const headings=[...article.querySelectorAll('.e-content h2')];
-  if(headings.length>=2){const aside=document.createElement('aside');aside.className='article-contents';aside.setAttribute('aria-label','On this page');const title=document.createElement('p');title.textContent='On this page';aside.append(title);headings.forEach((h,i)=>{h.id||='section-'+(i+1);const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;aside.append(a)});article.append(aside);if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){aside.querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+entry.target.id));}},{rootMargin:'-10% 0px -65% 0px'});headings.forEach(h=>observer.observe(h));}}
+  const headings=[...article.querySelectorAll('.e-content h2')].filter(h=>!h.closest('.footnotes'));
+  if(headings.length>=2){
+    const aside=document.createElement('nav');aside.className='article-contents';aside.setAttribute('aria-label','Sections of this post');
+    const links=headings.map((h,i)=>{
+      h.id||='section-'+(i+1);
+      const name=h.cloneNode(true);name.querySelectorAll('.anchor').forEach(mark=>mark.remove());
+      const a=document.createElement('a');a.href='#'+h.id;a.textContent=name.textContent.trim();aside.append(a);return a;
+    });
+    article.append(aside);
+    // The section being read is the last heading that has passed under the header.
+    const still=matchMedia('(prefers-reduced-motion:reduce)');const foot=document.querySelector('.site-footer');let current=null,frame=0;
+    const edges=()=>{const max=aside.scrollHeight-aside.clientHeight;aside.classList.toggle('more-above',aside.scrollTop>2);aside.classList.toggle('more-below',max-aside.scrollTop>2)};
+    const track=()=>{
+      frame=0;if(!aside.clientHeight)return;
+      const line=parseFloat(getComputedStyle(headings[0]).scrollMarginTop)+8,ended=innerHeight+scrollY>=document.documentElement.scrollHeight-2;
+      let at=headings.findLastIndex(h=>h.getBoundingClientRect().top<=line);if(ended)at=headings.length-1;
+      const next=links[at]||null;
+      if(next!==current){
+        current?.removeAttribute('aria-current');next?.setAttribute('aria-current','location');current=next;
+        // Long lists follow the reader, so they never need a scroll bar.
+        const top=next?next.offsetTop-(aside.clientHeight-next.offsetHeight)/2:0;
+        aside.scrollTo({top,behavior:still.matches?'instant':'smooth'});
+      }
+      edges();
+      // The list steps aside once the site footer reaches it.
+      aside.classList.toggle('is-past',!!foot&&foot.getBoundingClientRect().top<aside.getBoundingClientRect().bottom+16);
+    };
+    const queue=()=>{frame||=requestAnimationFrame(track)};
+    aside.addEventListener('scroll',edges,{passive:true});addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);track();
+    aside.addEventListener('click',e=>{
+      const a=e.target.closest('a'),at=links.indexOf(a);if(at<0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();if(location.hash!==a.hash)history.pushState(null,'',a.hash);
+      headings[at].scrollIntoView({behavior:still.matches?'instant':'smooth'});headings[at].tabIndex=-1;headings[at].focus({preventScroll:true});
+    });
+  }
 }

@@ -14,7 +14,7 @@ import site from './src/lib/site-config.mjs';
 import {isExternalArticleUrl} from './src/lib/linked-post.mjs';
 
 // Imported plugin edits must invalidate Astro's cached Markdown output too.
-const mediaRevision = createHash('sha256').update(readFileSync(new URL('./src/lib/rehype-media.mjs', import.meta.url))).digest('hex');
+const mediaRevision = createHash('sha256').update(readFileSync(new URL('./src/lib/rehype-media.mjs', import.meta.url))).update(readFileSync(new URL('./src/lib/rehype-content.mjs', import.meta.url))).digest('hex');
 
 // Entries marked protected/unlisted must never appear in the sitemap.
 function hiddenPaths() {

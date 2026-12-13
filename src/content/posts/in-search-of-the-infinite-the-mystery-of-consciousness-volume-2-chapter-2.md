@@ -1,6 +1,6 @@
 ---
 title: "The Mystery of Consciousness"
-subtitle: "In Search of the Infinite: Chapter 2"
+subtitle: "In Search of the Infinite: Volume 2, Chapter 2"
 date: 2017-09-06 05:35:00-05:00
 tags:
 - In Search of the Infinite

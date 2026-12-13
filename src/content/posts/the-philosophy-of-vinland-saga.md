@@ -30,7 +30,7 @@ What made me want to write this post was that I became obsessed with the phenome
 
 In Vinland Saga, what’s so powerful is seeing Thorfinn’s journey, from being engulfed in darkness towards being the spark of light, goodness, and hope — following his father’s footsteps. He got sucked into a cycle of hate and violence, watching his father die and getting obsessed with&nbsp;revenge. Only to be prevented from closure after an entire decade of being its sole life goal.
 
-In Season 2, we see this transition towards the destruction of that personality, which Thorfinn struggled with:&nbsp;_“without hate, I’m empty.”_&nbsp;This allowed his later transformation, being “reborn” and following the&nbsp;_true_&nbsp;path — becoming a&nbsp;_real&nbsp;_warrior.
+In Season 2, we see this transition towards the destruction of that personality, which Thorfinn struggled with:&nbsp;_“without hate, I’m empty.”_&nbsp;This allowed his later transformation, being “reborn” and following the&nbsp;_true_&nbsp;path — becoming a&nbsp;_real_&nbsp;warrior.
 
  ![](/uploads/image_99639.png)
 
@@ -76,4 +76,4 @@ For many years I’ve engaged with a similar perspective towards religious tradi
 
 This path can take many forms and it’s why the story is so impactful, even though almost no one will experience its original form through direct violence and war. But the darkness, rage, resentment and thirst for power are universal and deeply felt.&nbsp;For someone in need, explaining what a “true warrior” is in conversation or through an essay might not resonate deeply. But witnessing it in a story, in all its literary and visual mastery, will have a radically different effect.&nbsp;Vinland Saga represents the pinnacle of what art can achieve: it captivates, draws you in, shifts your perspective, and compels you to align yourself with the ultimate Good.
 
- ![](/uploads/image_99647.png)
+ ![](/uploads/image_99647.webp)

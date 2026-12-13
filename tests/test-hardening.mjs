@@ -293,7 +293,7 @@ test('Books renders the selected cover layout with working original download and
   const books=await parseBooks(await readFile('src/content/pages/books.md','utf8'));assert.equal(books.length,2);
   const html=await(await fetch(base+'/pages/books')).text();
   assert.equal((html.match(/<article class="bk">/g)||[]).length,2);
-  assert.match(html,/Cover coming soon/);assert.doesNotMatch(html,/href="\/pages\/the-altar-and-the-machine"/);
+  assert.match(html,/bk-soon-title/);assert.doesNotMatch(html,/coming soon/i);assert.doesNotMatch(html,/href="\/pages\/the-altar-and-the-machine"/);
   for(const book of books)for(const link of book.actions)assert.ok(html.includes(link.href.replaceAll('&','&amp;')));
   assert.deepEqual(books[1].actions.map(a=>a.label),['Blog','PDF','EPUB','Paperback']);
   assert.equal((await fetch(base+books[1].image)).status,200);
@@ -320,6 +320,6 @@ test('audit polish supplies post context, semantic lists and recovery paths',asy
   const library=await(await fetch(base+'/library')).text();assert.match(library,/class="skip-link" href="#main"/);assert.match(library,/class="library-intro"/);
   const login=await(await fetch(base+'/login')).text();assert.match(login,/<main><form/);assert.match(login,/<meta name="description"/);
   const missing=await fetch(base+'/this-page-does-not-exist');assert.equal(missing.status,404);assert.match(await missing.text(),/class="recovery-links"/);
-  const search=await(await fetch(base+'/search')).text();assert.match(search,/<h1 class="entry-title">Search<\/h1>/);assert.match(search,/search\?q=beauty/);
+  const search=await(await fetch(base+'/search')).text();assert.match(search,/<h1 class="sr-only">Search<\/h1>/);assert.deepEqual([...search.matchAll(/data-scope="(\w+)"/g)].map(m=>m[1]),['all','blog','podcast','library']);
   assert.equal(displayTitle('In Search of the Infinite - Anchors of Being'),'In Search of the Infinite: Anchors of Being');
 });

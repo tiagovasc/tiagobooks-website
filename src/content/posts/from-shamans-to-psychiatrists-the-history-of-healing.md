@@ -16,7 +16,7 @@ artwork:
   year: '1781'
 ---
 
-**_A book review of&nbsp;_The Discovery of the Unconscious _- Psychosis and Human Nature’ by_ Henri Ellenberger**
+**_A book review of&nbsp;‘_The Discovery of the Unconscious - Psychosis and Human Nature_’ by_ Henri Ellenberger**
 
 It is truly mind-blowing that such a book even exists. Ellenberger set out to do a seemingly impossible task, yet somehow succeeded in tracking the discovery of the unconscious from its beginnings in prehistory up to the late twentieth century. This narrative covers not only the history of dynamic psychiatry itself but expands into the surrounding sociological, economic, political, cultural, medical, and philosophical background. At times it feels like overkill, but it nevertheless provides an incredibly helpful context to understand how and why certain ideas developed. In many chapters, I felt I had just read an entire book on that historical period alone, even outside of psychiatry. And in a way, I did.
 

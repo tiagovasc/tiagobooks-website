@@ -1,6 +1,6 @@
 ---
 title: "Divine Journeys"
-subtitle: "In Search of the Infinite: Chapter 1"
+subtitle: "In Search of the Infinite: Volume 1, Chapter 1"
 date: 2017-03-12 11:50:00-05:00
 tags:
 - In Search of the Infinite
@@ -22,7 +22,7 @@ thumbnailCrop:
 
 This chapter is part of the book _In Search of the Infinite_. The table of contents and introduction are available [here](/posts/in-search-of-the-infinite-introduction), and all chapters are listed [here](/tag/In-Search-of-the-Infinite).
 
- ![](/uploads/image_98389.png)
+ ![](/uploads/image_98389.webp)
 
 > “The strength of a person’s spirit would then be measured by how much ‘truth’ he could tolerate, or more precisely, to what extent he needs to have it diluted, disguised, sweetened, muted, falsified.” -Friedrich Nietzsche
 

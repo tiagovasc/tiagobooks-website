@@ -1,69 +1,56 @@
 ---
 import Base from '../layouts/Base.astro';
-import {getListedPosts,longDate} from '../lib/content';
-import {isBlogPostVisible,displayTitle} from '../lib/post-presentation.mjs';
-const recentPosts=(await getListedPosts()).filter(p=>isBlogPostVisible(p)).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
-// 4 Nov 2026 redesign: one search box for blog, library and TBR, grouped results.
-// The previous page is preserved in ../private/simplify-header-20261104/before/src/pages/search.astro.
+// 13 Dec 2026: one bar, one filter for each part of the site, and the results. Nothing else.
 ---
 <Base title="Search" path="/search">
-  <h1 class="entry-title">Search</h1>
-  <p class="search-guidance">Find essays, books and books to read by title, author or subject.</p>
-  <div class="search-suggestions" id="search-suggestions">Try <a href="/search?q=beauty">beauty</a>, <a href="/search?q=Heidegger">Heidegger</a> or <a href="/search?q=consciousness">consciousness</a>.</div>
+  <h1 class="sr-only">Search</h1>
   <form class="ss-form" role="search" id="ss-form">
-    <label class="ss-box"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><input id="ss-q" type="search" placeholder="Search posts, books and TBR" aria-label="Search posts, books and TBR" autocomplete="off" spellcheck="false" autofocus /></label>
+    <label class="ss-box"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><input id="ss-q" type="search" placeholder="Search" aria-label="Search the website" autocomplete="off" spellcheck="false" autofocus /></label>
   </form>
-  <nav class="ss-scopes" aria-label="Search scope">
-    <button type="button" data-scope="all" aria-pressed="true">All<span data-count="all"></span></button>
-    <button type="button" data-scope="blog" aria-pressed="false">Blog<span data-count="blog"></span></button>
-    <button type="button" data-scope="library" aria-pressed="false">Library<span data-count="library"></span></button>
-    <button type="button" data-scope="tbr" aria-pressed="false">TBR<span data-count="tbr"></span></button>
+  <nav class="ss-scopes" aria-label="Search in">
+    <button type="button" data-scope="all" aria-pressed="true">All</button>
+    <button type="button" data-scope="blog" aria-pressed="false">Blog</button>
+    <button type="button" data-scope="podcast" aria-pressed="false">Podcast</button>
+    <button type="button" data-scope="library" aria-pressed="false">Library</button>
   </nav>
   <p class="ss-status" id="ss-status" role="status"></p>
   <button type="button" class="ss-more" id="ss-retry" hidden>Retry search</button>
-  <section id="searchStart" class="search-start" data-post-total={recentPosts.length}>
-    <h2>Recent posts</h2><div class="recent-posts">{recentPosts.slice(0,3).map(p=><a href={p.data.externalUrl||`/posts/${p.id}`}><span>{displayTitle(p.data.title)}</span><small>{longDate(p.data.date)}</small></a>)}</div>
-    <section id="readingStart" hidden><h2>Reading now</h2><div id="readingNow" class="reading-now"></div></section>
-  </section>
   <div id="ss-results"></div>
   <script>
-    import {searchCatalogue,tbrHref,tbrLabel} from '../lib/catalogue-search.mjs';
+    import {searchCatalogue} from '../lib/catalogue-search.mjs';
     const $=(id:string)=>document.getElementById(id) as any;
     const esc=(s:any)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'} as any)[c]);
-    const LABEL:any={blog:'Blog',library:'Library',tbr:'TBR'};
-    let scope='all',token=0,renderToken=0,timer:any=0,pagefind:any=null,lastQuery='';const data:any={};let last:any={blog:null,library:[],tbr:[]};const limit:any={};
+    const LABEL:any={blog:'Blog',podcast:'Podcast',library:'Library',pages:'Pages'};
+    // Pages such as About have no filter of their own; they appear under All.
+    const KINDS=['blog','podcast','library','pages'];
+    let scope='all',token=0,renderToken=0,timer:any=0,pagefind:any=null,lastQuery='';const data:any={};let last:any={};const limit:any={};
     async function loadPagefind(){if(!pagefind){const url=new URL('/pagefind/pagefind.js',location.origin).href;pagefind=await import(/* @vite-ignore */ url);}return pagefind}
     // Library search uses the public list plus descriptions (so a description still matches), loaded in parallel.
     async function libraryBooks(){const [list,desc]=await Promise.all([fetch('/books.json?view=public'),fetch('/book-descriptions.json')]);if(!list.ok||!desc.ok)throw Error('unavailable');const d=await list.json(),map=await desc.json();return (Array.isArray(d)?d:d.books).map((b:any)=>b.has_description?{...b,description:map[b.id]||''}:b)}
-    async function catalogue(kind:string){if(!data[kind]){if(kind==='library')data[kind]=await libraryBooks();else{const r=await fetch('/tbr-catalogue.json');if(!r.ok)throw Error('unavailable');data[kind]=(await r.json()).books}}return data[kind]}
-    async function blogResults(q:string){const pf=await loadPagefind();const r=await pf.search(q);return {total:r.results.length,load:(n:number)=>Promise.all(r.results.slice(0,n).map((x:any)=>x.data()))}}
+    async function library(){return data.library||=await libraryBooks()}
+    // Posts, episodes and pages share one index; each entry carries its section (src/layouts/Entry.astro).
+    async function writing(q:string,section:string){const pf=await loadPagefind();const r=await pf.search(q,{filters:{section}});return {total:r.results.length,load:(n:number)=>Promise.all(r.results.slice(0,n).map((x:any)=>x.data()))}}
     // Results use the library's small web thumbnails (about a tenth of the bytes); the full cover is the fallback.
     const thumb=(c:string)=>{const m=/^covers\/([^\/]+?)(?:\.[A-Za-z0-9]+)?$/.exec(c||'');return m?'covers/web/'+m[1]+'.jpg':c};
-    function bookRow(b:any,kind:string){const href=kind==='library'?'/library#book/'+encodeURIComponent(b.id):tbrHref(b);
-      const shop=kind==='tbr'?tbrLabel(b):'';
-      const meta=[b.author,kind==='library'?b.subject:shop].filter(Boolean).join(' · ');
-      return `<a class="ss-row" href="${esc(href)}"><span class="ss-cover">${b.cover?`<img src="/${esc(thumb(b.cover))}" data-full="/${esc(b.cover)}" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.full){this.src=this.dataset.full;this.removeAttribute('data-full')}else this.remove()">`:''}</span><span class="ss-text"><span class="ss-title">${esc(b.title||'Untitled')}</span>${meta?`<span class="ss-meta">${esc(meta)}</span>`:''}</span></a>`}
-    function postRow(d:any){const kind=d.url.startsWith('/pages/')?'Page':'';return `<a class="ss-row ss-post" href="${esc(d.url)}"><span class="ss-text"><span class="ss-title">${esc(d.meta?.title||d.url)}</span>${kind?`<span class="ss-meta">${kind}</span>`:''}${d.excerpt?`<span class="ss-excerpt">${d.excerpt}</span>`:''}</span></a>`}
+    const bookRow=(b:any)=>`<a class="ss-row" href="/library#book/${encodeURIComponent(b.id)}"><span class="ss-cover">${b.cover?`<img src="/${esc(thumb(b.cover))}" data-full="/${esc(b.cover)}" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.full){this.src=this.dataset.full;this.removeAttribute('data-full')}else this.remove()">`:''}</span><span class="ss-text"><span class="ss-title">${esc(b.title||'Untitled')}</span>${b.author?`<span class="ss-meta">${esc(b.author)}</span>`:''}</span></a>`;
+    const postRow=(d:any)=>`<a class="ss-row ss-post" href="${esc(d.url)}"><span class="ss-text"><span class="ss-title">${esc(d.meta?.title||d.url)}</span>${d.excerpt?`<span class="ss-excerpt">${d.excerpt}</span>`:''}</span></a>`;
     async function run(){const q=$('ss-q').value.trim(),t=++token;const u=new URL(location.href);if(q)u.searchParams.set('q',q);else u.searchParams.delete('q');if(scope!=='all')u.searchParams.set('scope',scope);else u.searchParams.delete('scope');history.replaceState(null,'',u);
       renderToken++;$('ss-retry').hidden=true;$('ss-results').innerHTML='';
       if(q!==lastQuery){for(const k of Object.keys(limit))delete limit[k];lastQuery=q}
-      $('search-suggestions').hidden=Boolean(q);$('searchStart').hidden=Boolean(q);if(!q)showStart();
-      if(!q){last={blog:null,library:[],tbr:[]};/* Start counts remain available while the query is empty. */$('ss-status').textContent='';$('ss-results').setAttribute('aria-busy','false');return}
+      if(!q){last={};$('ss-status').textContent='';$('ss-results').setAttribute('aria-busy','false');return}
       $('ss-status').textContent='Searching…';$('ss-results').setAttribute('aria-busy','true');
-      try{const [blog,lib,tbr]=await Promise.all([blogResults(q).catch(()=>null),catalogue('library').then(b=>searchCatalogue(b,q)).catch(()=>null),catalogue('tbr').then(b=>searchCatalogue(b,q)).catch(()=>null)]);
-        if(t!==token)return;last={blog,library:lib,tbr};await render()}catch(e){if(t===token){$('ss-status').textContent='Search is unavailable right now.';$('ss-retry').hidden=false;$('ss-results').setAttribute('aria-busy','false')}}}
+      try{const [blog,podcast,pages,books]=await Promise.all([...['Blog','Podcast','Pages'].map(section=>writing(q,section).catch(()=>null)),library().then(b=>searchCatalogue(b,q)).catch(()=>null)]);
+        if(t!==token)return;last={blog,podcast,library:books,pages};await render()}catch(e){if(t===token){$('ss-status').textContent='Search is unavailable right now.';$('ss-retry').hidden=false;$('ss-results').setAttribute('aria-busy','false')}}}
     async function render(){const t=token,r=++renderToken,s=scope,result=last;const current=()=>t===token&&r===renderToken;
       $('ss-results').setAttribute('aria-busy','true');
-      const kinds=s==='all'?['blog','library','tbr']:[s];
-      const groups=await Promise.all(kinds.map(async k=>{const count=k==='blog'?result.blog?.total:result[k]?.length;if(!count)return '';
-        const n=s==='all'?5:(limit[k]||40);
-        try{const rows=k==='blog'?(await result.blog.load(n)).map(postRow):result[k].slice(0,n).map((b:any)=>bookRow(b,k));
-          return `<section class="ss-group">${s==='all'?`<h2 class="ss-group-h"><span>${LABEL[k]}</span><span class="leader"></span><span class="ss-group-n">${count}</span></h2>`:''}${rows.join('')}${count>n?`<button type="button" class="ss-more" data-more="${k}">${s==='all'?'Show all '+count+' in '+LABEL[k]:'Show more'}</button>`:''}</section>`
+      const kinds=s==='all'?KINDS:[s];const found=(k:string)=>(k==='library'?result[k]?.length:result[k]?.total)||0;
+      const groups=await Promise.all(kinds.map(async k=>{const count=found(k);if(!count)return '';
+        const n=s!=='all'?(limit[k]||40):k==='pages'?count:5;
+        try{const rows=k==='library'?result[k].slice(0,n).map(bookRow):(await result[k].load(n)).map(postRow);
+          return `<section class="ss-group">${s==='all'?`<h2 class="ss-group-h">${LABEL[k]}</h2>`:''}${rows.join('')}${count>n?`<button type="button" class="ss-more" data-more="${k}">${s==='all'?`All ${count} in ${LABEL[k]}`:'Show more'}</button>`:''}</section>`
         }catch{if(current())result[k]=null;return ''}}));
       if(!current())return;
-      const counts:any={blog:result.blog?.total||0,library:result.library?.length||0,tbr:result.tbr?.length||0};counts.all=counts.blog+counts.library+counts.tbr;
-      for(const el of document.querySelectorAll<HTMLElement>('[data-count]'))el.textContent=el.dataset.count!=='all'&&result[el.dataset.count!]===null?'':String(counts[el.dataset.count!]);
-      const failed=kinds.filter(k=>result[k]===null),shown=kinds.reduce((n,k)=>n+counts[k],0);
+      const failed=kinds.filter(k=>result[k]===null),shown=kinds.reduce((n,k)=>n+found(k),0);
       let message=shown?'':s==='all'?'No results. Try another word.':`No results in ${LABEL[s]}. Try another word or choose All.`;
       if(failed.length)message=failed.length===kinds.length&&s==='all'?'Search is unavailable right now. Please retry.':(shown||failed.length===kinds.length?'':'No matches in the available sources. ')+`${failed.map(k=>LABEL[k]).join(', ')} search is unavailable. Please retry.`;
       $('ss-status').textContent=message;$('ss-retry').hidden=!failed.length;$('ss-results').innerHTML=groups.join('');$('ss-results').setAttribute('aria-busy','false')}
@@ -73,17 +60,8 @@ const recentPosts=(await getListedPosts()).filter(p=>isBlogPostVisible(p)).sort(
     $('ss-form').addEventListener('submit',(e:Event)=>{e.preventDefault();clearTimeout(timer);run()});
     $('ss-retry').addEventListener('click',()=>{clearTimeout(timer);run()});
     $('ss-q').addEventListener('input',()=>{clearTimeout(timer);token++;renderToken++;$('ss-results').innerHTML='';$('ss-retry').hidden=true;$('ss-status').textContent=$('ss-q').value.trim()?'Searching…':'';timer=setTimeout(run,140)});
-    const start=new URL(location.href);$('ss-q').value=start.searchParams.get('q')||'';const s=start.searchParams.get('scope');if(s&&LABEL[s])scope=s;
+    const start=new URL(location.href);$('ss-q').value=start.searchParams.get('q')||'';const s=start.searchParams.get('scope');if(s&&s!=='pages'&&LABEL[s])scope=s;
     for(const b of document.querySelectorAll<HTMLElement>('[data-scope]'))b.setAttribute('aria-pressed',String(b.dataset.scope===scope));
-    let startPreview:any=null;
-    async function showStart(){
-      try{if(!startPreview){const r=await fetch('/api/library-preview');if(!r.ok)return;startPreview=await r.json();}if($('ss-q').value.trim())return;
-        const counts:any={blog:Number($('searchStart').dataset.postTotal),library:startPreview.owned.total,tbr:startPreview.totals.all};counts.all=counts.blog+counts.library+counts.tbr;
-        for(const el of document.querySelectorAll<HTMLElement>('[data-count]'))el.textContent=String(counts[el.dataset.count!]||0);
-        const reading=startPreview.owned.books.filter((b:any)=>b.read_status==='reading');$('readingStart').hidden=!reading.length;
-        $('readingNow').innerHTML=reading.map((b:any)=>`<a href="/library#book/${encodeURIComponent(b.id)}">${b.cover?`<img src="/${esc(thumb(b.cover))}" alt="" loading="lazy"/>`:''}<span>${esc(b.title)}</span><small>${esc(b.author)}</small></a>`).join('');
-      }catch{/* Recent posts remain available when the catalogue is offline. */}
-    }
-    loadPagefind().catch(()=>{});if($('ss-q').value)run();else showStart();
+    loadPagefind().catch(()=>{});if($('ss-q').value)run();
   </script>
 </Base>

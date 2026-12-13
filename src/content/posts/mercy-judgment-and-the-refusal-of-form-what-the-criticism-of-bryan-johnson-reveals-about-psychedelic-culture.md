@@ -36,7 +36,7 @@ This is where the rhetoric of acceptance becomes confused. Acceptance is not a n
 
 The Christian tradition has always understood this tension. In the icon of Christ Pantocrator, Christ is often depicted holding a book in one hand while the other hand is raised in blessing. The book is commonly interpreted as the Gospel book, but it’s also connected to the Book of Life and, especially when closed or placed in an eschatological context, the Book of Judgment, the measure by which all things are revealed for what they truly are. The blessing signifies mercy, forgiveness, and the healing of the sinner. The image does not resolve the tension by abolishing one side. It presents the ideal as the union of both, not mercy without truth and not truth without mercy, but the perfect reconciliation of judgment and love.
 
- ![](/uploads/image_141634.png)
+ ![](/uploads/image_141634.webp)
 
 That symbolism matters because the human problem it expresses is not abstract. Every parent, teacher, leader, and friend has to face it. How does one love without becoming permissive, or judge without becoming cruel? How does one uphold a standard without turning into the standard, or correct another person while remembering one’s own need for correction?
 

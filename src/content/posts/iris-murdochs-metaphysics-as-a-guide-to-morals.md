@@ -16,7 +16,7 @@ artwork:
 
 #### Rescuing the Ultimate Good
 
- ![](/uploads/image_122963.png)
+ ![](/uploads/image_122963.webp)
 
 I read The Sovereignty of Good many years ago, and I was deeply&nbsp; impressed by Murdoch’s writing and her worldview, particularly in&nbsp; bringing back Plato’s ultimate Good, which at the time deeply helped me&nbsp; better understand religion and what the concept of God meant. I always&nbsp; knew of her other work of Metaphysics as a Guide to Morals, but given&nbsp; how long it was, I was intimidated by it for several years until I&nbsp; finally gained the courage to read it. My intimidation wasn’t misguided.&nbsp; It’s a very difficult work, and at times very tedious. It’s also very&nbsp; long, around 600 pages (with a very small font, mind you). Also, the&nbsp; book doesn’t always feel the most coherent and logical. It feels a bit&nbsp; scattered, almost like my own writing, funny enough. I felt like I was&nbsp; tasting my own medicine.&nbsp;
 

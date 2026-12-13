@@ -1,6 +1,6 @@
 ---
 title: "Despair"
-subtitle: "In Search of the Infinite: Chapter 4"
+subtitle: "In Search of the Infinite: Volume 2, Chapter 4"
 date: 2017-11-21 05:41:00-06:00
 tags:
 - In Search of the Infinite
@@ -121,4 +121,4 @@ I’ve recently decided to try DMT the day after my 30th birthday. I’m not ent
 Some might see this approach as overly cautious, but I would argue the opposite. My recent mystical experience has only strengthened my conviction that these substances must be approached with care and reverence. If that experience had occurred just a year earlier, I don’t believe I would have had the intellectual framework or emotional grounding to integrate it as I have now. Instead, I would have been completely disoriented and likely too shaken to ever consider psychedelics again. Even with my current perspective, the experience was destabilizing in many ways—a profound upheaval of my assumptions and perceptions. But it was manageable, something I could process and learn from. Without the proper grounding, I might have been consumed by fear or confusion, unable to make sense of what I encountered. And these experiences don’t come close to the immersive intensity of DMT. From what I’ve read and heard, DMT takes you beyond anything LSD can offer, plunging you into realms that defy description and comprehension. It’s not just a journey inward—it’s a total dissolution of self, a direct confrontation with the unknown. The prospect excites me, but it also reinforces the need for respect and preparation. DMT is not something to approach lightly or impulsively. By giving myself seven years to prepare, I’m granting myself the time to grow into the kind of person who can face that experience with clarity and openness. I want to approach it not with reckless curiosity, but with a sense of readiness—however incomplete that readiness may ultimately be. When the time comes, it will still require a leap of faith, but at least it will be a deliberate one.
 
 **Previous:&nbsp;** [In Search of the Infinite: Volume 2 Chapter 3 - Demons](/posts/in-search-of-the-infinite-demons-volume-2-chapter-3)  
-**Next:&nbsp;** I[n Search of the Infinite: Volume 3 Chapter 1 - Anchors of Being](/posts/in-search-of-the-infinite-anchors-of-being-volume-3-chapter-1)
+**Next:&nbsp;** [In Search of the Infinite: Volume 3 Chapter 1 - Anchors of Being](/posts/in-search-of-the-infinite-anchors-of-being-volume-3-chapter-1)

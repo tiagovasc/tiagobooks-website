@@ -1,6 +1,6 @@
 ---
 title: "Anchors of Being"
-subtitle: "In Search of the Infinite: Chapter 1"
+subtitle: "In Search of the Infinite: Volume 3, Chapter 1"
 date: 2017-12-17 05:43:00-06:00
 tags:
 - In Search of the Infinite

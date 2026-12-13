@@ -32,6 +32,9 @@ export default function rehypeContent() {
               const swap = size.orientation >= 5;
               p.width ??= swap ? size.height : size.width;
               p.height ??= swap ? size.width : size.height;
+              // Article images are capped in height (unified.css); the ratio lets the width follow without distortion.
+              const ratio = Number(p.width) / Number(p.height);
+              if (ratio > 0 && Number.isFinite(ratio)) p.style = `--ratio:${ratio.toFixed(4)}${p.style ? ';' + p.style : ''}`;
             }));
           }
         }

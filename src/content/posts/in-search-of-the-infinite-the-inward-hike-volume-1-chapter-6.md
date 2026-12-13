@@ -1,6 +1,6 @@
 ---
 title: "The Inward Hike"
-subtitle: "In Search of the Infinite: Chapter 6"
+subtitle: "In Search of the Infinite: Volume 1, Chapter 6"
 date: 2017-08-09 05:25:00-05:00
 tags:
 - In Search of the Infinite

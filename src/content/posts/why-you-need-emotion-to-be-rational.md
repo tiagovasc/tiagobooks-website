@@ -17,7 +17,7 @@ artwork:
   source: https://commons.wikimedia.org/wiki/File:F%C3%BCssli_-_Lady_Macbeth_con_los_pu%C3%B1ales_(1812)_Tate.jpg
 ---
 
-**_A book review of&nbsp;_ Descartes’ Error** &nbsp; **_- Psychosis and Human Nature’ by&nbsp;_Antonio Damasio**
+**_A book review of&nbsp;‘_Descartes’ Error_’ by_ Antonio Damasio**
 
 I saw this book referenced frequently, along with Damasio himself, and always with a positive connotation, so I eventually decided to give it a shot. I was expecting a common pop-psychology or neuroscience book pointing out how the mind isn’t immaterial and depends on the brain. While it does do that, it certainly does a lot more, and it is a lot more technical and in-depth than I expected. Damasio’s main thesis is that feelings cannot be divorced from reason because reason requires emotion at a very primordial level. The duality is a lot blurrier than commonly assumed, and the brain and body have an inseparable connection that constructs human consciousness. It is not only that the mind depends on the brain, but it also depends on the body, mainly because of the somatic aspect of emotion that later contributes to cognition.
 

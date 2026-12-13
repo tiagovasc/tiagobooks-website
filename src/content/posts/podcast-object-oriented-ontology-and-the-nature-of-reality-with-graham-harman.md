@@ -61,7 +61,7 @@ https://www.youtube.com/embed/xe-kQxriQZ4?rel=1
 
 ## Full Transcript
 
-**Tiago (Host):&nbsp;**Hello everyone. Welcome to another episode of the Anagoge podcast. Today we have Graham Harman. It is a very big pleasure to have him on. I just recently read his book which I highly recommend you check out. It is titled Object-Oriented Ontology: A New Theory of Everything. Something that really surprised me was that it is both quite technical but also quite accessible at the same time. I think that is always the perfect mix. I was very impressed and Harman was kind enough to accept the invitation. I am really looking forward to the conversation. Harman thank you so much for coming.
+**Tiago (Host):**&nbsp;Hello everyone. Welcome to another episode of the Anagoge podcast. Today we have Graham Harman. It is a very big pleasure to have him on. I just recently read his book which I highly recommend you check out. It is titled Object-Oriented Ontology: A New Theory of Everything. Something that really surprised me was that it is both quite technical but also quite accessible at the same time. I think that is always the perfect mix. I was very impressed and Harman was kind enough to accept the invitation. I am really looking forward to the conversation. Harman thank you so much for coming.
 
 **Graham Harman (Guest):**&nbsp;It is really my pleasure. Thanks for inviting me.
 
