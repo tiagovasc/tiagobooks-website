@@ -38,7 +38,7 @@ test('the browser bar colour follows the site appearance choice and returns to t
 test('phone polish rules stay in the shared stylesheet',async()=>{
   const css=await read('public/unified.css');
   assert.match(css,/@media\(max-width:1100px\)\{\.site-shell \.shell-brand\{justify-self:start/);
-  assert.match(css,/\.pc-mobile-date,\.pc-reading\{font-size:12px\}/);
+  assert.match(css,/\.pc-reading\{font-size:12px\}/);
   assert.match(css,/\.public-library \.lrow \.l-rating:not\(:has\(button\.on\)\)\{display:none!important\}/);
 });
 

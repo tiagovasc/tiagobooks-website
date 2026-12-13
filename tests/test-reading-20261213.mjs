@@ -52,3 +52,8 @@ test('on phones the heart is a small mark that never takes a tap',()=>{
   const phone=css.slice(css.indexOf('Phones are for readers'));
   assert.match(phone,/\.favorite\{width:20px;height:20px;[^}]*pointer-events:none\}/);assert.match(phone,/\.favorite:not\(\.is-favorite\)\{display:none\}/);
 });
+test('blog cards start the title level with the picture and keep one date beside the reading time',()=>{
+  assert.match(css,/\.post-card \.pc-title\{margin-top:0;text-box:trim-start cap alphabetic\}/);
+  const card=read('dist/blog.html').match(/<li class="h-entry post-card"[\s\S]*?<\/li>/)[0];
+  assert.equal(card.match(/<time/g).length,1);assert.match(card,/pc-reading"><time/);
+});
