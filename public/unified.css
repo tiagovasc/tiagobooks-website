@@ -759,8 +759,8 @@ body:is([data-tab=reading],[data-tab=next]) .gh>:not(.sr){visibility:hidden}
 #browseSheet{padding-bottom:0}.browse-actions{flex:none;padding:16px 0 24px}/* Only the options scroll: a button strip that sticks inside the panel left a stray yellow line at some window sizes. */
 #browseSheet[open]{display:flex;flex-direction:column;overflow:hidden}.browse-scroll{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin-inline:-24px;padding:2px 24px 6px}@media(max-width:760px){.browse-scroll{margin-inline:-20px;padding-inline:20px}}@media(max-width:760px){.browse-actions{padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
 
-/* Talks, Podcast and Interviews on phones (13 Dec 2026): what it is, who with and when come first, then the picture, then the details. Wider screens keep the picture beside the text. reading-flow keeps the keyboard in the order seen. */
-@media(max-width:760px){
+/* Talks, Podcast and Interviews in one column, on phones and tablets (13 Dec 2026): what it is, who with and when come first, then the picture, then the details. Wider screens keep the picture beside the text. reading-flow keeps the keyboard in the order seen. */
+@media(max-width:1100px){
  .ep{display:flex;flex-direction:column;gap:0;reading-flow:flex-visual}
  .ep-body{display:contents}
  .ep-body h2{order:1;margin:0 0 4px}

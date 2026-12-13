@@ -5,8 +5,8 @@ interface Props { body: string }
 const talks=await parseTalks(Astro.props.body);
 ---
 <section class="ep-list talk-list" aria-label="Talks">
-  {talks.map(item=><article class="ep">
-    <VideoPreview id={item.id} title={item.title} image={item.image}/>
+  {talks.map((item,i)=><article class="ep">
+    <VideoPreview id={item.id} title={item.title} image={item.image} first={i===0}/>
     <div class="ep-body">
       <div class="media-meta"><time datetime={item.year}>{item.year}</time>{item.event&&<span> · {item.event}</span>}</div>
       <h2><a href={item.transcript}>{item.title}</a></h2>

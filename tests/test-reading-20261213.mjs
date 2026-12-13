@@ -57,9 +57,16 @@ test('blog cards start the title level with the picture and keep one date beside
   const card=read('dist/blog.html').match(/<li class="h-entry post-card"[\s\S]*?<\/li>/)[0];
   assert.equal(card.match(/<time/g).length,1);assert.match(card,/pc-reading"><time/);
 });
-test('talks, podcast and interviews put the title before the picture on phones only',()=>{
-  const start=css.indexOf('/* Talks, Podcast and Interviews on phones'),block=css.slice(start,css.indexOf('/* Phones are for readers'));
-  assert.ok(start>0);assert.match(block,/^[^\n]*\n@media\(max-width:760px\)\{/);assert.equal(block.match(/@media/g).length,1);
+test('talks, podcast and interviews put the title before the picture wherever they stack in one column',()=>{
+  const start=css.indexOf('/* Talks, Podcast and Interviews in one column'),block=css.slice(start,css.indexOf('/* Phones are for readers'));
+  assert.ok(start>0);assert.match(block,/^[^\n]*\n@media\(max-width:1100px\)\{/);assert.equal(block.match(/@media/g).length,1);
   const order=name=>Number(block.match(new RegExp(`${name}\\{order:(\\d)`))[1]);
   assert.deepEqual(['h2','\\.ep-guest','\\.media-meta','\\.ep-thumb','\\.ep-desc','\\.ep-actions'].map(order),[1,2,3,4,5,6]);
+});
+test('the first picture on talks, podcast and interviews loads at once and the rest wait',()=>{
+  for(const page of ['talks','podcast-overview','interviews']){
+    const pictures=[...read(`dist/pages/${page}.html`).matchAll(/<div class="ep-video">[\s\S]*?<img ([^>]*)>|<a class="ep-thumb"[\s\S]*?<img ([^>]*)>/g)].map(m=>m[1]||m[2]);
+    assert.ok(pictures.length>1,page);assert.match(pictures[0],/loading="eager" fetchpriority="high"/,page);
+    for(const later of pictures.slice(1)){assert.match(later,/loading="lazy"/,page);assert.doesNotMatch(later,/fetchpriority/,page)}
+  }
 });

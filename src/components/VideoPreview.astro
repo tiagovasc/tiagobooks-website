@@ -1,10 +1,10 @@
 ---
-interface Props { id: string; title: string; image: string }
-const {id,title,image}=Astro.props;
+interface Props { id: string; title: string; image: string; first?: boolean }
+const {id,title,image,first=false}=Astro.props;
 ---
 <div class="ep-video">
   <button type="button" data-video-id={id} aria-label={`Play video: ${title}`}>
-    <img src={image} alt="" loading="lazy" decoding="async" width="1280" height="720" />
+    <img src={image} alt="" loading={first?"eager":"lazy"} fetchpriority={first?"high":undefined} decoding="async" width="1280" height="720" />
     <span class="ep-play" aria-hidden="true"></span>
   </button>
 </div>

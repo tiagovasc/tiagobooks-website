@@ -5,11 +5,11 @@ import { getEpisodes } from '../lib/episodes';
 const episodes = await getEpisodes();
 ---
 <section class="ep-list" aria-label="Episodes" data-pagefind-ignore>
-  {episodes.map((e) => (
+  {episodes.map((e, i) => (
     <article class="ep">
       <a class="ep-thumb" href={e.href} tabindex="-1" aria-hidden="true" style={`--episode-position:${e.crop.x}% ${e.crop.y}%;--episode-zoom:${e.crop.zoom}`}>
         {e.image
-          ? <img src={e.image} alt="" loading="lazy" decoding="async" width="1280" height="720" />
+          ? <img src={e.image} alt="" loading={i===0?"eager":"lazy"} fetchpriority={i===0?"high":undefined} decoding="async" width="1280" height="720" />
           : e.youtubeId ? <img src={`https://i.ytimg.com/vi/${e.youtubeId}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" /> : <span class="ep-thumb-empty">Anagoge Podcast</span>}
       </a>
       <div class="ep-body">

@@ -5,9 +5,9 @@ interface Props { body: string }
 const interviews = parseInterviews(Astro.props.body);
 ---
 <section class="ep-list interview-list" aria-label="Interviews">
-  {interviews.map((item) => (
+  {interviews.map((item, i) => (
     <article class="ep">
-      <VideoPreview id={item.id} title={item.title} image={item.image}/>
+      <VideoPreview id={item.id} title={item.title} image={item.image} first={i===0}/>
       <div class="ep-body">
         {item.year && <time datetime={item.year}>{item.year}</time>}
         <h2>{item.title}</h2>
