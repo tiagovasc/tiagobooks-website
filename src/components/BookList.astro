@@ -6,9 +6,9 @@ const books=await parseBooks(Astro.props.body);
 <div class="bk-list">
   {books.map(book=><article class="bk">
     {book.image?<a class="bk-cover" href={book.href}><img src={book.image} alt={`Cover of ${book.title}: ${book.subtitle}`} width="875" height="1463" loading="lazy"/></a>:
-      <div class="bk-cover bk-soon" role="img" aria-label={`${book.title}: ${book.subtitle}`}>
+      <div class="bk-cover bk-soon" role="img" aria-label={`${book.title}: ${book.subtitle}. Cover coming soon`}>
         <span class="bk-soon-title">{book.title}</span><span class="bk-soon-sub">{book.subtitle}</span>
-        <span class="bk-soon-author">Tiago Faleiro</span>
+        <span class="bk-soon-tag">Cover coming soon</span><span class="bk-soon-author">Tiago Faleiro</span>
       </div>}
     <div class="bk-body">
       <p class="bk-meta">{book.year}{book.forthcoming&&' (forthcoming)'}{book.publisher&&` · ${book.publisher}`}</p>
