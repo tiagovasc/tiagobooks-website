@@ -6,7 +6,7 @@ page: true
 
 ## The Altar and the Machine: Technology, Meaning and the Sacred (2027)
 
-_(forthcoming, James Clarke) &nbsp;_
+_(forthcoming, The Lutterworth Press) &nbsp;_
 
 A cultural critique of the modern technological crisis. Drawing on Heidegger and cognitive science, I argue that civilization has organized itself around instrumental reason, treating everything as a standing reserve to be optimized and stripping reality of its sacred character. AI is the apex of this: systems possessing immense intelligence but no understanding, no care, no grounding in the Good. When competitive pressures ensure no one slows down, and the systems guiding consequential decisions have no concept of what those decisions are for, the crisis is not technical but spiritual.
 
