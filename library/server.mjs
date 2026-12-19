@@ -100,9 +100,9 @@ button{background:var(--btn);color:var(--btn-ink);border-color:transparent;curso
 }
 
 // ---------- storage ----------
-async function db(method,query,body){
+async function db(method,query,body,timeout=10000){
   if(local)return localDB(local,method,query,body);
-  const res=await fetch(`${base}/rest/v1/${table}${query}`,{method,signal:AbortSignal.timeout(10000),headers:{apikey:key,Authorization:`Bearer ${key}`,'Content-Type':'application/json',Prefer:'return=representation'},body:body===undefined?undefined:JSON.stringify(body)});
+  const res=await fetch(`${base}/rest/v1/${table}${query}`,{method,signal:AbortSignal.timeout(timeout),headers:{apikey:key,Authorization:`Bearer ${key}`,'Content-Type':'application/json',Prefer:'return=representation'},body:body===undefined?undefined:JSON.stringify(body)});
   if(!res.ok)throw new Error(`Storage response ${res.status}`);
   return res.json();
 }
@@ -256,7 +256,7 @@ export const server=http.createServer(async(req,res)=>{
         const [row]=await db('GET','?id=eq.library&select=books,revision');if(!row)return send(res,503,{error:'Library unavailable'});
         const result=applyOperations(row.books,payload.operations,{isolateInvalid:true});
         if(result.changed){
-          const updated=await db('PATCH',`?id=eq.library&revision=eq.${row.revision}`,{books:result.books,revision:row.revision+1,updated_at:new Date().toISOString()});
+          const updated=await db('PATCH',`?id=eq.library&revision=eq.${row.revision}&select=revision`,{books:result.books,revision:row.revision+1,updated_at:new Date().toISOString()},25000);
           if(!updated.length)continue;snapshot=null;
         }
         return send(res,200,{results:result.results,revision:row.revision+(result.changed?1:0),base_revision:row.revision});
