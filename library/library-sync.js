@@ -97,7 +97,8 @@ export function createSync(hooks,options={}){
  function remove(id){const before=rendered.find(b=>b.id===id);if(!before)return;enqueue(recordFor(before,'library_member',false));before.library_member=false;}
  function schedule(ms=15000){if(stopped)return;clearTimeout(retryTimer);retryTimer=setTimeout(()=>{flush().catch(()=>{});},ms);}
  async function json(url,init={}){
-  const response=await request(url,{cache:'no-store',...init,signal:AbortSignal.timeout(20000)});
+  const timeout=init.method==='POST'?35000:20000;
+  const response=await request(url,{cache:'no-store',...init,signal:AbortSignal.timeout(timeout)});
   if(!response.ok){
    let detail;try{detail=(await response.json()).error;}catch{}
    const message=response.status===401?'Sign in again to sync. Your changes are kept on this device.':typeof detail==='string'?detail.slice(0,240):`Library request failed (HTTP ${response.status}). Your changes are kept on this device.`;
