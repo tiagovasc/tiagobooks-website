@@ -293,7 +293,7 @@ test('Books renders the selected cover layout with working original download and
   const books=await parseBooks(await readFile('src/content/pages/books.md','utf8'));assert.equal(books.length,2);
   const html=await(await fetch(base+'/pages/books')).text();
   assert.equal((html.match(/<article class="bk">/g)||[]).length,2);
-  assert.match(html,/bk-soon-title/);assert.doesNotMatch(html,/coming soon/i);assert.doesNotMatch(html,/href="\/pages\/the-altar-and-the-machine"/);
+  assert.match(html,/bk-soon-title/);assert.match(html,/<span class="bk-soon-tag">Cover coming soon<\/span>/);assert.doesNotMatch(html,/href="\/pages\/the-altar-and-the-machine"/);
   for(const book of books)for(const link of book.actions)assert.ok(html.includes(link.href.replaceAll('&','&amp;')));
   assert.deepEqual(books[1].actions.map(a=>a.label),['Blog','PDF','EPUB','Paperback']);
   assert.equal((await fetch(base+books[1].image)).status,200);
