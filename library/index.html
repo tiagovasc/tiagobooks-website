@@ -965,7 +965,7 @@ var SEED = [];
   }
   function isUnfinished(b){ return b.unfinished===true||(b.tags||[]).some(function(t){return String(t).toLowerCase()==="unfinished";}); }
   function statusLabel(b){return (LABEL[b.read_status]||b.read_status||"Unread")+(isUnfinished(b)?" (unfinished)":"");}
-  function ariaFor(b){ var y=fmtYear(b.publication_year); return (b.title||"Untitled")+", by "+(b.author||"unknown author")+(y?", published "+y:"")+(b.date_read?", read "+fmtDate(b.date_read,true):", "+statusLabel(b).toLowerCase())+(b.date_read&&isUnfinished(b)?", unfinished":""); }
+  function ariaFor(b){ var y=fmtYear(b.publication_year); return (b.title||"Untitled")+", by "+(b.author||"unknown author")+(y?", published "+y:"")+(b.date_read?(isUnfinished(b)?", unfinished, stopped ":", read ")+fmtDate(b.date_read,true):", "+statusLabel(b).toLowerCase()); }
   function cssq(s){ return (window.CSS&&CSS.escape)?CSS.escape(String(s)):String(s).replace(/["\\]/g,"\\$&"); }
 
   // ---------- dot-matrix lettering (5 x 7 grid, like the notch timer) ----------
@@ -1102,7 +1102,7 @@ var SEED = [];
 
   // ---------- covers and list renderers ----------
   function readHTML(b,shortDate){
-    if(isUnfinished(b))return '<span class="t-state">Unfinished</span>';
+    if(isUnfinished(b))return b.date_read?'<span class="t-state" title="Stopped '+esc(fmtDate(b.date_read,true))+'">Unfinished · '+esc(fmtDate(b.date_read,!shortDate))+'</span>':'<span class="t-state">Unfinished</span>';
     if(acquisitionSort()&&publicView())return '<span class="t-state">'+esc(LABEL[b.read_status]||'Unread')+'</span>';
     if(acquisitionSort())return '<span class="t-state" title="'+esc(acquisitionInfo(b))+'">'+esc(b.acquisition_basis==="purchase_receipt"?fmtDate(b.acquired_date,true):b.acquisition_basis==="user_recent"||b.acquisition_basis==="user_trip"?"~ Oct 2026":b.acquisition_basis==="goodreads_added"?"GR "+fmtDate(b.goodreads_date_added,true):b.acquisition_basis==="purchase_log"?"Purchase log":"Order unknown")+'</span>';
     if(b.date_read) return '<span class="t-read" title="Read '+esc(fmtDate(b.date_read,true))+'"><svg class="i-xs" aria-hidden="true"><use href="#i-check"/></svg>'+esc(fmtDate(b.date_read,!shortDate))+'</span>';
@@ -1150,7 +1150,7 @@ var SEED = [];
       '<span class="l-cv">'+coverHTML(b)+'</span>'+
       '<span class="l-main">'+favoriteHTML(b,false)+'<span class="l-title" title="'+esc(b.title||"Untitled")+'">'+esc(parts[0]||"Untitled")+'</span>'+(sub?'<span class="l-sub">'+esc(sub)+'</span>':'')+
         '<span class="l-author">'+esc(b.author||"Unknown author")+'</span>'+
-        '<span class="l-meta">'+(publicView()&&b.rating?'<span class="list-stars">'+'★'.repeat(Number(b.rating))+'</span>':'')+(y?'<span>'+esc(y)+'</span>':'')+(r?'<span>Read '+esc(r)+'</span>':'<span>'+esc(statusLabel(b))+'</span>')+'</span></span>'+
+        '<span class="l-meta">'+(publicView()&&b.rating?'<span class="list-stars">'+'★'.repeat(Number(b.rating))+'</span>':'')+(y?'<span>'+esc(y)+'</span>':'')+(r?'<span>'+(isUnfinished(b)?'Unfinished · '+esc(r):'Read '+esc(r))+'</span>':'<span>'+esc(statusLabel(b))+'</span>')+'</span></span>'+
       '<span class="l-col'+(y?'':' empty')+'">'+(y?esc(y):DASH)+'</span>'+
       '<span class="l-col'+(r?'':' empty')+'">'+(r?esc(r):DASH)+'</span>'+
       '<span class="l-col l-status"><i class="sdot" data-s="'+esc(b.read_status)+'"></i>'+esc(statusLabel(b))+'</span>'+
