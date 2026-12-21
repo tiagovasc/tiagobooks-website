@@ -33,7 +33,7 @@ artwork:
 
 **MAREK.** There is the knowing that lives in a skill, which you cannot write down and hand to someone. There is the knowing of a perspective, of what the world is like from inside a particular situation. And there is the knowing that comes only by taking part in something, where you and the thing change each other as you go. We are inside one of those right now. None of it is the kind that turns into propositions, and all of it runs deeper than the propositions we will reach for later. So when you say we can barely know the ultimate, I would answer: in propositions, almost not at all. But that was always the shallow end of knowing.
 
-**TIAGO.** On that we do not disagree in the slightest. But notice what follows. If knowing is not only a matter of propositions, then reality does not reach us only by appearing as an object we can define. It may also reach us by what refuses to move when we test it, and by what we find ourselves unable to betray without ceasing to tell the truth about our own life. The real is not only what stands there to be inspected. It is also what discloses the world more deeply when we participate in it. If a way of living makes more reality visible, and if betraying it makes us less truthful, then that too may be a way reality gives itself to be known.
+**TIAGO.** On that we agree. But notice what follows. If knowing is not only a matter of propositions, then reality does not reach us only by appearing as an object we can define. It may also reach us by what refuses to move when we test it, and by what we find ourselves unable to betray without ceasing to tell the truth about our own life. The real is not only what stands there to be inspected. It is also what discloses the world more deeply when we participate in it. If a way of living makes more reality visible, and if betraying it makes us less truthful, then that too may be a way reality gives itself to be known.
 
 **MAREK.** That already sounds like you are moving from humility about knowledge to confidence about being.
 
@@ -41,19 +41,19 @@ artwork:
 
 **MAREK.** I can grant the phenomenology. I do not yet grant the metaphysics.
 
-**TIAGO.** Nor am I asking you to grant it too quickly. Then let me make the question as ordinary as I can. The test is not whether something overwhelms us in a single moment, but whether it survives the return to the ordinary morning. We are not neutral observers of a finished world. We live toward something. Even before theology enters, human life has the shape of answerability. We are pulled by what we are becoming and judged by possibilities we have not yet reached. Some failures shame us; other goods summon us in ways we did not choose. Orientation is not optional for a sane life. The question is whether that orientation answers only to projects we invent, or whether some projects answer to something real enough to judge them.
+**TIAGO.** Nor am I asking you to grant it too quickly. Then let me make the question as ordinary as I can. The test is not whether something overwhelms us in a single moment, but whether it survives the return to an ordinary morning. We are not neutral observers of a finished world. We live toward something. Even before theology enters, human life has the shape of answerability. We are pulled by what we are becoming and judged by possibilities we have not yet reached. Some failures shame us; other goods summon us in ways we did not choose. Orientation is not optional for a sane life. The question is whether that orientation answers only to projects we invent, or whether some projects answer to something real enough to judge them.
 
 **MAREK.** I will defend that structure even where I leave your conclusion. We are creatures shaped by what is ahead of us. The self you are trying to become is already leaning on the self you are now, asking things of it. Orientation is not optional. The feeling of facing something you did not choose, I believe that too. It is the fixed pole I will not simply hand over.
 
-**TIAGO.** Then let me give you the one case where I cannot pry the feeling apart from the fact. Love.
+**TIAGO.** Love is the one case where I cannot pry the feeling apart from the fact.
 
 **MAREK.** What kind of love? Affection, attachment, desire, loyalty, romance? Because if you begin there, I can already see several ways the argument could go wrong.
 
-**TIAGO.** Not only those, though it may pass through all of them. I mean love in its deepest, agapic sense, love as self giving rather than possession, the love in which the other is not merely wanted, enjoyed, possessed, or useful, but disclosed as irreducibly real. The love before which the self becomes answerable. The love in which the Good becomes personal, and does not simply add one more preference to the world, but changes the field in which preferences are judged. I cannot make myself treat the love I have for my fiancée as a useful construct that, under some other arrangement of things, might have turned out not to matter. The depth of it is bound up with the fact that it cannot be taken apart. If it could be, it would not be what it is.
+**TIAGO.** Not only those, though it may pass through all of them. I mean love in its deepest, agapic sense, love as self giving rather than possession, the love in which the other is not merely wanted, enjoyed, possessed, or useful, but disclosed as irreducibly real. The love before which the self becomes answerable. In this love the Good becomes personal, and does not simply add one more preference to the world, but changes the field in which preferences are judged. I cannot make myself treat the love I have for my fiancée as a useful construct that, under some other arrangement of things, might have turned out not to matter. Its depth is bound up with the fact that it cannot be taken apart. If it could be, it would not be what it is.
 
 **MAREK.** That might be only psychology talking. Attachment, habit, the stories we tell ourselves to stay steady.
 
-**TIAGO.** It might, but I do not think so, and here is the difference. A commitment you can dissolve on reflection is a different kind of thing from one you cannot. The sense that it cannot be undone is already inside it, part of what makes it what it is. So when I ask whether love is contingent in some final sense, the answer my life gives back is that it cannot be, and I take that as telling me something about what love is, not just about how I happen to feel. Not because inward certainty is enough by itself. Lives can lie to themselves. But because this answer does not merely intensify my feeling. It makes me see more, evade less, possess less, and become more answerable to what is not me.
+**TIAGO.** It might, but I do not think so. A commitment you can dissolve on reflection is a different kind of thing from one you cannot. The sense that it cannot be undone is already inside it, part of what makes it what it is. So when I ask whether love is contingent in some final sense, the answer my life gives back is that it cannot be, and I take that as telling me something about what love is, not just about how I happen to feel. Not because inward certainty is enough by itself. Lives can lie to themselves. But because this answer does not merely intensify my feeling. It makes me see more, evade less, possess less, and become more answerable to what is not me.
 
 **MAREK.** But many things have felt indissoluble to people. A nation, a wound, an ideology, an obsession. They too can speak with the voice of necessity.
 
@@ -67,7 +67,7 @@ artwork:
 
 **TIAGO.** And I would ask why those tests have authority. Why compassion rather than domination? Why self deception as a failure rather than simply one more mode of being? Why tenderness as a sign of truth rather than weakness? And why freedom, if freedom is not answerable to anything beyond its own movement? You have not escaped the question of measure. You have only moved it inside the relation.
 
-**MAREK.** Let me set my own picture down beside that, then, because so far you have only had mine in silhouette. The word that shaped me is empty, but empty does not mean unreal. It means empty of intrinsic existence. No thing stands on its own as a finished object. Nothing has its being sealed inside itself, apart from conditions and relations, from bodies and needs, from the histories and practices that shape it. Reality is not a warehouse of self standing objects waiting to be named. It is the arising of things in relation.
+**MAREK.** Let me fill in my side of the picture. The word that shaped me is empty, but empty does not mean unreal. It means empty of intrinsic existence. No thing stands on its own as a finished object. Nothing has its being sealed inside itself, apart from conditions and relations, from bodies and needs, from the histories and practices that shape it. Reality is not a warehouse of self standing objects waiting to be named. It is the arising of things in relation.
 
 **TIAGO.** And this is where your Buddhism and your cognitive science meet.
 
@@ -91,15 +91,15 @@ artwork:
 
 **TIAGO.** And somehow you keep your freedom inside that.
 
-**MAREK.** That is the part I find most beautiful, and there is real cognitive science underneath it. To be alive at all is to keep drawing lines: me and not me, mine and not mine. You cannot stop while you are living. But a creature complex enough can learn to watch itself in the act of drawing the line, to hold the line and loosen its grip on it at the same time. The work is not to stop drawing lines, which would be to stop living. It is to draw one, commit to it, carry its weight, and keep the freedom to redraw it if it stops serving the truth. So there is no final ground under any of it. There is only the unfolding, and your freedom in how you move through it.
+**MAREK.** That is the part I find most beautiful, and there is cognitive science behind it. To be alive at all is to keep drawing lines: me and not me, mine and not mine. You cannot stop while you are living. But a creature complex enough can learn to watch itself in the act of drawing the line, to hold the line and loosen its grip on it at the same time. The work is not to stop drawing lines, which would be to stop living. It is to draw one, commit to it, carry its weight, and keep the freedom to redraw it if it stops serving the truth. So there is no final ground under any of it. There is only the unfolding, and your freedom in how you move through it.
 
 **TIAGO.** Then let me bring back the one thing I told you I could not take apart, and hold it against exactly that. If love, for creatures like us, could not have been otherwise, how is it not the wall I started with, sitting right there in the middle of your unfolding?
 
-**MAREK.** Here is what I will give you without a struggle. There is no objective standpoint, no view from nowhere. But that does not mean objectivity is mere agreement. For creatures like us, objectivity is what becomes stable across embodied perspectives, shared vulnerability, practical resistance, and mutual correction. We share bodies, needs, mortality, the predicament of having to live alongside one another. Love is one of the universals that falls out of that. So yes, love holds. As long as there are beings like us, that line holds, and I have no wish to erase it.
+**MAREK.** I’ll grant you this. There is no objective standpoint, no view from nowhere. But that does not mean objectivity is mere agreement. For creatures like us, objectivity is what becomes stable across embodied perspectives, shared vulnerability, practical resistance, and mutual correction. We share bodies, needs, mortality, the predicament of having to live alongside one another. Love is one of the universals that falls out of that. So yes, love holds. As long as there are beings like us, that line holds, and I have no wish to erase it.
 
 **TIAGO.** But that is exactly where I hesitate. If love holds only because we are the kind of creatures we happen to be, then arrange the creature differently and the universal loosens. That is a very stable form of life. It is not yet a wall.
 
-**MAREK.** Then perhaps I have been speaking too narrowly. The love you mean is not only affection, desire, or attachment, though it passes through all of these. I mean the love before which the self becomes answerable, the love that breaks the fantasy of being self enclosed and opens the person onto what exceeds possession.
+**MAREK.** Then perhaps I have been speaking too narrowly. The love you mean is not only affection, desire, or attachment, though it passes through all of these. I mean, as you put it, the love before which the self becomes answerable, the love that breaks the fantasy of being self enclosed and opens the person onto what exceeds possession.
 
 **TIAGO.** Go carefully, because that sounds like a great deal more than groundlessness usually allows.
 
@@ -113,7 +113,7 @@ artwork:
 
 **MAREK.** Woven in as the weaving, not as a thread you could pull free and hold up to the light. From where I stand the groundlessness is untouched.
 
-**TIAGO.** Here is where I actually catch, then. Grant me your own claim, that there is nothing outside the relation of mind and world. I mostly do grant it. Then I cannot point to a beyond against which my line would be only provisional. The beyond is not a distant place. It is the absence of any reality in which the question could still be asked. So what is the warning in the word groundless still doing? If the relation is the end, if there is nowhere further to stand and call it provisional, then the relation is not a mere appearance of the ground. It is where things bottom out. You want to say that because the ground is not outside the meeting, it is not really ground. I want to say the opposite. If the meeting is the only world in which anything can appear, then what is ultimate must appear there, or nowhere. The fact that it is disclosed in relation does not make it less ultimate. It only means that relation is the place where the ultimate is given.
+**TIAGO.** Here is where I get stuck. Grant me your own claim, that there is nothing outside the relation of mind and world. I mostly do grant it. Then I cannot point to a beyond against which my line would be only provisional. The beyond is not a distant place. It is the absence of any reality in which the question could still be asked. So what is the warning in the word groundless still doing? If the relation is the end, if there is nowhere further to stand and call it provisional, then the relation is not a mere appearance of the ground. It is where things bottom out. You want to say that because the ground is not outside the meeting, it is not really ground. I want to say the opposite. If the meeting is the only world in which anything can appear, then what is ultimate must appear there, or nowhere. The fact that it is disclosed in relation does not make it less ultimate. It only means that relation is the place where the ultimate is given.
 
 **MAREK.** Go on.
 
@@ -139,9 +139,9 @@ artwork:
 
 **TIAGO.** If anything within the only world there is cannot be otherwise, cannot be dissolved while a personal standpoint remains capable of truth, then yes. It is not provisional in the ordinary sense, and it is not merely a construct. It is among the most real things there are. It stood before I came and will stand after I go, not behind the world but in the middle of it. That does not mean it floats outside relation like a second world. It means relation is not a solvent. It does not make whatever appears within it less real. If love is disclosed there as what judges me, then the disclosure is not disqualified by taking place in the only place disclosure can occur. Your groundless only denies a ground beneath the world in that sense. I never wanted that. I want to know whether there is something in the world that judges us, and I say love is that thing.
 
-**MAREK.** Then we have walked the argument down to its last room, and I will meet you in it rather than slip out. I will not pretend there is nothing within the world that holds. There are things that do not pass while recognizably human standpoints remain, and love is among the steadiest of them. But I hold even those as standing patterns of the weaving, real exactly as the weave is real, not as pillars driven into a floor. Real, and empty, in the one breath. So we have narrowed it to almost nothing, and the almost nothing will not close. What you call a wall, I call the steadiest knot in a net that hangs from no peg.
+**MAREK.** Then we have walked the argument down to its last room, and I will meet you in it rather than slip out. I will not pretend there is nothing within the world that holds. There are things that do not pass while recognizably human standpoints remain, and love is among the steadiest of them. But I hold even those as standing patterns of the weaving, real exactly as the weave is real, not as pillars driven into a floor. Real, and empty, in the one breath. So little separates us now, and we still cannot agree. What you call a wall, I call the steadiest knot in a net that hangs from no peg.
 
-**TIAGO.** And yet, for all that distance, here is where we strangely meet. On the discipline itself, on the refusal to grasp, we are barely apart.
+**TIAGO.** And yet, on the discipline itself, on the refusal to grasp, we are barely apart.
 
 **MAREK.** The finger that points at the moon is not the moon. Every tradition that lasts has its own form of that warning. My negations, your theology of saying only what God is not, the koan, the Sufi poem. All of them train the practitioner not to mistake the concept of the thing for the thing.
 
@@ -149,11 +149,11 @@ artwork:
 
 **MAREK.** Perhaps the tension runs through the traditions more deeply than either of us can settle tonight. There are moments when emptiness seems to cleanse the very thing you are trying to protect, and moments when it seems to take it away.
 
-**TIAGO.** That is exactly the hinge.
+**TIAGO.** That’s precisely it.
 
 **MAREK.** Then put it this way. If we agree on the practice, and we agree love is real and binding, and we agree that what a life comes to is what you do with it rather than what you say about it, then perhaps your wall is a choice of pictures. Walls, fixed points, lines cut in stone, against threads, currents, an unfolding. Both pictures can hold the same life upright. And the wall picture can travel in company with certainties that make the grasping mind more dangerous, while the thread picture leans toward the humbler, less grasping way. If we are only choosing pictures, why not the one with fewer ways to go wrong?
 
-**TIAGO.** Because it is more than a choice of pictures, and here is how I know. When I stopped holding love as a line I had chosen and started treating it as something actually there, my judgment about everything downstream got sharper, not looser. A useful fiction can organize a life, even console one. This did something else. It made reality more demanding, and some evasions impossible. I did not draw the line. I walked into something, and the whole room came into focus behind it.
+**TIAGO.** Because it is more than a choice of pictures. When I stopped holding love as a line I had chosen and started treating it as something actually there, my judgment about everything downstream got sharper, not looser. A useful fiction can organize a life, even console one. This did something else. It made reality more demanding, and some evasions impossible. I did not draw the line. I walked into something, and the whole room came into focus behind it.
 
 **MAREK.** Or you simply committed to something noble, and any wholehearted commitment to a noble thing can sharpen a life.
 
@@ -161,9 +161,9 @@ artwork:
 
 **MAREK.** Beyond your choosing, yes. Beyond all relation, no.
 
-**TIAGO.** I am not asking for beyond all relation. That may be the misunderstanding that has haunted us from the start. I am asking whether there is something within relation that is more than relation’s temporary arrangement. A line you can draw and undraw is not the same object as a wall you cannot move. Your own refusal to let love be taken apart is already doing the heavy work. If you then wrap that refusal in empty, groundless, unfolding, you have quietly changed what love is, even if you change nothing you will do tomorrow morning. Whether the wall is there is not a flourish. It is the difference between a life aimed at something real and a life whose aim has no final judge.
+**TIAGO.** I am not asking for beyond all relation. Perhaps we’ve misunderstood each other from the start. I am asking whether there is something within relation that is more than relation’s temporary arrangement. A line you can draw and undraw is not the same object as a wall you cannot move. Your own refusal to let love be taken apart is already doing the heavy work. If you then wrap that refusal in empty, groundless, unfolding, you have changed what love is, even if you change nothing you will do tomorrow morning. Whether the wall is there is not a flourish. It is the difference between a life aimed at something real and a life whose aim has no final judge.
 
-**MAREK.** And I hear in that sentence exactly the danger I have been trying to name. You want the judge so badly that you may turn love itself into an idol.
+**MAREK.** That’s the danger I’ve been trying to name. You want the judge so badly that you may turn love itself into an idol.
 
 **TIAGO.** Yes. That is the danger on my side. I see it. But there is a danger on yours too. You may become so disciplined against idolatry that you empty the altar even of what deserves to be there.
 
@@ -183,7 +183,7 @@ TIAGO. Perhaps not. Reality may be stranger than either picture can hold alone. 
 
 **TIAGO.** No. But neither is it authoritative simply because it changes us.
 
-**MAREK.** Then perhaps that is the point we cannot get past.
+**MAREK.** Perhaps that’s where we’re stuck.
 
 **TIAGO.** Yes. You trust the testing of the path without asking it to rest on ground.
 
