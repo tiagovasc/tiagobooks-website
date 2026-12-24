@@ -138,7 +138,7 @@ window.LibraryRevamp = (() => {
     $('favoriteFilter').setAttribute('aria-pressed',String(!!s.favorites));$('favoriteFilter').classList.toggle('is-active',!!s.favorites);
     if($('browseSheet').open){$('filtersPop').hidden=false;swap($('browseOptions'),panel({...s,size:s.size||api.ui.size},books,tab));}
     $('browseClear').hidden=!activeFilterCount(s)&&(tbr()||s.pauseFilter==='all'||tab!=='paused');
-    $('browseApply').textContent='Show '+num(count)+(count===1?' book':' books');
+    const label='Show '+num(count)+(count===1?' book':' books');if(window.siteFeel)window.siteFeel.count($('browseApply'),label);else $('browseApply').textContent=label;
     $('browseColumns').hidden=s.view!=='table'||tbr()||matchMedia('(max-width:760px)').matches;
     write();
   }

@@ -46,16 +46,20 @@
     const previousOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = 'hidden';
     // Tidy up at once instead of waiting for the browser's close event, which can come late or not at all.
-    const leave = () => {
+    let lifted = null;
+    const finish = () => {
       if (!dialog.isConnected) return;
       if (dialog.open) dialog.close();
       document.documentElement.style.overflow = previousOverflow;
       dialog.remove(); img.focus({preventScroll: true});
     };
-    dialog.addEventListener('close', leave);
+    // With movement on, the painting returns to its place in the page first (feel.js).
+    const leave = () => { if (lifted && dialog.open) lifted.close(finish); else finish(); };
+    dialog.addEventListener('close', finish);
     dialog.addEventListener('cancel', event => { event.preventDefault(); leave(); });
+    dialog.showModal(); close.focus({preventScroll: true});
+    lifted = window.siteFeel?.painting(dialog, img, large) || null;
     dialog.addEventListener('click', leave);
-    dialog.showModal(); close.focus();
   }
   document.addEventListener('click', event => {
     const img = event.target.closest?.(ZOOMABLE);

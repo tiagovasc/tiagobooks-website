@@ -1061,3 +1061,132 @@ html:has(.zoom-dialog[open]){overflow:hidden;scrollbar-gutter:auto}
   :root:not([data-theme=dark]) .section-art img{opacity:1}
   :root:not([data-theme=dark]) body:has(>.section-art) :is(main .entry-head .entry-title,.lib-hero .entry-title){color:#fff;text-shadow:0 1px 14px rgb(0 0 0/.45)}
 }
+/* Weight and movement of the controls (approved 24 December 2026; behaviour in feel.js). */
+:root{--spring:cubic-bezier(.2,.85,.25,1)}
+@supports(transition-timing-function:linear(0,1)){:root{--spring:linear(0,0.0384,0.1287,0.2429,0.3631,0.4783,0.5825,0.6728,0.7487,0.8108,0.8605,0.8994,0.9292,0.9516,0.9681,0.9801,0.9884,0.9941,0.9979,1.0002,1.0016,1.0023,1.0025,1.0025,1)}}
+/* The travelling line replaces the fixed one under the chosen section. */
+.section-tools .tag-chips,.library-tools #statusSeg{position:relative}
+#siteShell .nav-extra.has-line{position:relative}
+.has-line :is([aria-current],[aria-pressed=true])::after{opacity:0!important}
+.slide-line{position:absolute;left:0;width:1px;margin:0;padding:0;pointer-events:none;transform-origin:0 0;list-style:none}
+:not(.has-line)>.slide-line{display:none}
+@media(min-width:761px){
+  #siteShell .nav-extra:not(.has-line) a[aria-current=page]::after,#siteShell .nav-extra.has-line .slide-line{view-transition-name:nav-line}
+}
+::view-transition{pointer-events:none}
+::view-transition-group(nav-line){animation-name:revert;animation-duration:.28s;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both}
+::view-transition-new(nav-line){width:100%;height:100%}
+/* Pressing is handled in one place, so nothing shrinks twice. */
+@media(prefers-reduced-motion:no-preference){button,.shell-action,.author-subscribe,.footer-subscribe{-webkit-tap-highlight-color:transparent}:is(.round,.nbtn,.seg button,.details-btn,.mini-link,.dseg button,.own,.m-item,.to-top):active{transform:none}}
+
+@media(prefers-reduced-motion:no-preference){
+  /* Phones: panels rise from the bottom, follow the finger and leave the way they came. */
+  @media(max-width:760px){
+    #browseSheet,#dateSheet{transform:translateY(calc(100% + 30px));box-shadow:0 40px 0 var(--surface);transition:transform .42s var(--spring)}
+    #browseSheet[open],#dateSheet[open]{will-change:transform}
+    #browseSheet{flex-direction:column;overflow:hidden}
+    #browseSheet[open],#dateSheet[open]{transform:none}
+    @starting-style{#browseSheet[open],#dateSheet[open]{transform:translateY(calc(100% + 30px))}}
+    :is(#browseSheet,#dateSheet)::backdrop{opacity:0;transition:opacity .3s}
+    :is(#browseSheet,#dateSheet)[open]::backdrop{opacity:1}
+    @starting-style{:is(#browseSheet,#dateSheet)[open]::backdrop{opacity:0}}
+    :is(#browseSheet,#dateSheet) .browse-heading{position:relative;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+    :is(#browseSheet,#dateSheet) .browse-heading::before{content:"";position:absolute;left:50%;top:-13px;width:36px;height:4px;margin-left:-18px;border-radius:4px;background:var(--line-2,var(--muted));opacity:.8}
+    /* The bar at the top grows into the menu. */
+    #mobileSiteMenu{grid-template-rows:minmax(52px,1fr) auto minmax(60px,1fr);clip-path:inset(0 0 calc(100% - 58px) 0 round 17px);transition:clip-path .3s cubic-bezier(.3,.7,.2,1)}
+    #mobileSiteMenu[open]{clip-path:inset(0 0 0 0 round 17px);transition-duration:.46s;transition-timing-function:var(--spring)}
+    @starting-style{#mobileSiteMenu[open]{clip-path:inset(0 0 calc(100% - 58px) 0 round 17px)}}
+    #mobileSiteMenu::backdrop{opacity:0;transition:opacity .3s}
+    #mobileSiteMenu[open]::backdrop{opacity:1}
+    @starting-style{#mobileSiteMenu[open]::backdrop{opacity:0}}
+    #mobileSiteMenu .mobile-menu-close path{transition:transform .34s var(--spring),opacity .12s}
+    #mobileSiteMenu[open] .nav-extra li,#mobileSiteMenu[open] .mobile-menu-utilities{transition:opacity .22s ease-out,transform .4s var(--spring);transition-delay:calc(50ms + var(--turn,8)*28ms)}
+    @starting-style{
+      #mobileSiteMenu[open] .mobile-menu-close path{transform:none;opacity:1}
+      #mobileSiteMenu[open] .nav-extra li,#mobileSiteMenu[open] .mobile-menu-utilities{opacity:0;transform:translateY(-14px)}
+    }
+    #mobileSiteMenu .nav-extra li:nth-child(1){--turn:0}
+    #mobileSiteMenu .nav-extra li:nth-child(2){--turn:1}
+    #mobileSiteMenu .nav-extra li:nth-child(3){--turn:2}
+    #mobileSiteMenu .nav-extra li:nth-child(4){--turn:3}
+    #mobileSiteMenu .nav-extra li:nth-child(5){--turn:4}
+    #mobileSiteMenu .nav-extra li:nth-child(6){--turn:5}
+    #mobileSiteMenu .nav-extra li:nth-child(7){--turn:6}
+    #mobileSiteMenu .nav-extra li:nth-child(8){--turn:7}
+    #mobileSiteMenu .nav-extra li:nth-child(9){--turn:8}
+  }
+  /* Browsers that keep a closing panel on top let it leave gradually; the others close it at once (Safari, Firefox). */
+  @supports(overlay:auto){@media(max-width:760px){
+    :is(#browseSheet,#dateSheet,#mobileSiteMenu){transition-property:transform,clip-path,overlay,display;transition-behavior:allow-discrete}
+    :is(#browseSheet,#dateSheet,#mobileSiteMenu)::backdrop{transition-property:opacity,overlay,display;transition-behavior:allow-discrete}
+  }}
+  @media(min-width:761px){#browseSheet[open]{animation:panel-in .2s cubic-bezier(.2,.8,.2,1)}@keyframes panel-in{from{opacity:0;transform:scale(.97)}}}
+}
+#mobileSiteMenu .mobile-menu-close{font-size:0}
+#mobileSiteMenu .mobile-menu-close svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;overflow:visible}
+#mobileSiteMenu[open] .mobile-menu-close path:nth-child(1){transform:translateY(5px) rotate(45deg)}
+#mobileSiteMenu[open] .mobile-menu-close path:nth-child(2){opacity:0}
+#mobileSiteMenu[open] .mobile-menu-close path:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+#mobileSiteMenu .mobile-menu-close path:nth-child(1){transform-origin:10px 5px}
+#mobileSiteMenu .mobile-menu-close path:nth-child(3){transform-origin:10px 15px}
+#mobileSiteMenu .mobile-menu-name{grid-row:1;grid-column:1;align-self:start;line-height:44px;font-weight:600;font-size:15px}
+#mobileSiteMenu .mobile-menu-close{grid-column:1}
+/* The number of books rolls to its new value. */
+.rolling{display:inline-block;font-variant-numeric:tabular-nums;clip-path:inset(-2px 0)}
+.roll{position:relative;display:inline-block;animation:roll .34s var(--spring) backwards}
+.roll::before{content:attr(data-old);position:absolute;left:0;right:0;top:calc(var(--up)*-100%)}
+@keyframes roll{from{transform:translateY(calc(var(--up)*100%))}}
+
+/* A cover in flight between its shelf and its panel. */
+.flying-cover{position:fixed;inset:0 auto auto 0;margin:0;padding:0;border:0;width:0;height:0;max-width:none;max-height:none;overflow:hidden;border-radius:3px;background:none;pointer-events:none;box-shadow:0 22px 34px -12px rgba(0,0,0,.6);will-change:transform}
+.flying-cover::backdrop{display:none}
+.flying-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.cover-flying .d-cv,.cover-flying .tbr-panel-cover{visibility:hidden}
+dialog.drawer.fades{transform:none;opacity:0;transition:opacity .22s ease-out}
+dialog.drawer.fades.open{opacity:1}
+.tile .cv,.tbr-cover{position:relative}
+.tile .cv.leans,.tbr-cover.leans{transition:box-shadow .24s;will-change:transform}
+.leans::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;opacity:var(--sheen,0);background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.26),transparent 58%)}
+/* The open book, with its neighbours at either side. */
+.d-scroll{overflow-x:hidden;touch-action:pan-y pinch-zoom}
+#dCradle{position:relative;user-select:none;-webkit-user-select:none}#dCradle img{-webkit-user-drag:none}
+#dCradle:has(.side){isolation:isolate;overflow:hidden;cursor:grab}
+#dCradle .side{position:absolute;left:0;right:0;bottom:var(--foot,34px);width:auto;height:auto;max-width:var(--side,212px);max-height:calc(var(--side,212px)*1.5);margin:0 auto;border-radius:3px;box-shadow:0 20px 34px -20px rgba(0,0,0,.7);transform-origin:50% 100%}
+#dCradle span.side{width:var(--side,212px);height:calc(var(--side,212px)*1.5);background:var(--sunk)}
+#dCradle .d-cv{position:relative;z-index:1;transform-origin:50% 100%}
+#dCradle .wash{position:absolute;z-index:-1;inset:-60px;background:center/cover;filter:blur(38px) saturate(1.2) brightness(.78);opacity:0;pointer-events:none;will-change:opacity}
+/* Books that leave the shelf step back while the others close up. */
+.leaving-cover{position:fixed!important;z-index:5;margin:0!important;aspect-ratio:2/3;overflow:hidden;border-radius:3px;pointer-events:none;transform:none!important}
+.leaving-cover img{width:100%!important;height:100%;object-fit:cover}
+
+/* Light or dark opens out from the switch. */
+.light-spreads::view-transition-old(root){animation:none;opacity:1}
+.light-spreads::view-transition-new(root){animation:none;opacity:1}
+.light-spreads *{view-transition-name:none!important}
+.light-spreads #appearanceBtn svg{animation:sun-turn .5s var(--spring)}
+@keyframes sun-turn{from{transform:rotate(-80deg) scale(.4)}}
+
+/* Dates swell under the pointer; one marker glides between them. */
+.editorial-rail .date-track{overflow-x:hidden}
+.editorial-rail .date-track button{transform-origin:0 50%}
+@media(prefers-reduced-motion:no-preference){.editorial-rail .date-track button:hover{background:none}}
+.editorial-rail .date-track.has-mark button.active::before{display:none}
+.date-mark{position:absolute;left:17px;top:0;width:1px;background:var(--accent);pointer-events:none}
+/* The mark beside the contents moves with the reader. */
+.article-contents.has-mark a[aria-current]{border-left-color:transparent}
+.contents-mark{position:absolute;left:0;top:0;width:1px;height:1px;background:var(--accent);transform-origin:0 0;pointer-events:none}
+.contents-mark[hidden],.date-mark[hidden]{display:none}
+
+/* The painting comes off the page; the room darkens as it grows. */
+.zoom-dialog.lifted{animation:none;background:rgb(7 7 7/var(--room,0))}
+.zoom-dialog.lifted::backdrop{background:none}
+.zoom-dialog.lifted::before{opacity:calc(var(--room,0)*.26)}
+.zoom-dialog.lifted :is(.zoom-credit,.zoom-close){opacity:var(--room,0)}
+.zoom-dialog.lifted img{touch-action:pinch-zoom;cursor:grab;z-index:1;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.entry-painting>div.is-lifted{background:none}
+/* Phone and tablet corrections found on 24 December 2026. */
+@media(min-width:761px) and (max-width:1100px){.entry-painting::before,.episode-video::before{left:-24px;right:-24px}}
+@media(min-width:761px){.entry-head-tall .entry-subtitle{margin-top:8px}}
+@media(max-width:760px) and (max-height:640px){#mobileSiteMenu .nav-extra a{min-height:0;padding:clamp(6px,1.5dvh,11px) 10px;font-size:18px}}
+@media(pointer:coarse) and (min-width:761px){.tab-pills button{position:relative}.tab-pills button::before{content:"";position:absolute;inset:-8px -3px}}
+@media(max-width:360px){#tbrDialog .tbr-detail{grid-template-columns:72px minmax(0,1fr);gap:14px;padding:16px}#tbrDialog .facts{grid-template-columns:72px minmax(0,1fr);gap:4px 10px;font-size:13px}}

@@ -30,7 +30,8 @@ let menuDialog;
 function closeMore(){if(menuDialog?.open)menuDialog.close();moreButton?.setAttribute('aria-expanded','false')}
 if(moreButton&&menuLinks&&menuActions){
   menuDialog=document.createElement('dialog');menuDialog.id='mobileSiteMenu';menuDialog.setAttribute('aria-label','Website menu');
-  menuDialog.innerHTML='<button type="button" class="mobile-menu-close" aria-label="Close website menu" autofocus>×</button><nav class="mobile-menu-links" aria-label="Website sections"></nav><div class="mobile-menu-utilities"></div>';
+  menuDialog.innerHTML='<span class="mobile-menu-name" aria-hidden="true"></span><button type="button" class="mobile-menu-close" aria-label="Close website menu" autofocus><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14"/><path d="M3 10h14"/><path d="M3 15h14"/></svg></button><nav class="mobile-menu-links" aria-label="Website sections"></nav><div class="mobile-menu-utilities"></div>';
+  menuDialog.querySelector('.mobile-menu-name').textContent=document.querySelector('.shell-brand')?.textContent||'';
   more.append(menuDialog);moreButton.setAttribute('aria-controls',menuDialog.id);document.body.classList.add('mobile-nav-ready');
   moreButton.addEventListener('click',()=>{
     if(!phoneMenu.matches)return;

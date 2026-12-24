@@ -15,6 +15,7 @@ const ASSETS=[
   ['/blog-filter.js','dist/blog-filter.js'],
   ['/unified.css','dist/unified.css'],
   ['/unified.js','dist/unified.js'],
+  ['/feel.js','dist/feel.js'],
   ['/js/enhancements.js','dist/js/enhancements.js'],
   ['/js/library-warm.js','dist/js/library-warm.js'],
   ['/js/painting-move.js','dist/js/painting-move.js'],

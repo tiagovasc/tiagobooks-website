@@ -1275,7 +1275,7 @@ var SEED = [];
     warmPresentation=null;syncSearchClear(); content.removeAttribute("aria-busy");content.inert=false;content.removeAttribute('data-warm-preview');
     if(LITE&&ui.view==="table"&&selectedColumns().some(function(c){return c[0]==="description";})) loadAllDescriptions();
     pager.reset();
-    var y=window.scrollY, want=0;
+    var y=window.scrollY, want=0, rearrange=ui.view==="covers"&&document.body.getAttribute("data-view")==="covers"?window.siteFeel?.shelf(content):null;
     if(keep&&view.rendered>want) want=view.rendered;
     if(timelineObserver){timelineObserver.disconnect();nearbyCards.clear();}
     view.list=getView(); view.rendered=0; view.key=null; view.box=null; view.counts={};
@@ -1292,6 +1292,7 @@ var SEED = [];
     window.LibraryRevamp?.refresh();
     buildTimeline(); appendBatch(want||pageSize());
     window.scrollTo(0,keep?y:booksTop(y));
+    if(rearrange) rearrange();
     pager.start(!keep);
     if(window.SiteLayout)window.SiteLayout.ready();
   }
@@ -1646,12 +1647,20 @@ var SEED = [];
     var b=findBook(id); if(!b) return;
     closePops(); dBook=b; dReturnId=id;
     if(!drawer.open){
+      var lifted=window.siteFeel?.pick(id,drawer);
       drawer.showModal(); renderDrawer(); void drawer.offsetWidth; drawer.classList.add("open");
+      if(lifted) window.siteFeel.lift(drawer,$("dCradle").querySelector(".d-cv"),lifted);
       if(fromHistory===true) drawerPushed=true; else if(fromHistory!=="initial"){ try{ history.pushState({book:id},"",bookHash(id)); drawerPushed=true; window.noteDetailAddress(); }catch(e){} }
     } else { renderDrawer(); try{ history.replaceState({book:id},"",bookHash(id)); }catch(e){} }
     $("dScroll").scrollTop=0;
     if(focusTitle) $("dTitleIn").focus(); else $("dClose").focus();
   }
+  // The covers on either side of the open book, for the swipe in feel.js: null where the list ends, '' where a book has no cover.
+  window.libraryNeighbours=function(){
+    if(!dBook) return null;
+    if(document.body.classList.contains("tbr-mode")&&window.TBRBrowse){ var n=window.TBRBrowse.neighbors(dBook.id); return {prev:n.prev?n.prevCover||"":null,next:n.next?n.nextCover||"":null}; }
+    var i=view.list.indexOf(dBook), at=function(b){ return b?(b.cover?webCover(b.cover):""):null; }; return i<0?null:{prev:at(view.list[i-1]),next:at(view.list[i+1])};
+  };
   function stepDrawer(d){
     if(document.body.classList.contains("tbr-mode")&&window.TBRBrowse){window.TBRBrowse.step(d,dBook.id);return;}
     var i=dBook?view.list.indexOf(dBook):-1; if(i<0) return;
@@ -1669,6 +1678,7 @@ var SEED = [];
     if(!drawer.open) return;
     if(hashBookId()!==null){ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} }
     if(document.activeElement&&dBody.contains(document.activeElement)) document.activeElement.blur();
+    window.siteFeel?.putBack(drawer,$("dCradle").querySelector(".d-cv"),dReturnId);
     drawer.classList.remove("open");
     var done=false;
     var finish=function(){ if(done) return; done=true; drawer.close(); afterDrawerClose(); };
@@ -1693,7 +1703,7 @@ var SEED = [];
     var b=findBook(id), idx=b?view.list.indexOf(b):-1;
     if(idx>=0) ensureRendered(idx);
     var el=content.querySelector('[data-id="'+cssq(id)+'"]');
-    if(el){ el.focus({preventScroll:true}); var r=el.getBoundingClientRect(); if(r.top<notch.getBoundingClientRect().bottom||r.bottom>window.innerHeight) el.scrollIntoView({block:"center"}); }
+    if(el){ el.focus({preventScroll:true}); var r=el.getBoundingClientRect(); if(window.siteFeel?.returned!==id&&(r.top<notch.getBoundingClientRect().bottom||r.bottom>window.innerHeight)) el.scrollIntoView({block:"center"}); }
   }
 
   // ---------- model ops ----------
@@ -2051,5 +2061,5 @@ var SEED = [];
   }
 })();
 </script>
-<script src="/unified.js" defer></script></body>
+<script src="/unified.js" defer></script><script src="/feel.js" defer></script></body>
 </html>

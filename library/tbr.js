@@ -201,9 +201,9 @@ function init(){
     window.dispatchEvent(new Event('library-browse-render'));
     if(!books){if(!error&&showWarmTbr())return;$('tbrContent').innerHTML=error?'<div class="empty-state"><h2>Couldn’t load these books</h2><p>Please try again.</p><button class="tbr-retry" type="button">Retry</button></div>':`<div class="empty-state" role="status">Loading ${source==='all'?'all TBR books':source==='bookshops'?'bookshop discoveries':SOURCES[source]+' books'}…</div>`;return;}
     if(!list.length){$('tbrContent').innerHTML=`<div class="empty-state"><h2>${window.FAVORITES_ONLY?'No favorites match in this section':'No books match'}</h2><p>${window.FAVORITES_ONLY?'Turn off Favorites to see all books, or try another search.':source==='bookshops'?'Try another title, city or bookshop.':'Try another title or author.'}</p><button type="button" data-tbr-clear>Clear search and filters</button></div>`;return;}
-    const fresh=!limit;
+    const fresh=!limit,rearrange=view==='covers'?window.siteFeel?.shelf($('tbrContent')):null;
     if(fresh)limit=batchSize(list,0);
-    drawBatch(list,0);
+    drawBatch(list,0);rearrange?.();
     if(!jump)pager.start(fresh);
   }
   function showWarmTbr(){
@@ -269,7 +269,7 @@ function init(){
     const month=discoveryMonth(b,source),owned=ownedIds.has(b.id),parts=b.title.split(': ');
     $('tbrDetail').innerHTML=`<div class="tbr-panel-cover">${b.cover?`<img src="${escape(b.cover)}" alt="Cover of ${escape(b.title)}">`:''}</div><div class="tbr-panel-body">${favorite(b)}<h2 id="tbrDetailTitle">${escape(parts[0])}</h2>${parts.length>1?`<p class="d-sub">${escape(parts.slice(1).join(': '))}</p>`:''}<p class="in-author">${escape(b.author||'Author not identified')}</p><p class="visitor-status">${month?'Saved '+escape(tripMonthLabel(month)):'Saved to read'}</p><dl class="facts"><dt>Source</dt><dd>${escape(sourceLabel(b))}</dd><dt>Ownership</dt><dd>${owned?(b.library_id?`<a href="/library#book/${encodeURIComponent(b.library_id)}">Already owned →</a>`:'Already owned'):'Not in my owned library'}</dd>${b.format?`<dt>Format</dt><dd>${escape(b.format)}</dd>`:''}</dl>${b.description?`<section class="d-sec"><h3>About this book</h3><p>${escape(b.description)}</p></section>`:''}${window.CLOUD_CAN_EDIT?sightings:''}</div>`;
     const nav=filtered(),at=nav.findIndex(x=>x.id===id);$('tbrPrev').disabled=at<=0;$('tbrNext').disabled=at<0||at>=nav.length-1;
-    if(!$('tbrDialog').open)$('tbrDialog').showModal();
+    if(!$('tbrDialog').open){const lifted=window.siteFeel?.pick(id,$('tbrDialog'));$('tbrDialog').showModal();if(lifted)window.siteFeel.lift($('tbrDialog'),$('tbrDialog').querySelector('.tbr-panel-cover'),lifted);}
     if(!fromHistory){history.pushState({tbrBook:id},'',location.pathname+location.search+'#tbr/'+encodeURIComponent(id));window.noteDetailAddress?.();}
   }
   status.addEventListener('click',e=>{if(active&&e.target.closest('[data-status]'))enter(false,source);},true);
@@ -315,7 +315,7 @@ function init(){
     if(active&&window.FAVORITES_ONLY)render();else related.forEach(b=>syncFavorite(b.id));
   });
   window.addEventListener('favorite-filter-change',()=>{limit=0;if(active)render();});
-  $('tbrDialog').addEventListener('close',()=>{openId=null;});
+  $('tbrDialog').addEventListener('close',()=>{window.siteFeel?.putBack($('tbrDialog'),null,openId);openId=null;});
   function syncFavorite(id){
     const selected=favoriteIds.has(id),pending=pendingFavorites.has(id);
     document.querySelectorAll('[data-tbr-favorite="'+CSS.escape(id)+'"]').forEach(button=>{
@@ -378,7 +378,7 @@ function init(){
     restoringAddress=false;if(early)address();
   }
   window.TBRBrowse={
-    step:stepTbr,neighbors:id=>{const list=filtered(),at=list.findIndex(b=>b.library_id===id||b.book_id===id);return {prev:at>0,next:at>=0&&at<list.length-1};},enter:on=>enter(on),books:()=>books||[],filterCounts,places,count:()=>filtered().length,
+    step:stepTbr,neighbors:id=>{const list=filtered(),at=list.findIndex(b=>b.library_id===id||b.book_id===id);return {prev:at>0,next:at>=0&&at<list.length-1,prevCover:list[at-1]?.cover,nextCover:at>=0?list[at+1]?.cover:''};},enter:on=>enter(on),books:()=>books||[],filterCounts,places,count:()=>filtered().length,
     state:()=>({view,sort,source,topic,format,rating,size,own:ownership,city,shop,favorites:!!window.FAVORITES_ONLY}),
     clear:()=>{topic=format=rating=ownership='all';city=shop='';search.value='';sources('all');window.setFavoritesFilter(false);render();},
     set:patch=>{if(patch.view)views(patch.view);if(patch.sort)sort=patch.sort;if(patch.topic)topic=patch.topic;if(patch.format)format=patch.format;if(patch.rating)rating=patch.rating;if(patch.size)size=patch.size;if(patch.source)sources(patch.source);if(patch.own)ownership=patch.own;if(patch.city!==undefined){city=patch.city;shop='';}if(patch.shop!==undefined)shop=patch.shop;if(patch.favorites!==undefined)window.setFavoritesFilter(patch.favorites);limit=0;render();}
