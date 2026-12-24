@@ -985,3 +985,41 @@ body:has(>.section-art) main .entry-head{margin-top:130px}
 }
 @media(min-width:761px) and (max-width:1000px){.section-art{height:330px}}
 @media print{.section-art{display:none}}
+
+/* Approved 24 December 2026: episode video, search pictures, whole painting, Library panel, quiet glow on posts. */
+.e-content .episode-video{position:relative;margin:4px 0 30px}
+.episode-video::before{content:"";position:absolute;z-index:-1;inset:6% -9% 2%;background:var(--art-thumb) center/cover;filter:blur(64px) saturate(1.5);opacity:.5;pointer-events:none}
+.episode-video iframe{position:relative;border-radius:10px}
+.reading-article:has(.episode-video),article:has(.episode-video){position:relative;isolation:isolate}
+:root[data-theme=light] .episode-video::before{opacity:.3}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .episode-video::before{opacity:.3}}
+@media(max-width:760px){.episode-video::before{inset:4% 0 -2%;filter:blur(36px) saturate(1.4)}}
+
+.ss-post{align-items:center}
+.ss-thumb{flex:none;width:104px;height:65px;border-radius:6px;overflow:hidden;background:var(--code-bg)}
+.ss-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.ss-thumb{width:84px;height:54px}}
+
+.entry-painting img{cursor:zoom-in}
+.zoom-dialog{position:fixed;inset:0;box-sizing:border-box;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:56px 20px 24px;border:0;background:#070707;overflow:hidden;cursor:zoom-out}
+.zoom-dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.zoom-dialog::before{content:"";position:absolute;inset:-60px;background:var(--zoom-art) center/cover;filter:blur(90px) saturate(1.2);opacity:.26;pointer-events:none}
+.zoom-dialog img{position:relative;flex:0 1 auto;min-height:0;max-width:100%;max-height:calc(100dvh - 130px);border-radius:0;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.zoom-credit{position:relative;margin:0;color:#d6d6d8;font:14px/1.45 var(--font);text-align:center}
+.zoom-dialog .zoom-close{z-index:1;top:12px;right:16px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:500 14px/1 var(--font)}
+.zoom-dialog .zoom-close:hover{background:rgba(255,255,255,.24)}
+@media(prefers-reduced-motion:no-preference){.zoom-dialog[open]{animation:zoom-in-room .28s ease}@keyframes zoom-in-room{from{opacity:0}}}
+
+.cradle.has-cover{position:relative;isolation:isolate;overflow:hidden}
+.cradle.has-cover::before{content:"";position:absolute;z-index:-1;inset:-60px;background:var(--cover) center/cover;filter:blur(38px) saturate(1.2) brightness(.78)}
+.drawer:has(.cradle.has-cover) .d-bar button{background:rgba(0,0,0,.42);color:#fff}
+.drawer:has(.cradle.has-cover) .d-bar button:hover{background:rgba(0,0,0,.6)}
+
+.post-card:not(.post-lead){position:relative}
+@media(hover:hover) and (min-width:761px){
+  .post-card:not(.post-lead)::before{content:"";position:absolute;z-index:-1;top:-14px;bottom:-14px;left:-90px;width:560px;background:var(--card-art,none) center/cover;filter:blur(30px) saturate(1.5) brightness(1.35);-webkit-mask:radial-gradient(closest-side,#000 25%,transparent);mask:radial-gradient(closest-side,#000 25%,transparent);opacity:0;transition:opacity .5s;pointer-events:none}
+  .post-card:not(.post-lead):hover::before{opacity:.26}
+  .post-cards{position:relative;isolation:isolate}
+}
+@media(prefers-reduced-motion:reduce){.post-card::before{transition:none!important}}
+html:has(.zoom-dialog[open]){overflow:hidden;scrollbar-gutter:auto}

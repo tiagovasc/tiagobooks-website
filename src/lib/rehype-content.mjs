@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import sharp from 'sharp';
 import { normalizeSiteLink, unavailableReason } from './link-policy.mjs';
+import { preview } from './rehype-media.mjs';
 
 const imageSizes = new Map();
 export const internalLink = normalizeSiteLink;
@@ -20,6 +21,21 @@ function placePullQuote(tree, quote) {
   for (let k = from + 1; k < solid.length - 1 && at < 0; k++) if (isText(solid[k]) && isText(solid[k + 1])) at = solid[k + 1];
   if (at < 0) return;
   blocks.splice(at, 0, { type: 'element', tagName: 'aside', properties: { className: ['pull-quote'], ariaHidden: 'true', 'data-pagefind-ignore': '' }, children: [{ type: 'element', tagName: 'p', properties: {}, children: [{ type: 'text', value: plain(quote) }] }] });
+}
+
+// An episode opens with its video, wherever the text places it. An episode whose text has none uses its `youtube:` address.
+function openWithVideo(tree, data) {
+  if (!data?.tags?.includes?.('Podcast')) return;
+  const src = n => n.tagName === 'figure' && n.children?.[0]?.tagName === 'iframe' ? String(n.children[0].properties.src) : '';
+  const at = tree.children.findIndex(n => src(n).includes('youtube-nocookie.com/embed/'));
+  const video = at >= 0 ? tree.children.splice(at, 1)[0] : data.youtube ? preview(data.youtube) : null;
+  if (!video || !src(video)) return;
+  video.properties.className = [...video.properties.className, 'episode-video'];
+  video.properties['data-pagefind-ignore'] = '';
+  video.children[0].properties.loading = 'eager';
+  const id = src(video).match(/embed\/([\w-]{11})/)?.[1], still = `/uploads/podcasts/episode-${id}-480.webp`;
+  if (existsSync(resolve('public', '.' + still))) video.properties.style = `--art-thumb:url(${still})`;
+  tree.children.unshift(video, { type: 'text', value: '\n' });
 }
 
 // Keep content portable and reserve local image dimensions before downloads finish.
@@ -57,6 +73,6 @@ export default function rehypeContent() {
       }
       for (const child of node.children || []) walk(child);
     }
-    walk(tree); placePullQuote(tree, file?.data?.astro?.frontmatter?.pullQuote); await Promise.all(jobs);
+    walk(tree); openWithVideo(tree, file?.data?.astro?.frontmatter); placePullQuote(tree, file?.data?.astro?.frontmatter?.pullQuote); await Promise.all(jobs);
   };
 }

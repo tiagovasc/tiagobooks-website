@@ -52,7 +52,7 @@ export function mediaDescriptor(href) {
   return null;
 }
 
-function preview(href, label) {
+export function preview(href, label) {
   const media = mediaDescriptor(href);
   if (!media) return null;
   const meaningfulLabel = label && label !== href ? label : '';

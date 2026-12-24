@@ -46,6 +46,8 @@ Credit fields are `title`, `artist`, optional `year` and `source`, descriptive `
 
 `pullQuote` repeats one sentence large, partway through a long post (24 December 2026). Copy it exactly from the text: it appears after the paragraph it comes from, between two ordinary paragraphs, and shows nothing if the words no longer match. It never enters the feed or search.
 
+A podcast episode always opens with its YouTube video, wherever the text places it. If the text has none, the `youtube` address in its settings is used.
+
 The paintings behind the Podcast, Talks, Books and Interviews titles, with their crops, are set in `src/lib/section-art.mjs`.
 
 Podcast episodes use their original episode thumbnails instead of paintings. Set `image` and, optionally, the top-level `thumbnail` field to the episode images; leave `artwork` empty. The existing player and episode body remain intact. For paintings, the thumbnail under Artwork credit remains supported; a top-level Small thumbnail takes precedence when supplied.

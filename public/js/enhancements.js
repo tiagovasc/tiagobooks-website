@@ -1,7 +1,9 @@
 // Progressive enhancements, also applied after a protected entry is unlocked.
 (() => {
+  // Pictures in the text, and the painting that opens a post.
+  const ZOOMABLE = ':is(.e-content, .entry-painting) img';
   function enhance() {
-    document.querySelectorAll('.e-content img:not(a img)').forEach(img => {
+    document.querySelectorAll(ZOOMABLE + ':not(a img)').forEach(img => {
       img.tabIndex = 0;
       img.setAttribute('role', 'button');
       img.setAttribute('aria-haspopup', 'dialog');
@@ -36,24 +38,32 @@
     close.setAttribute('aria-label', 'Close enlarged image');
     const large = document.createElement('img');
     large.src = img.currentSrc || img.src; large.alt = img.alt;
-    dialog.append(close, large); document.body.append(dialog);
+    dialog.append(close, large);
+    const credit = img.closest('figure')?.querySelector('figcaption');
+    if (credit && !credit.querySelector('a')) { const line = document.createElement('p'); line.className = 'zoom-credit'; line.append(...[...credit.childNodes].map(n => n.cloneNode(true))); dialog.append(line); }
+    dialog.style.setProperty('--zoom-art', `url(${JSON.stringify(large.src)})`);
+    document.body.append(dialog);
     const previousOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = 'hidden';
-    dialog.addEventListener('close', () => {
+    // Tidy up at once instead of waiting for the browser's close event, which can come late or not at all.
+    const leave = () => {
+      if (!dialog.isConnected) return;
+      if (dialog.open) dialog.close();
       document.documentElement.style.overflow = previousOverflow;
       dialog.remove(); img.focus({preventScroll: true});
-    }, {once: true});
-    close.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    };
+    dialog.addEventListener('close', leave);
+    dialog.addEventListener('cancel', event => { event.preventDefault(); leave(); });
+    dialog.addEventListener('click', leave);
     dialog.showModal(); close.focus();
   }
   document.addEventListener('click', event => {
-    const img = event.target.closest?.('.e-content img');
+    const img = event.target.closest?.(ZOOMABLE);
     if (img && !img.closest('a')) zoom(img);
   });
   document.addEventListener('keydown', event => {
     if (!['Enter', ' '].includes(event.key)) return;
-    const img = event.target.closest?.('.e-content img');
+    const img = event.target.closest?.(ZOOMABLE);
     if (img && !img.closest('a')) { event.preventDefault(); zoom(img); }
   });
   document.addEventListener('site:content', enhance);

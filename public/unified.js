@@ -167,3 +167,9 @@ if(article){
 // Fixed page furniture steps aside for the painting that ends every page.
 const siteFooter=document.querySelector('.site-footer');
 if(siteFooter)new IntersectionObserver(([entry])=>document.body.classList.toggle('at-footer',entry.isIntersecting),{rootMargin:'0px 0px -90px'}).observe(siteFooter);
+
+// A post under the mouse glows faintly with its own painting (unified.css). The picture is already on the page.
+if(matchMedia('(hover:hover) and (min-width:761px)').matches)document.querySelector('.post-cards')?.addEventListener('pointerover',e=>{
+  const card=e.target.closest('.post-card:not(.post-lead)'),img=card?.querySelector('.pc-thumb img');
+  if(img&&!card.style.getPropertyValue('--card-art'))card.style.setProperty('--card-art',`url(${JSON.stringify(img.currentSrc||img.src)})`);
+},{passive:true});

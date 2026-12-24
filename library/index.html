@@ -1565,6 +1565,9 @@ var SEED = [];
     var b=dBook; if(!b) return;
     drawer.style.setProperty("--tone","var(--t-"+(STATUSES.indexOf(b.read_status)>=0?b.read_status:"unknown")+")");
     $("dCradle").innerHTML='<span class="d-cv">'+(b.cover?'<img class="cv-img d-cover" src="'+esc(webCover(b.cover))+'" data-full="'+esc(b.cover)+'" alt="Cover of '+esc(b.title||"this book")+'">':placeholderHTML(b))+'</span>';
+    // The panel takes the colours of the book's own cover.
+    $("dCradle").classList.toggle("has-cover",!!b.cover);
+    if(b.cover)$("dCradle").style.setProperty("--cover",'url('+JSON.stringify(new URL(webCover(b.cover),document.baseURI).href)+')');
     markLoaded($("dCradle"));
     var parts=splitTitle(b.title), sub=(b.subtitle&&fold(b.title).indexOf(fold(b.subtitle))<0)?b.subtitle:"";
     if(publicView()){renderVisitorDrawer(b,parts);return;}
