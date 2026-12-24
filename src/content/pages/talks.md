@@ -2,6 +2,7 @@
 title: Talks
 date: 2026-04-10 08:18:57-05:00
 page: true
+description: "Talks by Tiago Faleiro on intelligence, rationality, AI and cognitive science, with videos and transcripts."
 ---
 
 ## **Intelligence is not Rationality: A Cognitive-Scientific Diagnosis of the Alignment Problem (2026)**

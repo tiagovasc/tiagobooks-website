@@ -37,7 +37,9 @@ window.LibraryRevamp = (() => {
   function matches(b,u){return (u.topic==='all'||topics(b).includes(u.topic))&&(u.format==='all'||topic(b.format)===u.format)&&(u.rating!=='5'||Number(b.rating)===5)&&(!u.year||String(b.date_read||'').startsWith(u.year))&&(!u.show||u.show==='all'||(u.show==='unfinished'?unfinished(b):b.read_status===u.show));}
   function read(){
     const p=new URLSearchParams(location.search),explicit=keys.some(k=>p.has(k))||p.has('collection');
-    let saved={};try{saved=JSON.parse(localStorage.getItem('library-browse-v2')||'{}')}catch{}
+    let saved={};try{saved=JSON.parse(localStorage.getItem('library-browse-v2')||'{}')||{}}catch{}
+    // Light or dark belongs to the whole site (tiago-books-ui-v1); a copy saved with the Library view must not override it.
+    delete saved.theme;
     if(explicit)Object.assign(api.ui,defaults);else Object.assign(api.ui,saved);
     const u=api.ui;
     const enums={status:['all','read','reading','next','unread','paused'],view:['covers','list','table'],sort:['dateread','dateread_asc','acquired','acquired_asc','title','author','year','year_asc','rating','subject'],size:['compact','large'],own:['all','owned','not'],enrich:['all','yes','review','no'],pause:['all','return','unfinished'],rating:['all','5'],show:['all','read','unread','unfinished']};
@@ -57,7 +59,7 @@ window.LibraryRevamp = (() => {
     // Include the three defaults: a shared address must override another browser's saved choices.
     for(const [k,v] of Object.entries(values))if(v&&(!['all','compact'].includes(v)||['status','view','sort'].includes(k)))u.searchParams.set(k,v);
     if(u.href!==location.href)history[$('browseSheet')?.open?'replaceState':'pushState'](history.state,'',u);
-    try{localStorage.setItem('library-browse-v2',JSON.stringify(s))}catch{}
+    try{localStorage.setItem('library-browse-v2',JSON.stringify({...s,theme:undefined}))}catch{}
   }
   function change(patch){
     if(tbr()&&window.TBRBrowse){window.TBRBrowse.set(patch);return refresh();}

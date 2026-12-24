@@ -8,6 +8,9 @@
 /rss.xml /posts_feed 301
 /atom.xml /posts_feed 301
 
+# Corrected spelling of Timothy Patitsas (24 Dec 2026).
+/posts/podcast-the-orthodox-vision-of-beauty-with-timothy-patitasas /posts/podcast-the-orthodox-vision-of-beauty-with-timothy-patitsas 301
+
 # Public chapter addresses retained in the imported navigation.
 /posts/introduction /posts/in-search-of-the-infinite-introduction 301
 /posts/appendix /posts/in-search-of-the-infinite-appendix 301

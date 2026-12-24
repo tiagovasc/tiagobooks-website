@@ -20,6 +20,7 @@ if(!process.argv.includes('--finish')){
   let html=readFileSync('library/index.html','utf8').replace('<body>','<body data-pagefind-ignore>').replace('<head>','<head>'+layoutGuardMarkup());
   html=html.replace(/<link rel="canonical"[^>]*>/g,'').replace('</head>',`<link rel="canonical" href="${escape(site.url)}/library"></head>`);
   html=html.replace(/<meta property="og:url" content="[^"]*">/,`<meta property="og:url" content="${escape(site.url)}/library">`);
+  html=html.replace(/(<meta (?:property="og|name="twitter):image" content=")\//g,`$1${escape(site.url)}/`);
   writeFileSync('dist/library.html',html);
   copyFileSync('library/favicon.svg','dist/favicon.svg');
 }

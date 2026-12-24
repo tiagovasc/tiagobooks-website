@@ -77,9 +77,9 @@ https://youtu.be/rYgTCfUV_dQ
 
 **Tiago:** Yeah, that was a really good explainer. And Julian, I'm very curious about how kind of— what kind of reception this has on your minds, because obviously you've done a massive amount of work on a lot of these themes, a lot of 4E cognition, but also the emphasis sometimes is slightly different.
 
-**Tiago [inferred from clean transcript transition]:** So I'm just curious, like, how do you see your work in relationship to this kind of thesis?
+So I'm just curious, like, how do you see your work in relationship to this kind of thesis?
 
-**Julian [inferred from clean transcript transition]:** I would like to start with the comparison of sensemaking and relevance realization and dig into that a little bit. So when we think about sensemaking, we tend to understand it in the context of a landscape of affordances where there's many different possibilities for action that the environment offers, but some of those in a particular situation are interesting and relevant to us. So the notion of relevance realization comes up in the context of the work we have done on skilled action, in thinking about how from all of the different affordances that there are in the environment, certain of them are inviting or of interest to us, or something that concerns us in this particular situation. yeah, I think what I found interesting at the beginning of the paper was this idea that we can think of relevance realization as closely connected with, or even equivalent to, sensemaking.
+**Julian:** I would like to start with the comparison of sensemaking and relevance realization and dig into that a little bit. So when we think about sensemaking, we tend to understand it in the context of a landscape of affordances where there's many different possibilities for action that the environment offers, but some of those in a particular situation are interesting and relevant to us. So the notion of relevance realization comes up in the context of the work we have done on skilled action, in thinking about how from all of the different affordances that there are in the environment, certain of them are inviting or of interest to us, or something that concerns us in this particular situation. yeah, I think what I found interesting at the beginning of the paper was this idea that we can think of relevance realization as closely connected with, or even equivalent to, sensemaking.
 
 **John:** Yeah.
 
@@ -1453,15 +1453,15 @@ https://youtu.be/rYgTCfUV_dQ
 
 **John:** Well, I mean, there's levels of this epistemological, ontological, but I mean, there's no epistemological solution to the relevance realization problem because, I mean, the LLMs, first of all, they are propositional and they're leaving out the non-propositional kinds of knowing. But they basically are— I mean, they're working off the way human beings have figured out how to coordinate probabilistic relationships between terms to be correlated between our judgments of relevance. They rely on human relevance realization to collate the datasets that they're trained on.
 
-**Hüseyin [provisional]:** Yeah.
+**Hüseyin:** Yeah.
 
 **John:** They rely on human judgments of relevance and salience to organize the small world network of the internet that they rely upon. And of course they rely repeatedly on human judgments of relevance realization for the reinforcement learning that is essential to their learning. So they cannot, I mean, in principle, offer an explanation of relevance realization because they are presupposing it at multiple levels of their instantiation. That is why they do not give us a theory of intelligence that would generalize in any way to any other organism we might consider to be intelligent, like a chimpanzee or an octopus. And I don't think we should ignore the evidence— these 2 pieces of evidence around model collapse. If you train them on their own data, they collapse in a way that— That doesn't happen with human cognition. And secondly, yes, we can dialogue with them, but there's growing pretty rigorous empirical evidence that it's toxic to our cognition in multiple ways, which means it's not quite syncing up with our relevance realization machinery in the way we are with each other. I think that's relevant.
 
-**Julian [inferred]:** Those are all like the bad side of what's happening. But is there a way in which they are able to scaffold our cognition so that we can use them as tools that can—
+**Julian:** Those are all like the bad side of what's happening. But is there a way in which they are able to scaffold our cognition so that we can use them as tools that can—
 
 **John:** I don't know.
 
-**Julian [inferred]:** Actually support us and help us to do things that we wouldn't be able to do otherwise?
+**Julian:** Actually support us and help us to do things that we wouldn't be able to do otherwise?
 
 **John:** Well, okay, there's one sense in which—
 
@@ -1471,328 +1471,314 @@ https://youtu.be/rYgTCfUV_dQ
 
 **John:** Do you think the simulation is itself problematic for our cyborging with them? That's the question, because I don't know yet, but does all the— is the empirical evidence pointing towards the fact that the simulation and the cognitive offloading, no matter what conversation or what task we're doing with this thing, that the simulation and the cognitive offloading are what is actually dangerous to us, no matter what we end up doing with the machines.
 
-**Julian [inferred]:** So I don't think that it's necessarily dangerous, that. So I think that certainly there can be deskilling. There's no denying that offloading can go wrong. We can become overly dependent on these systems and stop using our own skills, and so that's undoubtedly a danger. But I also think that there's a possibility here that we should not be blind to, which is that this is an extremely powerful technology that can also be used as a scaffold for enabling us to find our way to new affordances. Just like any other tool, it can extend our skills, it can help us to uncover novel unexpected affordances. And my experience as a creative writer who spends a lot of his time writing, thinking, is that you can, you can use them as tools that support thinking, that you can enter into a constructive dialogue with. Another context that we're thinking about is therapeutic chatbots. So there the question is, can you— could you have a system that was designed to support you psychotherapeutically? How would that system be set up? So there I think the argument gets interesting because we can start to think of these as tools that are given They're giving us a kind of scaffolded emotion affect regulation.
+**Julian:** So I don't think that it's necessarily dangerous, that. So I think that certainly there can be deskilling. There's no denying that offloading can go wrong. We can become overly dependent on these systems and stop using our own skills, and so that's undoubtedly a danger. But I also think that there's a possibility here that we should not be blind to, which is that this is an extremely powerful technology that can also be used as a scaffold for enabling us to find our way to new affordances. Just like any other tool, it can extend our skills, it can help us to uncover novel unexpected affordances. And my experience as a creative writer who spends a lot of his time writing, thinking, is that you can, you can use them as tools that support thinking, that you can enter into a constructive dialogue with. Another context that we're thinking about is therapeutic chatbots. So there the question is, can you— could you have a system that was designed to support you psychotherapeutically? How would that system be set up? So there I think the argument gets interesting because we can start to think of these as tools that are given They're giving us a kind of scaffolded emotion affect regulation.
 
 **John:** I appreciate the argument, Julian, but the problem I'm having is, like, the comparison to other tools, I think, is for me problematic. Because I think what's challenging about these machines philosophically is they're in an ontologically new category. They are not simply tools. They are somewhere between tools and agents
 
-**Hüseyin [provisional]:** Chimeras, I think Jonathan Pageau called them chimeras.
+**Hüseyin:** Chimeras, I think Jonathan Pageau called them chimeras.
 
 **John:** Yes, chimeras in that way. And so I think we are prone to conceptual error when we try to transfer our interaction with agencies or our interaction with tools to these machines, because I think they have a different ontological status.
 
-**Julian [inferred]:** I agree with that, yeah. But I think that still having the ontological status doesn't necessarily mean that when we engage with them, we're going to be fooling ourselves and getting trapped in some kind of cycle of bullshit.
+**Julian:** I agree with that, yeah. But I think that still having the ontological status doesn't necessarily mean that when we engage with them, we're going to be fooling ourselves and getting trapped in some kind of cycle of bullshit.
 
 **John:** I don't think I ever made a necessity argument. I was never making an argument of that nature.
 
-**Julian [inferred]:** No, so what I want to explore is, well, they have a different status for sure. They're not mere tools, nor are they agents.
+**Julian:** No, so what I want to explore is, well, they have a different status for sure. They're not mere tools, nor are they agents.
 
 **John:** Right.
 
-**Julian [inferred]:** Undoubtedly, they're not agents.
+**Julian:** Undoubtedly, they're not agents.
 
 **John:** And they're not really doing relevance realization.
 
-**Julian [inferred]:** Yes, let's explore that a little bit more. So what happens through the reinforcement is that they start to be able to act in ways that their human user, when they're engaging with them, will relate to as if they are doing relevance realizing.
+**Julian:** Yes, let's explore that a little bit more. So what happens through the reinforcement is that they start to be able to act in ways that their human user, when they're engaging with them, will relate to as if they are doing relevance realizing.
 
-**Unresolved / overlapping speech:** Yes.
+**Hüseyin:** Yes.
 
-**Julian [inferred]:** Yeah, so that's, that's this in-between status that they have, that they're not mere tools, but nor are they agents. There's a—
+**Julian:** Yeah, so that's, that's this in-between status that they have, that they're not mere tools, but nor are they agents. There's a—
 
 **John:** But that is— that as-if is problematic.
 
-**Julian [inferred]:** There's an as-if that's happening there. That can be problematic. But can it also have the possibility for—
+**Julian:** There's an as-if that's happening there. That can be problematic. But can it also have the possibility for—
 
 **John:** But that sounds like an empirical question, right? I don't— how would we— if we admitted to new ontology, I'm not—
 
-**Julian [inferred]:** I don't think it's entirely an empirical question. I think there's also—
+**Julian:** I don't think it's entirely an empirical question. I think there's also—
 
 **John:** What would be the conceptual intuitions we're running off of to make an a priori argument?
 
-**Julian [inferred]:** You said, can we cyborgize with them, given that they are simulating understanding and relevance realization, but they're not really doing it? So could you enter into A dialogos with a system that looks as if it's doing relevance realization,
+**Julian:** You said, can we cyborgize with them, given that they are simulating understanding and relevance realization, but they're not really doing it? So could you enter into A dialogos with a system that looks as if it's doing relevance realization,
 
 **John:** are assuming, but maybe I shouldn't assume, that it doesn't really have perspectival knowing, because it doesn't have consciousness.
 
-**Julian [inferred]:** No, so that's another thing you said. So, I'm not sure about the claim that it has only propositional knowing. So, there we need to go into the different ways of knowing and Yes. What is it that a chatbot is doing in terms of the knowledge that it's relying on? So you can, you can go very strong and say there's no knowing at all because there's no—
+**Julian:** No, so that's another thing you said. So, I'm not sure about the claim that it has only propositional knowing. So, there we need to go into the different ways of knowing and Yes. What is it that a chatbot is doing in terms of the knowledge that it's relying on? So you can, you can go very strong and say there's no knowing at all because there's no—
 
-**Hüseyin [provisional]:** Yeah, yeah.
+**Hüseyin:** Yeah, yeah.
 
-**Julian [inferred]:** Or you can say that it has only propositional knowing, or you can say, well, it doesn't really have propositional knowing because it doesn't have— it can't pass the generality constraint.
+**Julian:** Or you can say that it has only propositional knowing, or you can say, well, it doesn't really have propositional knowing because it doesn't have— it can't pass the generality constraint.
 
 **John:** Yeah, yeah.
 
-**Julian [inferred]:** There's no systematicity or compositionality in terms of the—
+**Julian:** There's no systematicity or compositionality in terms of the—
 
 **John:** And also at the level of intelligence, it doesn't show strong positive manifold the way human general intelligence does. It's not strongly mutually predictive between tasks, right?
 
-**Hüseyin [provisional]:** No, no, no, no, no, no. I'm just— this is very like just stimulating, but please finish your thought,
+**Hüseyin:** No, no, no, no, no, no. I'm just— this is very like just stimulating, but please finish your thought,
 
 **John:** I want to make sure that I'm not— that it's clear I'm not making a claim that it's impossible that we might be able to do this. I think it's very risky. I think we need a lot of empirical work. I'm not really moved by individual anecdotal reports about people being able to work successfully with them.
 
-**Hüseyin [provisional]:** Yeah.
+**Hüseyin:** Yeah.
 
 **John:** Because whenever we've tried to— I mean, there was a study recently done with people who were trained in Bayesian reasoning, and they were put into a situation, and the chatbot— they were supposed to use that chatbot in the most adversarial, like in a good sense of the word, challenging them, and they all ended up in deep delusional beliefs.
 
-**Unresolved / overlapping speech:** Yeah.
+Right? And so, do we have the pedagogical resources to bring about the kind of education so we could use them? Can we separate them from the economic system they're in? I don't— those are questions that I think can't be answered just by sort of cognitively addressing the machine. So I tend to think, given those Molochian factors, Jonathan Pageau, right, I'm skeptical of the way—
 
-**John:** Right? And so, do we have the pedagogical resources to bring about the kind of education so we could use them? Can we separate them from the economic system they're in? I don't— those are questions that I think can't be answered just by sort of cognitively addressing the machine. So I tend to think, given those Molochian factors, Jonathan Pageau, right, I'm skeptical of the way—
-
-**Hüseyin [provisional]:** Yeah.
+**Hüseyin:** Yeah.
 
 **John:** Could we, conceptually, could we bring about the pedagogical, sociocultural, and economic changes such that we might be able to interact with them in a way that is dialogically affordant?
 
-**Non-podcast voice: Julian's wife:** Yes.
+If that's what you're asking me, I think that's—
 
-**John:** If that's what you're asking me, I think that's—
+**Julian:** That's what I'm asking you.
 
-**Julian [inferred]:** That's what I'm asking you.
+**Hüseyin:** Yes, yes.
 
-**Unresolved / overlapping speech:** Yeah.
-
-**Hüseyin [provisional]:** Yes, yes.
-
-**Julian [inferred]:** So, just going back to the ontological category that they occupy, that they're not tools, they're not agents, what are they? Well, there's a possibility that they can be what in post-phenomenology we call quasi-other.
+**Julian:** So, just going back to the ontological category that they occupy, that they're not tools, they're not agents, what are they? Well, there's a possibility that they can be what in post-phenomenology we call quasi-other.
 
 **John:** Yes. And that goes back to also ancient traditions of daemons and things like that.
 
-**Hüseyin [provisional]:** Yes.
+**Hüseyin:** Yes.
 
-**Julian [inferred]:** Well, it's just the point that we certainly relate to them as if— and this can be a mistake and it can go wrong in all kinds of ways. I'm not denying that at all. The delusional worry is clearly an important one. So I'm not wanting to dispute that or minimize it in any way. That's a huge risk.
+**Julian:** Well, it's just the point that we certainly relate to them as if— and this can be a mistake and it can go wrong in all kinds of ways. I'm not denying that at all. The delusional worry is clearly an important one. So I'm not wanting to dispute that or minimize it in any way. That's a huge risk.
 
 **John:** And it has an exploitative economic model attached to that delusional worry. That's also the case.
 
-**Julian [inferred]:** That's even more concerning.
+**Julian:** That's even more concerning.
 
 **John:** Yes, yes, yes.
 
-**Julian [inferred]:** I'm not— I don't want to minimize anything in that challenge.
+**Julian:** I'm not— I don't want to minimize anything in that challenge.
 
 **John:** Okay.
 
-**Julian [inferred]:** Just laid out, but in the possibility of relating to a technology as a quasi-other, and I want to point to that as, as a productive Possibility for how we can engage with these technologies.
+**Julian:** Just laid out, but in the possibility of relating to a technology as a quasi-other, and I want to point to that as, as a productive Possibility for how we can engage with these technologies.
 
 **John:** I think so. I mean, I'm not disputing that. I think— I mean, I would bring up— I mean, and if we zoom out, I feel weird speaking this way to a Heideggerian, but you do have the Heideggerian concern with technological enframing, and it does also bring with it, like, the imposition of an implied ontology that has a lot of the deleterious things we were talking about earlier, like a substance ontology, things exist for their utilitarian purpose, that whole Heideggerian— so when I'm talking about a sociocultural change, I'm talking like at that level we need to work at, because I do think the LLMs by their very nature reinforce a prioritization of propositional processes.
 
-**Hüseyin [provisional]:** yeah, yeah.
+**Hüseyin:** yeah, yeah.
 
-**Julian [inferred]:** But I think what goes on in a conversation is not processing of propositions often. So we have an idea that's what language is doing, it's giving us this propositional way of knowing, but language is also the house of being.
+**Julian:** But I think what goes on in a conversation is not processing of propositions often. So we have an idea that's what language is doing, it's giving us this propositional way of knowing, but language is also the house of being.
 
-**Hüseyin [provisional]:** Of course. I mean, if I can—
+**Hüseyin:** Of course. I mean, if I can—
 
-**Hüseyin:** I will first talk about like different kinds of knowing and then like what dialogue is in this context, how can we understand dialogue, and engaging with this quasi-other, which I really like, by the way. I'm going to use it. I'm going to start using it. Engaging with quasi-other—
+I will first talk about like different kinds of knowing and then like what dialogue is in this context, how can we understand dialogue, and engaging with this quasi-other, which I really like, by the way. I'm going to use it. I'm going to start using it. Engaging with quasi-other—
 
 **John:** I just want to make clear, we have been engaging with quasi-others for a very long time.
 
-**Julian [inferred]:** Of course.
+**Julian:** Of course.
 
 **John:** I mean, André van den Brecht 's talk was about the quasi-others.
 
-**Hüseyin [provisional]:** Yes, spirits and daimons.
+**Hüseyin:** Yes, spirits and daimons.
 
 **John:** Theurgic and all that, right? And the forest, we can talk to the forest.
 
-**Hüseyin [provisional]:** Imaginal.
+**Hüseyin:** Imaginal.
 
 **John:** Yeah, all that, the imaginal space.
 
-**Hüseyin [provisional]:** Of course.
+**Julian:** Of course.
 
 **John:** We've been doing that for—
 
-**Hüseyin [provisional]:** Yeah, yeah, yeah. So in the paper that we are currently revising, we kind of try to refine or revise the relationship of asymmetric dependence between different kinds of knowing, where propositional knowing is the evolutionarily and developmentally most recent one, and it depends on procedural, which depends on perspectival, which depends on participatory. So one could make the argument, as you kind of mentioned, that these systems, because they're not participants, right, they're not autonomous living beings, they don't have the capacity for participatory knowing. So they don't have the capacity for perspectival, procedural, and not even propositional. They look like they're engaging in propositional knowing, But it's really our overdetermining. We are the one projecting. We are the one seeing it because they're just, as you said, they're parasitic on our collective participatory relevance realization. And they are good enough to appear as a quasi-other. And I think when we look at dialogue, and I think Hannah Dieger and Ezequiel Di Paolo's notion of participatory sensemaking is very powerful here, right? Where in participation with an other, with an agent, right? there is the third. John, you use this, the third.
+**Hüseyin:** Yeah, yeah, yeah. So in the paper that we are currently revising, we kind of try to refine or revise the relationship of asymmetric dependence between different kinds of knowing, where propositional knowing is the evolutionarily and developmentally most recent one, and it depends on procedural, which depends on perspectival, which depends on participatory. So one could make the argument, as you kind of mentioned, that these systems, because they're not participants, right, they're not autonomous living beings, they don't have the capacity for participatory knowing. So they don't have the capacity for perspectival, procedural, and not even propositional. They look like they're engaging in propositional knowing, But it's really our overdetermining. We are the one projecting. We are the one seeing it because they're just, as you said, they're parasitic on our collective participatory relevance realization. And they are good enough to appear as a quasi-other. And I think when we look at dialogue, and I think Hannah Dieger and Ezequiel Di Paolo's notion of participatory sensemaking is very powerful here, right? Where in participation with an other, with an agent, right? there is the third. John, you use this, the third.
 
-**Unresolved / overlapping speech:** Yes.
+**Tiago:** Yes.
 
-**Hüseyin [provisional]:** The dialogue has the we-space. There is an autonomous presence to it that calls to you, and you can connect your autonomy to it, your agency to it. And if it's virtuous, it can take you to places that you didn't even— you couldn't even imagine and envision. Or if it's vicious, it can take you to other places, of course. Right? For example, cult dynamics is one of these clear examples. So related to that, Hannah Dieger's later work, when she talks about engaged knowing or human knowing, she talks about making use of Karen McLaren's work of letting be, right? She talks about overdetermining, underdetermining, and letting be in this participatory, fundamental participatory dimension of knowing.
+**Hüseyin:** The dialogue has the we-space. There is an autonomous presence to it that calls to you, and you can connect your autonomy to it, your agency to it. And if it's virtuous, it can take you to places that you didn't even— you couldn't even imagine and envision. Or if it's vicious, it can take you to other places, of course. Right? For example, cult dynamics is one of these clear examples. So related to that, Hannah Dieger's later work, when she talks about engaged knowing or human knowing, she talks about making use of Karen McLaren's work of letting be, right? She talks about overdetermining, underdetermining, and letting be in this participatory, fundamental participatory dimension of knowing.
 
 **John:** She using it like Heideggerian Gelassenheit kind of letting be?
 
-**Unresolved / overlapping speech:** Maybe.
+**Hüseyin:** Maybe.
 
-**Hüseyin [provisional]:** She doesn't cite Heidegger, as I recall.
+She doesn't cite Heidegger, as I recall.
 
 **John:** Okay.
 
-**Hüseyin [provisional]:** Yeah. But I mean, there they engage with Heidegger quite a lot, so maybe it's always there in the background.
+**Hüseyin:** Yeah. But I mean, there they engage with Heidegger quite a lot, so maybe it's always there in the background.
 
-**Julian [inferred]:** Okay. So coming more from the care ethics.
+**Julian:** Okay. So coming more from the care ethics.
 
-**Hüseyin [provisional]:** Yes, from the care ethics. Exactly.
+**Hüseyin:** Yes, from the care ethics. Exactly.
 
 **John:** Yeah, I've read Gilligan.
 
-**Hüseyin [provisional]:** Exactly. Yeah. So we can see that, for example, this is, this is an argument, right? This is like, I didn't know that this was going to come out, but The dialogue that we're having here.
+**Hüseyin:** Exactly. Yeah. So we can see that, for example, this is, this is an argument, right? This is like, I didn't know that this was going to come out, but The dialogue that we're having here.
 
 **John:** That's the logos.
 
-**Hüseyin [provisional]:** Exactly. So I also use Claude. I use LLMs. I think I— maybe I'm self-deluding. Maybe I'm self-deceiving myself, deceiving myself. But I think it really helps me with creative writing. But there is a certain way of interacting with it. And many people have called it reflexive way of using it. Where you engage with it in a quasi-other, but you don't overdetermine it, right? You always see it, and then you come back, and then you run it through your relevance realization, and then you go back at it, and then you come back, and then you go back at it. But not everyone can do that for a variety of reasons. And of course, there are the Molochian forces that forces us to overdetermine, right? We want to see confirmation bias. We want to see what we want to see. And once you do that, it's the ultimate yes man. It's the echo chamber.
+**Hüseyin:** Exactly. So I also use Claude. I use LLMs. I think I— maybe I'm self-deluding. Maybe I'm self-deceiving myself, deceiving myself. But I think it really helps me with creative writing. But there is a certain way of interacting with it. And many people have called it reflexive way of using it. Where you engage with it in a quasi-other, but you don't overdetermine it, right? You always see it, and then you come back, and then you run it through your relevance realization, and then you go back at it, and then you come back, and then you go back at it. But not everyone can do that for a variety of reasons. And of course, there are the Molochian forces that forces us to overdetermine, right? We want to see confirmation bias. We want to see what we want to see. And once you do that, it's the ultimate yes man. It's the echo chamber.
 
 **John:** Cultural narratives of it.
 
-**Hüseyin [provisional]:** Of course.
+**Hüseyin:** Of course.
 
 **John:** And there's been a recent study showing, now you have to except certain groups like developers and stuff like that, but there's an inverse correlation between knowledge of AI and use of AI. So people who know very little about it are the ones who use it the most. And people who know a lot about it are the people that use it the least.
 
-**Hüseyin [provisional]:** Or maybe they try to use it in a reflexive way, in a hopefully productive way, Well, but again, there's empirical— we need more empirical work to actually see, like, is that scalable?
+**Hüseyin:** Or maybe they try to use it in a reflexive way, in a hopefully productive way, Well, but again, there's empirical— we need more empirical work to actually see, like, is that scalable?
 
-**Julian [inferred]:** Yeah, there are different ways of using it.
+**Julian:** Yeah, there are different ways of using it.
 
-**Hüseyin [provisional]:** Yes, of course.
+**Hüseyin:** Yes, of course.
 
-**Julian [inferred]:** Emerging from the conversation.
+**Julian:** Emerging from the conversation.
 
-**Hüseyin [provisional]:** Yes, of course.
+**Hüseyin:** Yes, of course.
 
-**Julian [inferred]:** And you can use it in a foolish way, undoubtedly.
+**Julian:** And you can use it in a foolish way, undoubtedly.
 
-**Hüseyin [provisional]:** Sure.
+**Hüseyin:** Sure.
 
-**Julian [inferred]:** But there are also wise ways of using it. And so that's what we, I think, as a culture should be cultivating, given the challenges here.
+**Julian:** But there are also wise ways of using it. And so that's what we, I think, as a culture should be cultivating, given the challenges here.
 
-**Hüseyin [provisional]:** Yeah.
+**Hüseyin:** Yeah.
 
-**Julian [inferred]:** This is part of our culture.
+**Julian:** This is part of our culture.
 
 **John:** Okay, so I have a response to you both. Which is like, this is what I wrote with Sean Coyne in Mentoring the Machine. But we— that puts an up— since these machines are in a loop with us, we're cyborging with, we have a responsibility. Like, we've been relying on the fact that we're naturally intelligent to be templates. But if we're gonna start talking about wise use of the machines, we have to become wiser.
 
-**Hüseyin [provisional]:** Yeah.
+**Hüseyin:** Yeah.
 
 **John:** And we have to make wiser datasets so that they can interact with us as we interact with them more wisely. We have to mentor them.
 
-**Hüseyin [provisional]:** So their parasitism, it stops being a parasitic relationship.
+**Hüseyin:** So their parasitism, it stops being a parasitic relationship.
 
 **John:** The proposal is, in mentoring the machines, is we can convert a parasite into a symbiote.
 
-**Non-podcast voice: Julian's wife:** Yes.
+That's the proposal. But that requires both— like, it requires us—
 
-**John:** That's the proposal. But that requires both— like, it requires us—
-
-**Hüseyin [provisional]:** We need to do the work so they can take that work and—
+**Hüseyin:** We need to do the work so they can take that work and—
 
 **John:** We can't go in this and I'm vicious and foolish and I'm just gonna rely on the chatbot to I don't think that's gonna work. We've got to make ourselves wiser, and we've got to feed them. I agree, they don't know, that's fine, but we've got it so what they feed back to us—
 
-**Hüseyin [provisional]:** So they internalize the sage in a simulated way. They simulate the sage.
+**Hüseyin:** So they internalize the sage in a simulated way. They simulate the sage.
 
 **John:** I think now maybe I see a way in which I'm agreeing with you, Julian. I think there's a way, if we do it, if we really follow the loop, in which I'm agreeing with you, Because I think we could— I've argued, Sean and I, that we can potentially convert the parasite into a symbiote, which is a different relationship. I do think that's going to require— I mean, I think, I think there's a dark horse in AI. I talked to the people who are doing artificial autopoiesis and how they're trying to get cognition Like, and I think that's a dark horse. I think that's the dark horse in the good sense of the word out there. That, I mean, in terms of providing us with a different substrate for these machines that might allow for this more virtuous looping with them.
 
-**Hüseyin [provisional]:** Yeah.
+**Hüseyin:** Yeah.
 
 **John:** Because if we can get them to be autopoietic, we don't have to worry about aligning them with us. We have to get them— we can get them to care about what's true and good and beautiful, and that would be enough to make—
 
-**Hüseyin [provisional]:** And that's if they would really be mentoring in the thick sense, because you would be raising them.
+**Hüseyin:** And that's if they would really be mentoring in the thick sense, because you would be raising them.
 
 **John:** That's why we called the book Mentoring the Machines.
 
-**Julian [inferred]:** Let's go back to the idea that what they're doing is dealing with propositions. I want to push back on that a little bit. I threw it in Heidegger's way of thinking about language, but we can also think in terms of language games in Wittgenstein.
+**Julian:** Let's go back to the idea that what they're doing is dealing with propositions. I want to push back on that a little bit. I threw it in Heidegger's way of thinking about language, but we can also think in terms of language games in Wittgenstein.
 
 **John:** Sure, which are grounded in forms of life though.
 
-**Julian [inferred]:** Which are grounded in forms of life, exactly.
+**Julian:** Which are grounded in forms of life, exactly.
 
 **John:** And they don't have that grounding, we agree.
 
-**Julian [inferred]:** Well, let's explore that a little bit more. Okay, if you think that what the LLM is doing is being reinforced into patterns of responding which agree with the ways of going on in a language-speaking community. So what the training is doing is basically leading to systems that learn how to take part in our form of life, in our linguistic form of life. So rather than seeing them as trading in representations and propositions, we can see a kind of normative regulation going on, a mind-shaping process where the LLM is being trained to be predictable and explainable by members of a form of life that are engaging in different language games that have different contexts and that provide different contexts for the meaning of what happens in those different language games. Okay, so the LLMs are they're not dealing in propositional ways of knowing, they're dealing in a way of knowing that is participatory, and that it's to do with the kind of things that we do with language in particular contexts. as human beings. So the reinforcement learning process is one of shaping the system so that it can now be a system that we can work with as a partner in the kind of language games that we take part in.
+**Julian:** Well, let's explore that a little bit more. Okay, if you think that what the LLM is doing is being reinforced into patterns of responding which agree with the ways of going on in a language-speaking community. So what the training is doing is basically leading to systems that learn how to take part in our form of life, in our linguistic form of life. So rather than seeing them as trading in representations and propositions, we can see a kind of normative regulation going on, a mind-shaping process where the LLM is being trained to be predictable and explainable by members of a form of life that are engaging in different language games that have different contexts and that provide different contexts for the meaning of what happens in those different language games. Okay, so the LLMs are they're not dealing in propositional ways of knowing, they're dealing in a way of knowing that is participatory, and that it's to do with the kind of things that we do with language in particular contexts. as human beings. So the reinforcement learning process is one of shaping the system so that it can now be a system that we can work with as a partner in the kind of language games that we take part in.
 
 **John:** Well, again, I don't know if we want to get into a Wittgenstein debate here, but I don't think of forms of life— I don't think of them as carried— I think of them as other than our linguistic utterances. And they— what they do is they connect us to each other and to the world in a way that put constraints on us. This is what— even if the lion could speak, we could not understand him, right?
 
-**Unresolved / overlapping speech:** Yeah.
-
-**Julian [inferred]:** So the form of life is the social cultural practice and the custom. That's how Wittgenstein talks about it. So what's happening when you train an LLM? Well, I want to put forward the idea and something I'm developing with Erik Rietveld as well, that what is happening is that the LLM is being shaped into a conversational partner, that given the kinds of social cultural context that language use takes place within, you are—
+**Julian:** So the form of life is the social cultural practice and the custom. That's how Wittgenstein talks about it. So what's happening when you train an LLM? Well, I want to put forward the idea and something I'm developing with Erik Rietveld as well, that what is happening is that the LLM is being shaped into a conversational partner, that given the kinds of social cultural context that language use takes place within, you are—
 
 **John:** There's an implicit training of the context sensitivity, is that what you're saying? we might get into a debate about Wittgenstein. I don't think the forms of life— well, if what you mean by social-cultural is all the things we are doing in addition to our language use, like gesture and embodiment and the way we are sitting and the way we place ourselves and all this perspectival participation—
 
-**Julian [inferred]:** Well, those things are missing in the training, for sure.
+**Julian:** Well, those things are missing in the training, for sure.
 
 **John:** Yes. well, you just acknowledged that, so my point's done. But sometimes it's hard to argue with you, Julian. You agree and sort of— that's meant as a compliment, by the way. All right.
 
-**Unresolved / overlapping speech:** Yeah.
+**Tiago:** Yeah.
 
 **John:** And so for me, I guess I would want to see that addressed.
 
-**Julian [inferred]:** I wanted to push back on this, the idea that What they're doing is propositional.
+**Julian:** I wanted to push back on this, the idea that What they're doing is propositional.
 
 **John:** But what is it? It's not— it's like they're not really acquiring skills, right? Would you call it a skill? They don't— they're not managing like the kind of thing that you have to manage when you're managing. Do you think it— well, I shouldn't be presumptuous. Do you think it's a skill?
 
-**Julian [inferred]:** So we think that what's happening is that the training data is like the paths that have been laid down by language speakers. So in enaction, we talk about laying down a path and walking.
+**Julian:** So we think that what's happening is that the training data is like the paths that have been laid down by language speakers. So in enaction, we talk about laying down a path and walking.
 
-**Hüseyin [provisional]:** Yes.
+**Hüseyin:** Yes.
 
-**Julian [inferred]:** So there are traces that are left behind, yeah, of what we as humans find meaningful, and the LLMs are tracing, trained on those traces. So think about Merlin Donald's idea of exograms.
-
-**Unresolved / overlapping speech:** Yeah.
+**Julian:** So there are traces that are left behind, yeah, of what we as humans find meaningful, and the LLMs are tracing, trained on those traces. So think about Merlin Donald's idea of exograms.
 
 **John:** Yeah.
 
-**Julian [inferred]:** In the stories we tell, there's a way in which our memories of the past are encoded in those stories. So there's a way in which language is a kind of external repository of memory. Now, the LLMs are being trained on exograms. That's what we try to argue. So they're being trained on traces of meaning. Now, do they themselves have sensitivity to that meaning? No, because they don't feel anything and they're just machines. So in terms of developing skills and relevance realization, being sensitive to anything, no, they don't have that. They don't have common sense understanding, I wouldn't say. But what they do have is a familiarity with—
+**Julian:** In the stories we tell, there's a way in which our memories of the past are encoded in those stories. So there's a way in which language is a kind of external repository of memory. Now, the LLMs are being trained on exograms. That's what we try to argue. So they're being trained on traces of meaning. Now, do they themselves have sensitivity to that meaning? No, because they don't feel anything and they're just machines. So in terms of developing skills and relevance realization, being sensitive to anything, no, they don't have that. They don't have common sense understanding, I wouldn't say. But what they do have is a familiarity with—
 
-**Unresolved / overlapping speech:** Mm-hmm.
+**John:** Mm-hmm.
 
-**Julian [inferred from clean transcript transition]:** These repositories of meaning that we have left—
+**Julian:** These repositories of meaning that we have left—
 
-**John [inferred from clean transcript transition]:** So this reminds me a lot of the distinction, and I've made this explicit, between crystallized intelligence and fluid intelligence within psychology. That they're— I think they are a crystallization of our collective intelligence. They're crystallized collective intelligence.
+**John:** So this reminds me a lot of the distinction, and I've made this explicit, between crystallized intelligence and fluid intelligence within psychology. That they're— I think they are a crystallization of our collective intelligence. They're crystallized collective intelligence.
 
-**Julian [inferred]:** Yeah, that's beautiful. It's a very similar idea.
+**Julian:** Yeah, that's beautiful. It's a very similar idea.
 
 **John:** Okay, that I agree with. so if we're in agreement about that, then what you're saying is we can interact with them in the way we can interact with our crystallized intelligence that could be beneficial to the development of our fluid cognition. Is that a fair way of putting it? Because the problem with the problem with crystallizing— one of the functions of fluid intelligence is it's the thing that works out the phronesis, the application of the crystallized intelligence to us, and you can pull those apart experimentally.
 
-**Hüseyin [provisional]:** So it's the context, it's the gripping of affordances in a context-dependent manner that maps more onto fluid intelligence than crystallized intelligence.
+**Hüseyin:** So it's the context, it's the gripping of affordances in a context-dependent manner that maps more onto fluid intelligence than crystallized intelligence.
 
 **John:** Right, and you can get that— like classic examples of experts' fallacy and stuff like that, where the crystallized intelligence is blinding the expert to what fluid intelligence might be telling him or her about the situation, right? Or the Einstellung effect and things like that, right?
 
-**Julian [inferred]:** Right.
+**Julian:** Right.
 
 **John:** So I guess that would— so I guess I've expressed 2 concerns for you, that a lot of our form of life is all the non-linguistic stuff we're doing, and they're not getting trained on that. And then I guess the other one I would say is our interact— like, the only— who is determining the fluid cognitive application of their crystallized intelligence? It's basically us, right?
 
-**Hüseyin [provisional]:** Yeah.
+**Hüseyin:** Yeah.
 
 **John:** And if that's the case, could they be genuine dialogical partners? I mean, I'm asking this as an open question. I'm thinking aloud. Because is it— I could see It's a constitutive feature of genuine dialogos that I'm relying not only on the crystallized intelligence but the fluid intelligence of my dialogical partner.
 
-**Julian [inferred]:** trying to argue that they can be collaborators, and they can play that role because of what you're calling the crystallized knowledge that they embody.
+**Julian:** trying to argue that they can be collaborators, and they can play that role because of what you're calling the crystallized knowledge that they embody.
 
 **John:** Yeah, yeah. It's like common law. That's an analogy I use. English common law is this crystallization of collective intelligence, and people can consult it, and it helps make them better legal decisions. Would that be a good analogy for you? Yeah, that seems— again, given all the constraints we said we'd have to put into place about Molochian forces and all that crap, Is that a possibility for us? Yes, I agree with that.
 
-**Hüseyin [provisional]:** Yeah, but I don't think it's capable of, like, genuinely engaging in dialogos with them, because dialogos would require, yeah, like, to—
+**Hüseyin:** Yeah, but I don't think it's capable of, like, genuinely engaging in dialogos with them, because dialogos would require, yeah, like, to—
 
 **John:** The way I understand it.
 
-**Hüseyin [provisional]:** The way I see it too.
+**Hüseyin:** The way I see it too.
 
 **John:** It involves fluid intelligence. But I don't think Julian was making that claim.
 
-**Hüseyin [provisional]:** No, no, no, also, it was something something weaker, more like a collaboration. Yeah, yeah.
+**Julian:** No, no, no, I'm going for something weaker, more like a collaboration. Yeah, yeah.
 
-**Julian [inferred]:** So you can think of a collective cognitive system as one where there's joint action or collective action happening across that system as a whole, the different elements.
+So you can think of a collective cognitive system as one where there's joint action or collective action happening across that system as a whole, the different elements.
 
 **John:** Like Hutchins, the crew, and all the technology navigating, navigating, using the stars. Yeah, yeah, yeah.
 
-**Julian [inferred]:** So in that kind of picture of distributed cognition, could we think of the Part of the distributed cognitive system coming from this crystallized form of knowledge.
+**Julian:** So in that kind of picture of distributed cognition, could we think of the Part of the distributed cognitive system coming from this crystallized form of knowledge.
 
 **John:** I think so, and I think we are— and that's why I gave the common law example, where we already are doing things like that. We have crystallized intelligence, and then we build them into distributed networks, the legal system, and it plays an important, not an exhaustive role, but an important role in how we come to legal decisions. Yes, I think we've already— we already do stuff like that.
 
-**Julian [inferred]:** Yes. so I think that's a model for how we could productively and in a wise way potentially interact with these systems, these quasi-others.
+**Julian:** Yes. so I think that's a model for how we could productively and in a wise way potentially interact with these systems, these quasi-others.
 
-**Hüseyin [provisional]:** Yep.
+**Hüseyin:** Yep.
 
-**Julian [inferred]:** And that one of the things that we should be doing is And I use the should word there deliberately, as philosophers and cognitive scientists, is thinking about not only how can this go wrong, this relationship with these systems and technologies, but how can we also turn it towards—
+**Julian:** And that one of the things that we should be doing is And I use the should word there deliberately, as philosophers and cognitive scientists, is thinking about not only how can this go wrong, this relationship with these systems and technologies, but how can we also turn it towards—
 
 **John:** A useful purpose.
 
-**Julian [inferred]:** Yeah, useful purpose, where we flourish and we live with these machines in a way that allows us To live good lives rather than being enslaved by them.
+**Julian:** Yeah, useful purpose, where we flourish and we live with these machines in a way that allows us To live good lives rather than being enslaved by them.
 
-**Hüseyin [provisional]:** Also, granted that, like, we can perhaps— come up with different ways of organizing and structuring these systems so they are their quasi-otherness, their enactment of quasi-otherness or their crystallization of collective intelligence is done in a more efficacious and effective way so as to— so wouldn't have this kind of ecological—
+**Hüseyin:** Also, granted that, like, we can perhaps— come up with different ways of organizing and structuring these systems so they are their quasi-otherness, their enactment of quasi-otherness or their crystallization of collective intelligence is done in a more efficacious and effective way so as to— so wouldn't have this kind of ecological—
 
-**Non-podcast voice: Julian's wife:** What?
+**Julian:** That's what you pointed to with the idea that you can have an underdetermined relationship, you can have an overdetermined relationship, or you can have this relationship.
 
-**Julian [inferred]:** That's what you pointed to with the idea that you can have an underdetermined relationship, you can have an overdetermined relationship, or you can have this relationship.
-
-**Hüseyin [provisional]:** That too, but also I was more kind of trying to point to the kind of environmental ecological implications of these systems, and you make this point that And you make it with Evan too in your discussion. The fact that they are so energetically inefficient is a reason to show that what they're doing is not really what life is doing.
+**Hüseyin:** That too, but also I was more kind of trying to point to the kind of environmental ecological implications of these systems, and you make this point that And you make it with Evan too in your discussion. The fact that they are so energetically inefficient is a reason to show that what they're doing is not really what life is doing.
 
 **John:** think even the field is— I mean, Lacan and others are moving away from this is a model, or even this will even scale.
 
-**Hüseyin [provisional]:** No, that too. But what I'm saying is, like, if we want to have these systems and we want to engage them wisely, maybe we can refine them. re-engineer them in a way so they're not so bloody burdensome on our ecological resources because we are already parasitic enough. And then we keep adding these, like, extend our parasitic capacity as if we're not using enough resources. Like, it's just like extended exploitation at this point. Yeah. So that's also whenever I engage with it, I'm like, every single token is a bottle of water, like, depending on the kind of token. I'm like, Yeah, it's so that's something that I always think about. And yeah, it's a significant constraint on why I want to use this. Yeah, yeah, yeah.
+**Hüseyin:** No, that too. But what I'm saying is, like, if we want to have these systems and we want to engage them wisely, maybe we can refine them. re-engineer them in a way so they're not so bloody burdensome on our ecological resources because we are already parasitic enough. And then we keep adding these, like, extend our parasitic capacity as if we're not using enough resources. Like, it's just like extended exploitation at this point. Yeah. So that's also whenever I engage with it, I'm like, every single token is a bottle of water, like, depending on the kind of token. I'm like, Yeah, it's so that's something that I always think about. And yeah, it's a significant constraint on why I want to use this. Yeah, yeah, yeah.
 
 **John:** Well, I mean, that's part of the subterfuge, right? We have not yet been exposed to the true economic cost of these things. And that economic cost, even if it was the market cost, which we're nowhere near that, does not incorporate the environmental cost. And it's not— it's actually not clear if we could pay for these machines long-term at scale. I mean, I think that's a— that's an actual question right now.
 
-**Hüseyin [provisional]:** Is it sustainable? Yeah, yeah, yeah. Sweet.
+**Hüseyin:** Is it sustainable? Yeah, yeah, yeah. Sweet.
 
-**Unresolved / overlapping speech:** I think that's a good place to end. Very good.
+**Tiago:** I think that's a good place to end. Very good.
 
-**Hüseyin [provisional]:** I'm dying. I do want to say a bit, but yeah, you guys seem like you're handling them like these guys are pros. Yeah, clear.
+**Hüseyin:** I'm dying. I do want to say a bit, but yeah, you guys seem like you're handling them like these guys are pros. Yeah, clear.

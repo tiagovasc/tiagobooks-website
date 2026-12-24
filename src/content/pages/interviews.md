@@ -2,6 +2,7 @@
 title: Interviews
 date: 2026-04-14 15:34:13-05:00
 page: true
+description: "Interviews with Tiago Faleiro on philosophy, psychedelics, AI and the sacred in a technological world."
 ---
 
 ## **Enactive Machines, Intelligence vs. Rationality, and Why Psychedelics Go Wrong** | Rahul Sam (2026)

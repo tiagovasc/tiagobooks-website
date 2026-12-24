@@ -121,6 +121,6 @@ I disagree with significant portions of this book. Some of its therapeutic claim
 
 * * *
 
-If you’d like to listen to the podcast with Timothy Patitsas, you can find the video below and the transcript [here](/posts/podcast-the-orthodox-vision-of-beauty-with-timothy-patitasas).&nbsp;
+If you’d like to listen to the podcast with Timothy Patitsas, you can find the video below and the transcript [here](/posts/podcast-the-orthodox-vision-of-beauty-with-timothy-patitsas).&nbsp;
 
 https://www.youtube.com/embed/DMXK9tZzGec?start=1&rel=1

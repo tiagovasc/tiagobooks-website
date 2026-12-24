@@ -2,6 +2,7 @@
 title: Books
 date: 2025-12-09 10:08:51-06:00
 page: true
+description: "Books by Tiago Faleiro: The Altar and the Machine, on AI, humanity and the recovery of the sacred, and In Search of the Infinite, a psychedelic memoir."
 ---
 
 ## The Altar and the Machine: AI, Humanity and the Recovery of the Sacred (2027)

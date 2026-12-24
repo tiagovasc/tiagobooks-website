@@ -4,7 +4,8 @@ import { render } from 'astro:content';
 import { encryptHtml, markdownToHtml, sitePassword } from '../lib/protect';
 import { longDate, tagSlug, getListedPosts } from '../lib/content';
 import Base from './Base.astro';
-import { displayTitle, visibleTags, readingMinutes, postSummary } from '../lib/post-presentation.mjs';
+import { relatedPosts } from '../lib/related-posts';
+import { displayTitle, visibleTags, readingMinutes, postSummary, BLOG_VISIBILITY } from '../lib/post-presentation.mjs';
 import site from '../lib/site-config.mjs';
 
 interface Props { entry: any; kind: 'post' | 'page'; replaceBody?: boolean }
@@ -40,6 +41,12 @@ if (kind === 'post' && d.tags.includes(BOOK_TAG) && !/\*\*(Previous|Next):/.test
   const at = chapters.findIndex((p) => p.id === entry.id);
   if (at >= 0) { prevChapter = chapters[at - 1] ?? null; nextChapter = chapters[at + 1] ?? null; }
 }
+// Episodes are posts by address but belong to the Podcast page, which lists them.
+const isEpisode = kind === 'post' && d.tags.includes('Podcast');
+const PODCAST_PAGE = '/pages/podcast-overview';
+const tagHref = (t: string) => t === 'Podcast' && !BLOG_VISIBILITY.showPodcastPosts ? PODCAST_PAGE : `/blog?tag=${encodeURIComponent(tagSlug(t))}`;
+// Reviews and essays end with three posts on the nearest subjects. Series chapters keep previous/next instead.
+const related = kind === 'post' && !noindex && !isEpisode && !d.tags.includes(BOOK_TAG) ? await relatedPosts(entry) : [];
 const chapterLabel = (p: any) => p.data.title.trim().replace(new RegExp('^' + BOOK_TAG + '\\s*[-:\u2013\u2014]\\s*'), '');
 
 const jsonLd = kind === 'post' && !d.protected ? {
@@ -64,9 +71,10 @@ const jsonLd = kind === 'post' && !d.protected ? {
   updated={d.updated}
   jsonLd={jsonLd}
   pagefindBody={!noindex}
+  navPath={isEpisode ? PODCAST_PAGE : undefined}
 >
   <article class="h-entry" data-entry-kind={kind} data-about={entry.id==='about' ? '' : undefined} data-pagefind-filter={noindex ? undefined : `section:${searchSection}`}>
-    {kind === 'post' && <div class="entry-meta-top" data-pagefind-ignore>{tags.map((t:string)=><a href={`/blog?tag=${encodeURIComponent(tagSlug(t))}`}>{t}</a>)}<time datetime={d.date.toISOString()}>{longDate(d.date)}</time>{!d.protected&&!d.externalUrl&&<span>{readingMinutes(entry.body)} min read</span>}</div>}
+    {kind === 'post' && <div class="entry-meta-top" data-pagefind-ignore>{tags.map((t:string)=><a href={tagHref(t)}>{t}</a>)}<time datetime={d.date.toISOString()}>{longDate(d.date)}</time>{!d.protected&&!d.externalUrl&&<span>{readingMinutes(entry.body)} min read</span>}</div>}
     <h1 class="entry-title p-name" data-pagefind-meta="title">{title}</h1>
     {d.subtitle && !d.protected && <p class="entry-subtitle">{d.subtitle}</p>}
     {kind === 'post' && <p class="entry-meta" hidden data-pagefind-ignore>
@@ -99,9 +107,15 @@ const jsonLd = kind === 'post' && !d.protected ? {
         {nextChapter ? <a class="chapter-link chapter-next" href={`/posts/${nextChapter.id}`} rel="next"><span class="chapter-dir">Next</span><span class="chapter-title">{chapterLabel(nextChapter)}</span></a> : null}
       </nav>
     )}
+    {related.length > 0 && (
+      <nav class="related-posts" aria-labelledby="related-posts-title" data-pagefind-ignore>
+        <h2 id="related-posts-title">Related posts</h2>
+        <ul>{related.map((r) => <li><a href={r.href}>{r.image && <img src={r.image} alt="" width="480" height="300" loading="lazy" decoding="async" style={r.crop} />}<span>{r.title}</span></a></li>)}</ul>
+      </nav>
+    )}
     {kind === 'post' && (
       <div class="entry-footer" data-pagefind-ignore>
-        <div><a href="/blog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8l-4 4 4 4M8 12h8"/></svg>Back to all posts</a></div>
+        <div><a href={isEpisode ? PODCAST_PAGE : '/blog'}><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8l-4 4 4 4M8 12h8"/></svg>{isEpisode ? 'Back to all episodes' : 'Back to all posts'}</a></div>
       </div>
     )}
   </article>

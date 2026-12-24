@@ -9,7 +9,7 @@ test('posts end without neighbouring-post cards or a repeat of the tag, date and
   for(const file of readdirSync(new URL('../dist/posts/',import.meta.url)).filter(f=>f.endsWith('.html'))){
     const html=read('dist/posts/'+file),footer=html.match(/<div class="entry-footer"[\s\S]*?<\/article>/)?.[0];
     if(!footer)continue;
-    assert.doesNotMatch(footer,/<time|min read|post-neighbors|blog\?tag=/,file);assert.match(footer,/Back to all posts/,file);
+    assert.doesNotMatch(footer,/<time|min read|post-neighbors|blog\?tag=/,file);assert.match(footer,/href="\/pages\/podcast-overview" aria-current/.test(html)?/Back to all episodes/:/Back to all posts/,file);
   }
 });
 test('every local article image carries the ratio its height limit needs',()=>{

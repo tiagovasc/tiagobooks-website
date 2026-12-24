@@ -93,3 +93,11 @@ The *In Search of the Infinite* posts use small, uncropped copies of their origi
 Create a normal post with its title, original publication date, tags, description and image. Set the optional **External article URL** (`externalUrl`) to the publisher's complete HTTPS URL. The Blog card/list keeps its regular design with no publication badge; its image and title open that URL. The local post permalink uses a temporary302redirect, so saved/search links also reach the original. Feed links point to the original article.
 
 Use a short note/link as the body rather than copying the publisher's full text. If needed, set **Reading minutes override** (`readingMinutes`) to a positive whole-number estimate for the original article; otherwise reading time is calculated normally. Clear/remove `externalUrl` to return the entry to a normal local post. This uses the existing Posts collection and editor; no separate collection or migration is needed. Only HTTPS destinations without credentials/control characters are accepted.
+
+## Transcripts, tab titles and post endings
+
+- Name every speaker before publishing a transcript. Working labels such as `Julian [inferred]`, `Hüseyin?` or `Unresolved / overlapping speech` stop the build (`scripts/transcript-labels.mjs`).
+- A browser tab shows the entry's title followed by the site name. A link preview uses the entry's `description`, else its opening sentences, and its `image`, else the site's share card.
+- Episodes tagged `Podcast` belong to the Podcast page in the menu and the link at their end.
+- Reviews and essays end with three related posts, chosen at build time from what the texts have in common (`src/lib/related-posts.ts`). Nothing needs to be set by hand.
+

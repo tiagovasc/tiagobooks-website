@@ -5,11 +5,11 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import ts from 'typescript';
-import {searchCatalogue} from '../src/lib/catalogue-search.mjs';
+import {searchCatalogue,correctQuery,isKnownWord,titleWords,vocabulary} from '../src/lib/catalogue-search.mjs';
 
 const source=await readFile(process.env.SEARCH_SOURCE_FILE||new URL('../src/pages/search.astro',import.meta.url),'utf8');
 const script=source.match(/<script>([\s\S]*?)<\/script>/)[1]
-  .replace(/import \{searchCatalogue\} from [^;]+;/,'');
+  .replace(/import \{searchCatalogue[^}]*\} from [^;]+;/,'');
 const compiled=ts.transpile(script,{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext});
 const book={id:'1',title:'Fixture book',author:'Example author'};
 const deferred=()=>{let resolve;const promise=new Promise(r=>{resolve=r});return {promise,resolve}};
@@ -25,8 +25,9 @@ function fixture(options={}){
   const network={library:[],...options};
   const context=vm.createContext({document:{getElementById:k=>ids[k],querySelectorAll:()=>scopes,querySelector:()=>element()},
     location,history:{replaceState(_state,_unused,url){location.href=String(url)}},URL,setTimeout,clearTimeout,
-    searchCatalogue,console,
-    async fetch(url){const kind=url.startsWith('/books.json')?'library':'descriptions';
+    searchCatalogue,correctQuery,isKnownWord,titleWords,console,
+    async fetch(url){if(url==='/search-words.json')return {ok:true,json:async()=>network.words||null};
+      const kind=url.startsWith('/books.json')?'library':'descriptions';
       if(network[kind] instanceof Error)throw network[kind];
       return {ok:true,json:async()=>kind==='library'?network.library:{}}}
   });
@@ -121,4 +122,21 @@ test('each filter lists only its own section, and site pages appear under All',a
   f.app.setScope('podcast');await flush();await flush();
   assert.match(f.ids['ss-results'].innerHTML,/Podcast entry/);assert.doesNotMatch(f.ids['ss-results'].innerHTML,/Blog entry|Fixture book|Pages entry/);
   assert.doesNotMatch(source,/tbr|searchStart|data-count/i);
+});
+
+test('spelling help corrects close misspellings and leaves real, unfinished and hopeless words alone',()=>{
+  const words=vocabulary(['Kierkegaard on faith. Kierkegaard and Heidegger. Heidegger, philosopher of being. Hüseyin']);
+  assert.equal(correctQuery('kierkegard',words),'kierkegaard');assert.equal(correctQuery('Hiedegger being',words),'heidegger being');
+  for(const q of ['kierk','philosophers','Kierkegaard’s','huseyin','zzqqxx','of'])assert.equal(correctQuery(q,words),q);
+  assert.equal(isKnownWord('Merleau-Ponty',vocabulary(['Merleau-Ponty'])),true);assert.equal(isKnownWord('Soren',vocabulary(['Søren'])),true);
+  assert.equal(searchCatalogue([{title:'Philosophy as a Rite of Rebirth',author:'Algis Uždavinys'}],'uzdavinys').length,1);
+  assert.equal(correctQuery('Dostoyevski',words,titleWords([{title:'Demons',author:'Fyodor Dostoyevsky'}])),'dostoyevsky');
+});
+
+test('a misspelled search shows the corrected results and says so; a nonsense word finds nothing',async()=>{
+  const asked=[];const f=fixture({words:['kierkegaard','faith'],library:[book],pagefind:{search:async q=>{asked.push(q);return {results:[{data:async()=>({url:'/posts/k',meta:{title:'Kierkegaard post'}})}]}}}});
+  f.ids['ss-q'].value='kierkegard';await f.app.run();await flush();
+  assert.match(f.ids['ss-results'].innerHTML,/Kierkegaard post/);assert.match(f.ids['ss-status'].textContent,/Showing results for “kierkegaard”/);assert.deepEqual([...new Set(asked)],['kierkegaard']);
+  f.ids['ss-q'].value='zzqqxx';await f.app.run();await flush();
+  assert.equal(f.ids['ss-results'].innerHTML,'');assert.match(f.ids['ss-status'].textContent,/No results/);assert.equal(asked.includes('zzqqxx'),false);
 });

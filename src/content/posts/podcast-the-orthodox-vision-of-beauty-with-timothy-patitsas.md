@@ -1,5 +1,5 @@
 ---
-title: 'Podcast: The Orthodox Vision of Beauty with Timothy Patitasas'
+title: 'Podcast: The Orthodox Vision of Beauty with Timothy Patitsas'
 date: 2026-03-26 04:17:00-05:00
 tags:
 - Podcast
@@ -7,7 +7,7 @@ image: /uploads/podcasts/episode-DMXK9tZzGec.webp
 thumbnail: /uploads/podcasts/episode-DMXK9tZzGec-480.webp
 youtube: https://www.youtube.com/watch?v=DMXK9tZzGec
 spotify: https://open.spotify.com/episode/4JMBGqMaNZwhzRYabc3Wgj
-apple: https://podcasts.apple.com/us/podcast/the-orthodox-vision-of-beauty-with-timothy-patitasas/id1512482918?i=1000757477575
+apple: https://podcasts.apple.com/us/podcast/the-orthodox-vision-of-beauty-with-timothy-patitsas/id1512482918?i=1000757477575
 ---
 
 ## Abstract

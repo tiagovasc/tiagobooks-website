@@ -9,6 +9,7 @@ const rules = [
   [/<(?:iframe|script|embed)\b/gi, 'raw embed/script; check it renders and is trusted'],
 ];
 let problems = 0;
+import { draftSpeakerLabels } from './transcript-labels.mjs';
 const imgRe = /!\[[^\]]*\]\(\s*<?([^)\s>]+)/g;
 for (const d of dirs) {
   if (!existsSync(d)) continue;
@@ -16,6 +17,7 @@ for (const d of dirs) {
     if (!/\.mdx?$/.test(f)) continue;
     const text = readFileSync(join(d, f), 'utf8');
     for (const [re, why] of rules) for (const m of text.matchAll(re)) { problems++; console.log(`${d}/${f}: ${why}: ${m[0].slice(0, 90)}`); }
+    for (const label of draftSpeakerLabels(text)) { problems++; console.log(`${d}/${f}: draft speaker label: ${label}`); }
     for (const m of text.matchAll(imgRe)) {
       const src = decodeURIComponent(m[1]);
       if (src.startsWith('/') && !existsSync(join('public', src))) { problems++; console.log(`${d}/${f}: missing local image ${src}`); }

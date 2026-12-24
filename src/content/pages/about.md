@@ -2,6 +2,7 @@
 title: About
 date: 2025-12-09 10:06:15-06:00
 page: true
+description: "PhD candidate working on psychedelic experience, philosophy of religion and cognitive science, author of In Search of the Infinite and host of the Anagoge Podcast."
 ---
 
 Hi!
