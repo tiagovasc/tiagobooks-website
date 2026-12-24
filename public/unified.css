@@ -956,25 +956,25 @@ a.bk-cover::after{content:"";position:absolute;inset:0 auto 0 0;width:9%;backgro
 
 /* Every page ends with a painting that rises out of the page. */
 body.writing-site,html body.writing-site{padding-bottom:0}
-.site-footer,html body .site-footer{position:relative;display:flex;align-items:flex-end;max-width:none;min-height:460px;margin:90px 0 0;padding:0;border:0;overflow:hidden;background:#1b120c;color:#ece9e2}
-.footer-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.site-footer::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--page),transparent 45%,rgba(0,0,0,.6));pointer-events:none}
+.site-footer,html body .site-footer{position:relative;display:flex;align-items:flex-end;max-width:none;min-height:460px;margin:90px 0 0;padding:0;border:0;overflow:hidden;background:var(--page);color:#ece9e2;--foot-edge:clamp(0px,(50vw - 850px)*2,260px)}
+.footer-art,.site-footer::after{left:50%;width:min(100%,1700px);transform:translateX(-50%);-webkit-mask:linear-gradient(90deg,transparent,#000 var(--foot-edge),#000 calc(100% - var(--foot-edge)),transparent);mask:linear-gradient(90deg,transparent,#000 var(--foot-edge),#000 calc(100% - var(--foot-edge)),transparent)}
+.footer-art{position:absolute;top:0;height:100%;object-fit:cover;object-position:50% 62%}
+.site-footer::after{content:"";position:absolute;top:0;bottom:0;background:linear-gradient(var(--page),transparent 45%,rgba(0,0,0,.6));pointer-events:none}
 .footer-in{position:relative;z-index:1;box-sizing:border-box;width:100%;max-width:1180px;margin:0 auto;padding:150px 24px 34px}
 .footer-in p{margin:0}.footer-name{font:650 30px/1.2 "Segoe UI Variable Display",var(--font);letter-spacing:-.8px;color:#fff}
 .footer-in .footer-line{margin:4px 0 20px;font-size:16px}
 .site-footer .footer-subscribe{background:#fff;color:#111}.site-footer .footer-subscribe:hover{background:var(--brand);color:#111}
 .footer-links{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:30px}
 .site-footer .footer-links a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
-.footer-credit{margin-left:auto;font-size:12px}
 .site-footer :focus-visible{outline-color:#fff}
 /* The archive rail steps aside once the painting reaches it. */
 .date-rail{transition:opacity .2s}
 .at-footer .date-rail{opacity:0;visibility:hidden}
-@media(max-width:760px){.site-footer,html body .site-footer{min-height:400px;margin-top:56px}.footer-in{padding:130px 18px 28px}.footer-credit{margin-left:0;flex-basis:100%}}
+@media(max-width:760px){.site-footer,html body .site-footer{min-height:400px;margin-top:56px}.footer-in{padding:130px 18px 28px}}
 
 /* A painting behind each section title, fading into the page. */
 body:has(>.section-art){position:relative;isolation:isolate}
-.section-art{position:absolute;z-index:-1;top:var(--shell-h,76px);right:0;width:min(66%,1000px);height:400px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(#000 42%,transparent 84%);mask:linear-gradient(#000 42%,transparent 84%)}
+.section-art{position:absolute;z-index:-1;top:var(--shell-h,76px);right:max(0px,50% - 720px);width:min(66%,1000px);height:400px;overflow:hidden;pointer-events:none;--art-edge:clamp(0px,(50vw - 720px)*2,240px);-webkit-mask:linear-gradient(#000 42%,transparent 84%),linear-gradient(270deg,transparent,#000 var(--art-edge));-webkit-mask-composite:source-in;mask:linear-gradient(#000 42%,transparent 84%),linear-gradient(270deg,transparent,#000 var(--art-edge));mask-composite:intersect}
 .section-art img{position:absolute;left:var(--art-shift);top:0;width:104%;height:100%;object-fit:cover;object-position:50% var(--art-y);border-radius:0;opacity:.88;filter:brightness(var(--art-light));-webkit-mask:linear-gradient(90deg,transparent 5%,#000 42%);mask:linear-gradient(90deg,transparent 5%,#000 42%)}
 body:has(>.section-art) main .entry-head{margin-top:130px}
 @media(max-width:760px){

@@ -43,3 +43,13 @@ test('the four sections open with the paintings Tiago chose, and no other page d
   }
   for(const file of ['blog.html','pages/about.html','search.html'])assert.doesNotMatch(read('dist/'+file),/class="section-art"/,file);
 });
+test('on wide screens the paintings stay with the centred content, and the page ending has no caption',()=>{
+  const css=read('public/unified.css');
+  assert.match(css,/\.section-art\{[^}]*right:max\(0px,50% - 720px\)/);
+  assert.match(css,/\.footer-art,\.site-footer::after\{[^}]*width:min\(100%,1700px\)/);
+  for(const file of ['dist/index.html','library/index.html']){
+    const footer=read(file).match(/<footer class="site-footer">[\s\S]*?<\/footer>/)[0];
+    assert.doesNotMatch(footer,/Bierstadt<|<cite>/,file);
+    for(const [,src] of footer.matchAll(/(\/uploads\/artwork\/[^\s",]+)/g))assert.ok(existsSync('public'+src),src);
+  }
+});
