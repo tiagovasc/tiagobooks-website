@@ -6,6 +6,9 @@ tags:
 description: Iris Murdoch on attention, beauty and the Good, and why her philosophy matters now.
 image: /uploads/linked-posts/why-we-need-iris-murdoch-now.webp
 thumbnail: /uploads/linked-posts/why-we-need-iris-murdoch-now-480.webp
+thumbnailCrop:
+  x: 50
+  y: 15
 externalUrl: https://journal.nyphilosophy.org/p/why-we-need-iris-murdoch-now
 readingMinutes: 11
 ---

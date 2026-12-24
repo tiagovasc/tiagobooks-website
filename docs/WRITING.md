@@ -38,7 +38,11 @@ The full-content Atom feed is available at `/posts_feed`, with `/feed`, `/rss`, 
 
 ## Featured paintings
 
-The optional `image` field supplies the blog card and social preview only. `artwork` stores preview attribution; it must never inject a painting into an article or its feed content. Article content must come exclusively from the authored body: preserve every original image and text passage. Add an in-article image only when explicitly requested, using the body itself. Credit fields are `title`, `artist`, optional `year` and `source`, descriptive `alt`, and the image's actual `width` and `height`. An optional `thumbnail` supplies a smaller card image. The browser editor exposes these fields under Featured image and Artwork credit.
+The optional `image` field supplies the blog card, the social preview and the painting that opens the post, credited from `artwork` (24 December 2026). Both shapes show the whole painting: a wide one sits above the title, a tall one beside it (above it on phones). A post whose own text opens with a picture keeps that picture and shows no painting. The painting belongs to the page header: it must never enter the article text or its feed content, which come exclusively from the authored body. Preserve every original image and text passage. Add an in-article image only when explicitly requested, using the body itself.
+
+The newest post leads the Blog with a large picture. The rest of the list, and every tag view, keeps the ordinary rows.
+
+Credit fields are `title`, `artist`, optional `year` and `source`, descriptive `alt`, and the image's actual `width` and `height`. An optional `thumbnail` supplies a smaller card image. The browser editor exposes these fields under Featured image and Artwork credit.
 
 Podcast episodes use their original episode thumbnails instead of paintings. Set `image` and, optionally, the top-level `thumbnail` field to the episode images; leave `artwork` empty. The existing player and episode body remain intact. For paintings, the thumbnail under Artwork credit remains supported; a top-level Small thumbnail takes precedence when supplied.
 
@@ -85,7 +89,7 @@ Talks uses `## Title: Subtitle (Year)`, an `Event — Conference or venue` metad
 
 ## Book chapter thumbnails
 
-The *In Search of the Infinite* posts use small, uncropped copies of their original embedded illustrations as `thumbnail` overrides. The Appendix keeps its painting as a preview because it has no embedded illustration. `thumbnailCrop` controls frontend framing only. Preserve original inline images and preview credits; do not add featured paintings to the article body.
+The *In Search of the Infinite* posts use small, uncropped copies of their original embedded illustrations as `thumbnail` overrides. The Appendix keeps its painting as a preview because it has no embedded illustration. `thumbnailCrop` controls frontend framing only. Preserve original inline images and preview credits; the page header adds the painting itself, so never paste it into the article body.
 
 
 ## Linking an article hosted elsewhere

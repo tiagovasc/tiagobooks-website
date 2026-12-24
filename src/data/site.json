@@ -34,6 +34,10 @@
       "href": "/library"
     },
     {
+      "label": "Subscribe",
+      "href": "https://tiagovf.substack.com/subscribe"
+    },
+    {
       "label": "About",
       "href": "/pages/about"
     }

@@ -3,7 +3,7 @@ const icon=(body)=>`<svg viewBox="0 0 20 20" aria-hidden="true">${body}</svg>`;
 export function renderSiteHeader(site, path='/'){
   const current=(href)=>href==='/'||href==='/blog'?path==='/'||/^\/(blog|posts|tag)(\/|$)/.test(path):href===path;
   const nav=site.nav.filter(n=>!n.href.startsWith('/tag/'));
-  const link=n=>`<a href="${esc(n.href)}"${current(n.href)?' aria-current="page"':''}>${esc(n.label)}</a>`;
+  const link=n=>`<a href="${esc(n.href)}"${current(n.href)?' aria-current="page"':''}${/^https:/.test(n.href)?' target="_blank" rel="noopener"':''}>${esc(n.label)}</a>`;
   const selected=nav.find(n=>current(n.href));
   const navigation=`<div class="nav-more"><button type="button" class="nav-more-toggle${selected?' is-current':''}" aria-label="Open website menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="navExtra">${icon('<path d="M3 5h14M3 10h14M3 15h14"/>')}</button><ul class="nav-extra" id="navExtra">${nav.map(n=>`<li>${link(n)}</li>`).join('')}</ul></div>`;
   // 4 Nov 2026: GitHub points to this website's repository (was the old book-library repo).

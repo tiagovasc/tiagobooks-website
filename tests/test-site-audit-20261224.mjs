@@ -49,3 +49,19 @@ test('the Miller correction changes one author and nothing else, once',async()=>
   assert.equal(changed,true);assert.equal(books[1].author,'Ed. L. Miller');assert.equal(books[1].read_status,'reading');assert.deepEqual(books[0],before[0]);
   assert.equal(correctedBooks(books,plan.books,plan.version).changed,false);
 });
+test('the About page shows the portrait, both supervisors and every authored paragraph once',()=>{
+  const html=read('dist/pages/about.html'),body=read('src/content/pages/about.md');
+  assert.equal((html.match(/class="about-portrait"/g)||[]).length,1);assert.ok(existsSync(new URL('../dist/uploads/tiago-faleiro-portrait.webp',import.meta.url)));
+  assert.match(html,/co-supervised by John Vervaeke and Peter Sjöstedt-Hughes\./);assert.equal((html.match(/<h1/g)||[]).length,1);
+  const text=html.slice(html.indexOf('class="about-intro"')).replace(/<script[\s\S]*?<\/script>/g,'').replace(/<\/?(em|strong|a)\b[^>]*>/g,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+  for(const paragraph of body.split('---').slice(2).join('---').trim().split(/\r?\n\s*\r?\n/)){
+    const words=paragraph.replace(/[_*]/g,'').slice(0,40).trim();assert.equal(text.split(words).length,2,words);
+  }
+});
+test('Subscribe sits before About in every menu and opens Substack in a new tab',()=>{
+  for(const file of ['dist/blog.html','dist/pages/about.html','dist/library.html']){
+    const nav=read(file).match(/<nav class="unified-nav"[\s\S]*?<\/nav>/)[0],items=[...nav.matchAll(/<a ([^>]*)>([^<]+)<\/a>/g)];
+    assert.deepEqual(items.slice(-2).map(m=>m[2]),['Subscribe','About'],file);
+    assert.match(items.at(-2)[1],/href="https:\/\/tiagovf\.substack\.com\/subscribe" target="_blank" rel="noopener"/);
+  }
+});

@@ -1,0 +1,24 @@
+---
+// The About page: portrait beside the greeting and first sentence, then the text as on any other page.
+// The words come only from src/content/pages/about.md, so the page stays editable like any other.
+import { markdownToHtml } from '../lib/protect';
+
+interface Props { body: string }
+const { body } = Astro.props;
+const blocks = body.trim().split(/\r?\n\s*\r?\n/);
+// A short first line ("Hi!") is the greeting, set large.
+const greeting = blocks[0] && blocks[0].length <= 40 && !/^[#>*\-!]/.test(blocks[0]) ? blocks.shift()! : '';
+// The first sentence stands beside the portrait. One holding links or emphasis stays in the text.
+const [, first = '', more = ''] = (blocks[0] ?? '').match(/^([^[\]_*<>]+?[a-z)][.!?])\s+(?=[A-Z])([\s\S]*)$/) ?? [];
+if (first) blocks[0] = more;
+const lead = first ? await markdownToHtml(first) : '';
+const rest = await markdownToHtml(blocks.join('\n\n'));
+---
+<div class="about-intro">
+  <img class="about-portrait" src="/uploads/tiago-faleiro-portrait.webp" alt="Tiago Faleiro, smiling, in front of green trees." width="644" height="800" fetchpriority="high" />
+  <div>
+    {greeting && <p class="about-greeting">{greeting}</p>}
+    {lead && <div class="about-lead" set:html={lead} />}
+  </div>
+</div>
+<div class="e-content" set:html={rest} />

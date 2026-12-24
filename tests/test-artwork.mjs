@@ -51,19 +51,28 @@ test('featured artwork decodes with correct dimensions and no embedded private m
     }
   }
 });
-test('preview artwork stays on cards and social previews, never injected into articles or feeds',async()=>{
+test('each essay opens with its credited painting once, outside its own text and the feed',async()=>{
   const blog=walk(parse(await readFile('dist/blog.html','utf8'))),feed=await readFile('dist/posts_feed','utf8');
   for(const {slug,data} of posts){
     const nodes=walk(parse(await readFile(`dist/posts/${slug}.html`,'utf8')));
-    const figures=nodes.filter(n=>n.nodeName==='figure'&&attr(n,'class')==='entry-artwork');
-    assert.equal(figures.length,0,slug+' must retain authored body only');
+    const figures=nodes.filter(n=>n.nodeName==='figure'&&attr(n,'class')==='entry-painting');
+    const body=nodes.find(n=>attr(n,'class')==='e-content');
+    assert.ok(!walk(body).some(n=>attr(n,'class')==='entry-painting'),slug+' keeps its authored body');
+    const opener=(await readFile(`src/content/posts/${slug}.md`,'utf8')).replace(/^---\r?\n[\s\S]*?\r?\n---/,'').split(/!\[[^\]]*\]\(|<img\b/);
+    const ownPicture=opener.length>1&&opener[0].split(/\s+/).filter(Boolean).length<60;
+    assert.equal(figures.length,ownPicture?0:1,slug+' opens with one picture');
+    if(figures.length){
+      const img=walk(figures[0]).find(n=>n.nodeName==='img');
+      assert.equal(attr(img,'src'),data.image,slug);assert.equal(attr(img,'alt'),data.artwork.alt,slug);
+      assert.ok(text(figures[0]).includes(data.artwork.title)&&text(figures[0]).includes(data.artwork.artist),slug+' credit');
+    }
     for(const name of ['og:image','twitter:image']){
       const meta=nodes.find(n=>n.nodeName==='meta'&&(attr(n,'property')===name||attr(n,'name')===name));
       assert.ok(attr(meta,'content')?.endsWith(data.image),`${slug} ${name}`);
     }
     assert.ok(blog.some(n=>n.nodeName==='img'&&attr(n,'src')===(data.thumbnail||data.artwork.thumbnail)),`${slug} card`);
     const entry=feed.split('<entry>').find(e=>e.includes(`Post/${slug}</id>`));
-    if(entry)assert.ok(!entry.includes('entry-artwork'),`${slug} no injected feed painting`);
+    if(entry)assert.ok(!entry.includes('entry-painting'),`${slug} no injected feed painting`);
   }
 });
 
