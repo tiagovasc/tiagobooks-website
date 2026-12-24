@@ -19,6 +19,7 @@ thumbnailCrop:
   x: 45
   y: 25
   zoom: 1
+pullQuote: "Numbers are tied to counting and computation, but the worth of a human life is beyond pure mathematics."
 ---
 
 > This is available in video form, accompanied by movie footage, which you can watch below. I had to cut down the movie footage substantially because of copyright problems. A more enjoyable video version is available [here](https://drive.google.com/file/d/1nmKotVO-66DoEKggvqzBRmHZ4MXV6kx9/view?usp=sharing).

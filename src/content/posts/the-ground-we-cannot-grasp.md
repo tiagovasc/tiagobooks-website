@@ -13,6 +13,7 @@ artwork:
   thumbnail: /uploads/artwork/caspar-david-friedrich-the-sea-of-ice-unique-3a814a53-480.webp
   year: 1823–1824
   source: https://en.wikipedia.org/wiki/The_Sea_of_Ice
+pullQuote: "A stone resists my hand from outside. A promise resists me from within."
 ---
 
 > This dialogue gives form to conversations I have been having for years around reality, knowledge, love, emptiness, and the possibility of transcendence, especially by way of phenomenology, cognitive science, Christianity, and Buddhism.

@@ -22,10 +22,14 @@ interface Props {
   pagefindBody?: boolean;
   /** Menu item to mark as current when it differs from the address (podcast episodes live under /posts). */
   navPath?: string;
+  /** Hold the first frame until the opening painting is in the page, so it can grow out of the list. */
+  opensWithPainting?: boolean;
+  /** The painting behind a section's title (src/lib/section-art.mjs). */
+  sectionArt?: { src: string; y: number; shift: number; light: number; zoom: number };
 }
 const {
   title, description = site.description, path = Astro.url.pathname, image,
-  noindex = false, type = 'website', published, updated, jsonLd, pagefindBody = false, navPath = path,
+  noindex = false, type = 'website', published, updated, jsonLd, pagefindBody = false, navPath = path, opensWithPainting = false, sectionArt,
 } = Astro.props;
 
 const canonical = new URL(path === '/' ? '/' : path, site.url).toString();
@@ -48,6 +52,8 @@ const activeTag = path.startsWith('/tag/') ? decodeURIComponent(path.slice(5)) :
     <script is:inline>if(location.pathname==='/'&&/^#book\//.test(location.hash))location.replace('/library'+location.search+location.hash);</script>
     <script is:inline>try{let t=JSON.parse(localStorage.getItem("tiago-books-ui-v1")||"{}").theme;if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch{}</script>
     <link rel="stylesheet" href="/unified.css" />
+    <script is:inline src="/js/painting-move.js"></script>
+    {opensWithPainting && <link rel="expect" href="#opening-painting" blocking="render" />}
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
@@ -77,6 +83,7 @@ const activeTag = path.startsWith('/tag/') ? decodeURIComponent(path.slice(5)) :
   </head>
   <body class="writing-site">
     <div id="top"></div>
+    {sectionArt && <div class="section-art" aria-hidden="true"><img src={sectionArt.src} alt="" fetchpriority="high" style={`--art-y:${sectionArt.y}%;--art-shift:${sectionArt.shift}%;--art-light:${sectionArt.light};--art-zoom:${sectionArt.zoom}`} /></div>}
     <a class="skip-link" href="#main">Skip to content</a>
     <Fragment set:html={renderSiteHeader(site,navPath)} />
     {isBlog && <aside class="section-tools" id="sectionTools" aria-label="Blog tools">

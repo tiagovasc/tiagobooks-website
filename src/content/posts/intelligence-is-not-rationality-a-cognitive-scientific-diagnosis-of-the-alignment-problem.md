@@ -13,6 +13,7 @@ artwork:
   height: 1051
   thumbnail: /uploads/artwork/jacques-louis-david-the-death-of-socrates-unique-3a5d55ae-480.webp
   year: '1787'
+pullQuote: "What is significant about human cognition is that we care, and we care because we are alive and in the world."
 ---
 
 _Based on my talk at the 6th International Conference on Philosophy of Mind: Artificial Intelligence in Porto, May 2026. Slides are available_ [_here_](https://drive.google.com/file/d/1rv13PJ5buuGE_IoYAfafjUfLH3OQt-II/view?usp=sharing)_._&nbsp;

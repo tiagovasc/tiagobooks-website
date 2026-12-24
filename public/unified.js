@@ -163,3 +163,7 @@ if(article){
     });
   }
 }
+
+// Fixed page furniture steps aside for the painting that ends every page.
+const siteFooter=document.querySelector('.site-footer');
+if(siteFooter)new IntersectionObserver(([entry])=>document.body.classList.toggle('at-footer',entry.isIntersecting),{rootMargin:'0px 0px -90px'}).observe(siteFooter);

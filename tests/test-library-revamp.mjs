@@ -67,7 +67,7 @@ test('the filter panel stays open to clicks and the menu-closing handler ignores
 });
 test('phones keep section filters behind the Filter button and list only chosen ones',()=>{
  const css=readFileSync(new URL('../public/unified.css',import.meta.url),'utf8'),html=readFileSync(new URL('../library/index.html',import.meta.url),'utf8');
- const phone=css.slice(css.lastIndexOf('@media(max-width:760px)'));
+ const phone=css.split('@media(max-width:760px)').find(block=>block.includes('.tab-pills button[aria-pressed=false]'))||'';
  assert.match(phone,/\.tab-pills button\[aria-pressed=false\]\{display:none\}/);assert.match(phone,/\.filter-word\{display:inline/);
  assert.match(html,/id="filtersBtn"[^]*?<span class="filter-word">Filter<\/span>/);assert.match(source,/section\('Show',quick\(s,books,tab\)\)/);
 });

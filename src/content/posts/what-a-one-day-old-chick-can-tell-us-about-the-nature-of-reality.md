@@ -13,6 +13,7 @@ artwork:
   height: 365
   thumbnail: /uploads/artwork/edvard-munch-the-sun-480.webp
   source: https://www.uio.no/om/kultur/kunstsamlingen/aulaen/solen.html
+pullQuote: "The structures of meaning that symbolic traditions articulate are not projected onto a blank world."
 ---
 
 ## On symbols, cognition, and the bouba-kiki effect

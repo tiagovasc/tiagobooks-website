@@ -17,6 +17,7 @@ artwork:
   height: 1231
   thumbnail: /uploads/artwork/william-blake-newton-480.webp
   source: https://www.metmuseum.org/exhibitions/listings/2001/william-blake
+pullQuote: "Vulnerability is what makes a world show up at all."
 ---
 
 A machine can be superb at getting what it was told to get while having no idea what it was for. Those are two capacities, and we run them together under a single word, intelligence.

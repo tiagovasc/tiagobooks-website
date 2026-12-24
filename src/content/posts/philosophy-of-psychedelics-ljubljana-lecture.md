@@ -17,6 +17,7 @@ artwork:
   height: 1600
   thumbnail: /uploads/artwork/john-william-waterhouse-the-magic-circle-480.webp
   source: https://www.tate.org.uk/art/artworks/waterhouse-the-magic-circle-n01572
+pullQuote: "Knowledge is vastly broader than just holding particular beliefs in your brain."
 ---
 
 This was a lecture given in March 2026 at Bar Room Theory. You can watch the full recording below, along with a transcript.

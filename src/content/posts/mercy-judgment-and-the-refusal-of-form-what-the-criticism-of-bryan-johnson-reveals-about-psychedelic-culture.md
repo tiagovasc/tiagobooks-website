@@ -18,6 +18,7 @@ artwork:
   height: 1600
   thumbnail: /uploads/artwork/nikolai-ge-what-is-truth-christ-and-pilate-480.webp
   source: https://artsandculture.google.com/asset/what-is-truth-christ-and-pilate/mQGhKNKJnQIlWg
+pullQuote: "Dissolution is not transformation, and a mystical experience is not a life."
 ---
 
 My critique of Bryan Johnson’s psychedelic experiments reached more people than I expected. It first circulated on Reddit, then found a second life on Substack. Most of the responses were very positive, although a minority were hostile. But the most common objection was not really about Bryan Johnson. It was about the legitimacy of critique itself.

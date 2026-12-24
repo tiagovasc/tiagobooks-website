@@ -7,6 +7,7 @@ import Base from './Base.astro';
 import { relatedPosts } from '../lib/related-posts';
 import { displayTitle, visibleTags, readingMinutes, postSummary, BLOG_VISIBILITY } from '../lib/post-presentation.mjs';
 import site from '../lib/site-config.mjs';
+import { SECTION_ART } from '../lib/section-art.mjs';
 
 interface Props { entry: any; kind: 'post' | 'page'; replaceBody?: boolean }
 const { entry, kind, replaceBody = false } = Astro.props;
@@ -53,8 +54,10 @@ const ownPicture = (entry.body ?? '').search(/!\[[^\]]*\]\(|<img\b/);
 const opensWithPicture = ownPicture >= 0 && (entry.body ?? '').slice(0, ownPicture).split(/\s+/).filter(Boolean).length < 60;
 const lead = art && d.image && !opensWithPicture ? {
   shape: art.width / art.height >= 1.2 ? 'wide' : 'tall',
-  style: `--art-width:${art.width}px;--art-ratio:${Math.max(art.width / art.height, 0.72).toFixed(3)};--art-position:${d.thumbnailCrop?.x ?? 50}% ${d.thumbnailCrop?.y ?? 50}%`,
+  style: `--art-thumb:url(${JSON.stringify(art.thumbnail ?? d.image)});--art-width:${art.width}px;--art-ratio:${Math.max(art.width / art.height, 0.72).toFixed(3)};--art-position:${d.thumbnailCrop?.x ?? 50}% ${d.thumbnailCrop?.y ?? 50}%`,
 } : null;
+// Essays and reviews end with who wrote them. Book chapters keep previous/next, and episodes have their own links.
+const showAuthor = kind === 'post' && !noindex && !isEpisode && !d.tags.includes(BOOK_TAG);
 const chapterLabel = (p: any) => p.data.title.trim().replace(new RegExp('^' + BOOK_TAG + '\\s*[-:\u2013\u2014]\\s*'), '');
 
 const jsonLd = kind === 'post' && !d.protected ? {
@@ -80,10 +83,12 @@ const jsonLd = kind === 'post' && !d.protected ? {
   jsonLd={jsonLd}
   pagefindBody={!noindex}
   navPath={isEpisode ? PODCAST_PAGE : undefined}
+  opensWithPainting={!!lead}
+  sectionArt={kind === 'page' && !d.protected ? SECTION_ART[entry.id as keyof typeof SECTION_ART] : undefined}
 >
   <article class="h-entry" data-entry-kind={kind} data-about={entry.id==='about' ? '' : undefined} data-pagefind-filter={noindex ? undefined : `section:${searchSection}`}>
     <header class:list={['entry-head', lead && `entry-head-${lead.shape}`]} style={lead?.style}>
-    {lead && <figure class="entry-painting" data-pagefind-ignore>
+    {lead && <figure class="entry-painting" id="opening-painting" data-pagefind-ignore>
       <div><img src={d.image} alt={art.alt} width={art.width} height={art.height} loading="eager" fetchpriority="high" /></div>
       <figcaption><cite>{art.title}</cite>, {art.artist}{art.year && `, ${art.year}`}</figcaption>
     </figure>}
@@ -122,6 +127,13 @@ const jsonLd = kind === 'post' && !d.protected ? {
         {prevChapter ? <a class="chapter-link chapter-prev" href={`/posts/${prevChapter.id}`} rel="prev"><span class="chapter-dir">Previous</span><span class="chapter-title">{chapterLabel(prevChapter)}</span></a> : null}
         {nextChapter ? <a class="chapter-link chapter-next" href={`/posts/${nextChapter.id}`} rel="next"><span class="chapter-dir">Next</span><span class="chapter-title">{chapterLabel(nextChapter)}</span></a> : null}
       </nav>
+    )}
+    {showAuthor && (
+      <aside class="author-card" aria-label="About the author" data-pagefind-ignore>
+        <img src="/uploads/tiago-faleiro-portrait-small.webp" alt="" width="240" height="240" loading="lazy" decoding="async" />
+        <div><p class="author-name"><a href="/pages/about">Tiago Faleiro</a></p><p>PhD candidate at GCAS, author of <cite>In Search of the Infinite</cite> and host of the Anagoge Podcast.</p></div>
+        <a class="author-subscribe" href="https://tiagovf.substack.com/subscribe" target="_blank" rel="noopener">Subscribe</a>
+      </aside>
     )}
     {related.length > 0 && (
       <nav class="related-posts" aria-labelledby="related-posts-title" data-pagefind-ignore>

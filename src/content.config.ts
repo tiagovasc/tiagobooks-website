@@ -8,6 +8,8 @@ import { isExternalArticleUrl } from './lib/linked-post.mjs';
 const shared = {
   title: z.string(),
   subtitle: z.string().optional(),
+  // One sentence copied exactly from the text, repeated large partway through a long post.
+  pullQuote: z.string().optional(),
   // Publish datetime (UTC or with offset). Pages may omit it.
   date: z.coerce.date().optional(),
   updated: z.coerce.date().optional(),

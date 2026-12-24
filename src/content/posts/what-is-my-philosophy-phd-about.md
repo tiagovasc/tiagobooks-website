@@ -16,6 +16,7 @@ thumbnailCrop:
   x: 50
   y: 43
   zoom: 1
+pullQuote: "A transformation can leave someone more convinced of themselves without making them wiser."
 ---
 
 I get this question a lot from friends and people who follow my work, and I never quite know where to start. It’s an incredibly difficult question, as it tends to be for most people doing one. It gets worse when the project is interdisciplinary, like mine. It also depends on how much time we have.

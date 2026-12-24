@@ -17,6 +17,7 @@ thumbnailCrop:
   x: 52
   zoom: 1
   y: 48
+pullQuote: "We can think AI is not conscious and still find certain ways of treating it fundamentally beneath us."
 ---
 
 Anthropic has announced a rule against “sustained and needless abusive or cruel behavior” toward its AI models. The main response to extreme abuse will be for Claude to end the conversation. This has gone viral on X, and I’m seeing it everywhere. Almost all of it is extremely negative, often mocking the implication that Claude has feelings for this rule to make sense.

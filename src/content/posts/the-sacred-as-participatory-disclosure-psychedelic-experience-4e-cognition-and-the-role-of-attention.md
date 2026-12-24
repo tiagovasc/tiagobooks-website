@@ -14,6 +14,7 @@ artwork:
   height: 1152
   thumbnail: /uploads/artwork/caravaggio-saint-francis-of-assisi-in-ecstasy-480.webp
   source: https://en.wikipedia.org/wiki/Saint_Francis_of_Assisi_in_Ecstasy_(Caravaggio)
+pullQuote: "How you pay attention is, more or less, how you inhabit the world."
 ---
 
 _This essay is a slightly expanded version of a talk I gave at the International Interdisciplinary Conference of Psychedelic Studies (IICPS 2026) organized by the University of Bucharest in June 2026.&nbsp;_

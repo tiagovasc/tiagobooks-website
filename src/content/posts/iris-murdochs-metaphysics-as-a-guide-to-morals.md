@@ -12,6 +12,7 @@ artwork:
   height: 998
   thumbnail: /uploads/artwork/jean-francois-millet-the-angelus-unique-07288653-480.webp
   year: 1857–1859
+pullQuote: "There is no neutral place. We cannot step outside the moral dimension of existence."
 ---
 
 #### Rescuing the Ultimate Good

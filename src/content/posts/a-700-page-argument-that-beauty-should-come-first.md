@@ -17,6 +17,7 @@ artwork:
   height: 1594
   thumbnail: /uploads/artwork/andrei-rublev-trinity-480.webp
   source: https://en.wikipedia.org/wiki/Trinity_(Andrei_Rublev)
+pullQuote: "What heals is restored communion, a witness who grieves what the victim cannot grieve for themselves."
 ---
 
 ### A Book Review of ‘The Ethics of Beauty’ by Timothy Patitsas

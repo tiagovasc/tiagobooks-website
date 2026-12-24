@@ -16,7 +16,7 @@ export const GET: APIRoute = async () => {
   for (const p of posts) {
     const { Content } = await render(p);
     // Match article pages: preview metadata must never be injected into authored content.
-    const html = rewriteHtml(await container.renderToString(Content), {fragment:true,basePath:`/posts/${p.id}`});
+    const html = rewriteHtml((await container.renderToString(Content)).replace(/<aside class="pull-quote"[\s\S]*?<\/aside>/g, ''), {fragment:true,basePath:`/posts/${p.id}`});
     const url = p.data.externalUrl || `${site.url}/posts/${p.id}`;
     entries.push(`  <entry>
     <id>tag:tiagovf.com,2005:Post/${p.id}</id>

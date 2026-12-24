@@ -17,6 +17,7 @@ thumbnailCrop:
   x: 50
   y: 0
   zoom: 1
+pullQuote: "Fissures of light always penetrate the gloom, no matter how deep one is buried."
 ---
 
 I recently shared a short narration on [<u>Instagram</u>](https://www.instagram.com/p/DNfaXRNIxQN/) from my book [_<u>In Search of the Infinite</u>_](https://tiagovf.medium.com/my-seven-year-lsd-writing-project-30656c66089e), a psychedelic memoir chronicling my experiences with LSD over a span of seven years. Each chapter takes the form of an essay, written during the experience itself. The book explores themes of ultimate reality, morality, meaning, and religion. What began as a search for truth, in whatever form it might take, gradually became a personal journey from a secular to a religious worldview, tracing the philosophical ground that led me there.

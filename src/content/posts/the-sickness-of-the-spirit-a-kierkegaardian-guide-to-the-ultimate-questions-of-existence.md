@@ -18,6 +18,7 @@ thumbnailCrop:
   x: 50
   y: 12
   zoom: 1
+pullQuote: "One can possess moral understanding but willfully choose otherwise, remaining in sin and despair."
 ---
 
 Engaging with Søren Kierkegaard can never be a detached intellectual exercise; it is an encounter that often demands a significant personal and philosophical involvement. His work resists easy systematization, standing in stark contrast to the Hegelian philosophy of his time, which sought a comprehensive rational understanding. Kierkegaard instead championed the subjective, the passionate, and the paradoxical aspects of existence. He confronts us with fundamental questions. What does it mean to be human? How can one live authentically as an individual when faced with social pressures and internal conflicts? And for Kierkegaard, a question inextricably linked to the others, what does it mean, existentially, to be a Christian? His writings, particularly the intense explorations in Fear and Trembling and The Sickness Unto Death, offer no complete, logical systems. Instead, they immerse the reader in paradox, unsettling the ground of both secular reason and complacent religiosity.

@@ -16,6 +16,7 @@ thumbnailCrop:
   x: 50
   y: 20
   zoom: 1
+pullQuote: "Music insists, through the immediacy of direct experience, that meaning, beauty, and value are undeniably real aspects of our world."
 ---
 
 This article originates from and expands upon a lecture I had the pleasure of delivering at the Kitarika guitar festival in Slovenia, in late 2024.

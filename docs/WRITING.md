@@ -44,6 +44,10 @@ The newest post leads the Blog with a large picture. The rest of the list, and e
 
 Credit fields are `title`, `artist`, optional `year` and `source`, descriptive `alt`, and the image's actual `width` and `height`. An optional `thumbnail` supplies a smaller card image. The browser editor exposes these fields under Featured image and Artwork credit.
 
+`pullQuote` repeats one sentence large, partway through a long post (24 December 2026). Copy it exactly from the text: it appears after the paragraph it comes from, between two ordinary paragraphs, and shows nothing if the words no longer match. It never enters the feed or search.
+
+The paintings behind the Podcast, Talks, Books and Interviews titles, with their crops, are set in `src/lib/section-art.mjs`.
+
 Podcast episodes use their original episode thumbnails instead of paintings. Set `image` and, optionally, the top-level `thumbnail` field to the episode images; leave `artwork` empty. The existing player and episode body remain intact. For paintings, the thumbnail under Artwork credit remains supported; a top-level Small thumbnail takes precedence when supplied.
 
 Thumbnails always fill their frames with a frontend crop. Article images and source files keep the complete composition. Store publication copies under `public/uploads/artwork/`, with embedded private metadata removed. Preserve originals outside this repository. When replacing an image, update its credit and dimensions and either replace or clear the old thumbnail. A painting's inclusion does not grant reproduction rights; check its source and the [rights guidance](RIGHTS.md).
