@@ -21,7 +21,7 @@ thumbnailCrop:
   zoom: 1
 ---
 
-> This is available in video form, accompanied by movie footage, which you can watch below. I had to cut down the movie footage substantially because of copyright problems. A more enjoyable video version is available [here](https://drive.google.com/file/d/1fdyNfC8CpeucJKpHCWfBg4Zi6r2tCcg7/view?usp=sharing).
+> This is available in video form, accompanied by movie footage, which you can watch below. I had to cut down the movie footage substantially because of copyright problems. A more enjoyable video version is available [here](https://drive.google.com/file/d/1nmKotVO-66DoEKggvqzBRmHZ4MXV6kx9/view?usp=sharing).
 
 https://www.youtube.com/embed/qH2zDqiaAno?rel=1
 

@@ -1,0 +1,14 @@
+{
+  "version": "author-miller-20261224-v1",
+  "basis": "Tiago asked on 24 December 2026 for the author to read Ed. L. Miller, corrected directly in the database.",
+  "books": [
+    {
+      "id": "547",
+      "title": "Questions that matter: an invitation to philosophy",
+      "author": "ED.L.MILLER",
+      "fields": {
+        "author": "Ed. L. Miller"
+      }
+    }
+  ]
+}

@@ -49,6 +49,8 @@ export async function activateBookReconciliation(){
   const physicalPlan=JSON.parse(await readFile(path.join(root,'physical-library-corrections.json'),'utf8'));
   reconciliationStatus.physical_library=await applyPhysicalLibraryCorrections({db,backup:createReconciliationBackup(base,key),plan:physicalPlan});
   reconciliationStatus.physical_withdrawal=await withdrawPhysicalAdditions({db,backup:createReconciliationBackup(base,key),plan:physicalPlan});
+  const authorPlan=JSON.parse(await readFile(path.join(root,'author-corrections.json'),'utf8'));
+  reconciliationStatus.author_corrections=await applyConfirmedCorrections({db,backup:createReconciliationBackup(base,key),corrections:authorPlan.books,version:authorPlan.version});
   snapshot=null;
   return reconciliationStatus;
 }

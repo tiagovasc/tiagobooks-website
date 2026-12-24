@@ -40,3 +40,12 @@ test('the Library view never stores or restores light and dark',()=>{
   const js=read('public/library-revamp.js');assert.match(js,/delete saved\.theme/);assert.match(js,/\{\.\.\.s,theme:undefined\}/);
 });
 test('the misspelled Patitsas address still arrives',()=>assert.match(read('public/_redirects'),/timothy-patitasas \/posts\/podcast-the-orthodox-vision-of-beauty-with-timothy-patitsas 301/));
+
+test('the Miller correction changes one author and nothing else, once',async()=>{
+  const {correctedBooks}=await import('../library/confirmed-book-corrections.mjs');
+  const plan=JSON.parse(read('library/author-corrections.json'));
+  const before=[{id:'1',title:'Other',author:'Someone'},{id:'547',title:plan.books[0].title,author:'ED.L.MILLER',read_status:'reading',tags:['a']}];
+  const {books,changed}=correctedBooks(before,plan.books,plan.version);
+  assert.equal(changed,true);assert.equal(books[1].author,'Ed. L. Miller');assert.equal(books[1].read_status,'reading');assert.deepEqual(books[0],before[0]);
+  assert.equal(correctedBooks(books,plan.books,plan.version).changed,false);
+});
