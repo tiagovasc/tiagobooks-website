@@ -702,10 +702,17 @@ body.tbr-mode .library-tools #statusSeg{display:flex!important}
 /* Final phone panel/list checks. */
 /* Approved option 02: name plus an icon-only trigger; utilities live in the phone modal. */
 body.mobile-menu-open{overflow:hidden}
-#mobileSiteMenu{position:fixed;inset:8px;margin:0;width:calc(100% - 16px);max-width:none;height:calc(100dvh - 16px);max-height:none;padding:12px 20px;border:1px solid var(--line);border-radius:17px;background:var(--surface);color:var(--ink);font:14px/1.5 var(--font);overflow:auto;overscroll-behavior:contain}
+#mobileSiteMenu{position:fixed;inset:var(--bar-y,8px) auto auto var(--bar-x,8px);margin:0;box-sizing:border-box;width:var(--bar-w,calc(100% - 16px));max-width:none;height:calc(100dvh - 2*var(--bar-y,8px));max-height:none;padding:var(--in-top,6px) var(--in-right,20px) 12px var(--in-left,20px);border:0;border-radius:18px;background:none;color:var(--ink);font:14px/1.5 var(--font);overflow:auto;overscroll-behavior:contain}
 /* Three rows with equal outer ones: the page list sits in the middle of the screen, the icons at the bottom. */
-#mobileSiteMenu[open]{box-sizing:border-box;display:grid;grid-template-rows:minmax(52px,1fr) auto minmax(60px,1fr)}
-#mobileSiteMenu .mobile-menu-close{grid-row:1;justify-self:end;align-self:start;display:grid;place-items:center;width:44px;height:44px;margin-right:-8px;border:0;background:transparent;color:inherit;font:28px/1 var(--font);cursor:pointer;border-radius:9px}
+#mobileSiteMenu[open]{display:grid;grid-template-rows:minmax(52px,1fr) auto minmax(60px,1fr)}
+/* The panel starts as the bar, to the pixel, and only its height changes. The bar itself is not drawn meanwhile, so no edge shows twice. */
+#mobileSiteMenu::before{content:"";position:fixed;z-index:-1;left:var(--bar-x,8px);top:var(--bar-y,8px);width:var(--bar-w,calc(100% - 16px));height:var(--bar-h,56px);border-radius:18px;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 12px 28px -20px #0004;pointer-events:none}
+#mobileSiteMenu.is-open::before{height:calc(100dvh - 2*var(--bar-y,8px))}
+#mobileSiteMenu :is(.mobile-menu-links,.mobile-menu-utilities){clip-path:inset(-20px -20px calc(var(--end,0px) - var(--bar-h,56px)) -20px)}
+#mobileSiteMenu.is-open :is(.mobile-menu-links,.mobile-menu-utilities){clip-path:inset(-20px -20px min(-20px,var(--end,0px) - 100dvh + 2*var(--bar-y,8px)) -20px)}
+body.mobile-menu-open #siteShell{background:none;box-shadow:none}
+body.mobile-menu-open #siteShell :is(.shell-top>.shell-brand,.nav-more-toggle){opacity:0}
+#mobileSiteMenu .mobile-menu-close{grid-row:1;justify-self:end;align-self:start;display:grid;place-items:center;width:44px;height:44px;border:0;background:transparent;color:inherit;font:28px/1 var(--font);cursor:pointer;border-radius:9px}
 #mobileSiteMenu .mobile-menu-links{grid-row:2}
 #mobileSiteMenu .mobile-menu-utilities{grid-row:3;align-self:end}
 #mobileSiteMenu .shell-actions{display:flex;justify-content:center;gap:20px;width:100%}
@@ -713,7 +720,9 @@ body.mobile-menu-open{overflow:hidden}
 #mobileSiteMenu .shell-action svg{width:22px;height:22px}
 #mobileSiteMenu .nav-extra{position:static;display:flex;flex-direction:column;gap:0;width:100%;min-width:0;max-height:none;margin:0;padding:0;overflow:visible;background:transparent;box-shadow:none;border:0;border-radius:0;list-style:none}
 #mobileSiteMenu .nav-extra li:last-child a{border-bottom:0}
-#mobileSiteMenu::backdrop{background:#0004;backdrop-filter:blur(3px)}
+#mobileSiteMenu::backdrop{background:#0004;backdrop-filter:blur(3px);opacity:0}
+#mobileSiteMenu.is-open::backdrop{opacity:1}
+#mobileSiteMenu:not(.is-open) :is(.nav-extra li,.shell-actions){opacity:0;pointer-events:none}
 #mobileSiteMenu .shell-action[hidden]{display:none}
 #mobileSiteMenu .nav-extra li{display:block}
 #mobileSiteMenu .nav-extra a{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:12px 10px;border-bottom:1px solid var(--line);border-radius:0;font:500 20px/1.4 var(--font);text-decoration:none;color:var(--ink);white-space:normal;background:transparent}
@@ -1093,18 +1102,18 @@ html:has(.zoom-dialog[open]){overflow:hidden;scrollbar-gutter:auto}
     :is(#browseSheet,#dateSheet) .browse-heading{position:relative;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
     :is(#browseSheet,#dateSheet) .browse-heading::before{content:"";position:absolute;left:50%;top:-13px;width:36px;height:4px;margin-left:-18px;border-radius:4px;background:var(--line-2,var(--muted));opacity:.8}
     /* The bar at the top grows into the menu. */
-    #mobileSiteMenu{grid-template-rows:minmax(52px,1fr) auto minmax(60px,1fr);clip-path:inset(0 0 calc(100% - 58px) 0 round 17px);transition:clip-path .3s cubic-bezier(.3,.7,.2,1)}
-    #mobileSiteMenu[open]{clip-path:inset(0 0 0 0 round 17px);transition-duration:.46s;transition-timing-function:var(--spring)}
-    @starting-style{#mobileSiteMenu[open]{clip-path:inset(0 0 calc(100% - 58px) 0 round 17px)}}
-    #mobileSiteMenu::backdrop{opacity:0;transition:opacity .3s}
-    #mobileSiteMenu[open]::backdrop{opacity:1}
-    @starting-style{#mobileSiteMenu[open]::backdrop{opacity:0}}
-    #mobileSiteMenu .mobile-menu-close path{transition:transform .34s var(--spring),opacity .12s}
-    #mobileSiteMenu[open] .nav-extra li,#mobileSiteMenu[open] .mobile-menu-utilities{transition:opacity .22s ease-out,transform .4s var(--spring);transition-delay:calc(50ms + var(--turn,8)*28ms)}
-    @starting-style{
-      #mobileSiteMenu[open] .mobile-menu-close path{transform:none;opacity:1}
-      #mobileSiteMenu[open] .nav-extra li,#mobileSiteMenu[open] .mobile-menu-utilities{opacity:0;transform:translateY(-14px)}
-    }
+    #mobileSiteMenu::before{transition:height .26s cubic-bezier(.3,.7,.2,1);will-change:height}
+    #mobileSiteMenu.is-open::before{transition:height .44s var(--spring)}
+    #mobileSiteMenu .mobile-menu-links{transition:clip-path .26s cubic-bezier(.3,.7,.2,1)}
+    #mobileSiteMenu.is-open .mobile-menu-links{transition:clip-path .44s var(--spring)}
+    #mobileSiteMenu::backdrop{transition:opacity .24s}
+    #mobileSiteMenu .mobile-menu-close path{transition:transform .26s cubic-bezier(.3,.7,.2,1),opacity .12s}
+    #mobileSiteMenu.is-open .mobile-menu-close path{transition:transform .34s var(--spring),opacity .12s}
+    #mobileSiteMenu :is(.nav-extra li,.shell-actions){transition:opacity .12s,transform 0s .13s}
+    #mobileSiteMenu .mobile-menu-utilities{transition:clip-path .26s cubic-bezier(.3,.7,.2,1)}
+    #mobileSiteMenu.is-open .mobile-menu-utilities{transition:clip-path .44s var(--spring)}
+    #mobileSiteMenu:not(.is-open) :is(.nav-extra li,.shell-actions){transform:translateY(-12px)}
+    #mobileSiteMenu.is-open :is(.nav-extra li,.shell-actions){transition:opacity .22s ease-out,transform .4s var(--spring);transition-delay:calc(50ms + var(--turn,8)*28ms)}
     #mobileSiteMenu .nav-extra li:nth-child(1){--turn:0}
     #mobileSiteMenu .nav-extra li:nth-child(2){--turn:1}
     #mobileSiteMenu .nav-extra li:nth-child(3){--turn:2}
@@ -1117,19 +1126,19 @@ html:has(.zoom-dialog[open]){overflow:hidden;scrollbar-gutter:auto}
   }
   /* Browsers that keep a closing panel on top let it leave gradually; the others close it at once (Safari, Firefox). */
   @supports(overlay:auto){@media(max-width:760px){
-    :is(#browseSheet,#dateSheet,#mobileSiteMenu){transition-property:transform,clip-path,overlay,display;transition-behavior:allow-discrete}
-    :is(#browseSheet,#dateSheet,#mobileSiteMenu)::backdrop{transition-property:opacity,overlay,display;transition-behavior:allow-discrete}
+    :is(#browseSheet,#dateSheet){transition-property:transform,overlay,display;transition-behavior:allow-discrete}
+    :is(#browseSheet,#dateSheet)::backdrop{transition-property:opacity,overlay,display;transition-behavior:allow-discrete}
   }}
   @media(min-width:761px){#browseSheet[open]{animation:panel-in .2s cubic-bezier(.2,.8,.2,1)}@keyframes panel-in{from{opacity:0;transform:scale(.97)}}}
 }
 #mobileSiteMenu .mobile-menu-close{font-size:0}
-#mobileSiteMenu .mobile-menu-close svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;overflow:visible}
-#mobileSiteMenu[open] .mobile-menu-close path:nth-child(1){transform:translateY(5px) rotate(45deg)}
-#mobileSiteMenu[open] .mobile-menu-close path:nth-child(2){opacity:0}
-#mobileSiteMenu[open] .mobile-menu-close path:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+#mobileSiteMenu .mobile-menu-close svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;overflow:visible}
+#mobileSiteMenu.is-open .mobile-menu-close path:nth-child(1){transform:translateY(5px) rotate(45deg)}
+#mobileSiteMenu.is-open .mobile-menu-close path:nth-child(2){opacity:0}
+#mobileSiteMenu.is-open .mobile-menu-close path:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
 #mobileSiteMenu .mobile-menu-close path:nth-child(1){transform-origin:10px 5px}
 #mobileSiteMenu .mobile-menu-close path:nth-child(3){transform-origin:10px 15px}
-#mobileSiteMenu .mobile-menu-name{grid-row:1;grid-column:1;align-self:start;line-height:44px;font-weight:600;font-size:15px}
+#mobileSiteMenu .mobile-menu-name{grid-row:1;grid-column:1;align-self:start;justify-self:start;margin-top:var(--name-y,9.5px)}
 #mobileSiteMenu .mobile-menu-close{grid-column:1}
 /* The number of books rolls to its new value. */
 .rolling{display:inline-block;font-variant-numeric:tabular-nums;clip-path:inset(-2px 0)}

@@ -28,28 +28,50 @@ const more=document.querySelector('.nav-more'),moreButton=more?.querySelector('b
 const phoneMenu=matchMedia('(max-width:760px)'),menuLinks=more?.querySelector('.nav-extra'),menuActions=document.querySelector('#siteShell .shell-actions'),actionsHome=menuActions?.parentElement;
 let menuDialog;
 function closeMore(){if(menuDialog?.open)menuDialog.close();moreButton?.setAttribute('aria-expanded','false')}
+// The open menu is the bar itself, grown: it takes the bar's measured place, so nothing shifts at either end.
+const calmMenu=matchMedia('(prefers-reduced-motion:reduce)');
+let menuTimer=0;
+function growFromBar(){
+  const shell=document.getElementById('siteShell'),brand=shell.querySelector('.shell-brand'),bar=shell.getBoundingClientRect(),t=moreButton.getBoundingClientRect(),b=brand.getBoundingClientRect();
+  const put=(name,value)=>menuDialog.style.setProperty(name,value+'px');
+  put('--bar-x',bar.left);put('--bar-y',parseFloat(getComputedStyle(shell).top)||0);put('--bar-w',bar.width);put('--bar-h',bar.height);
+  put('--in-left',b.left-bar.left);put('--in-right',bar.right-t.right);put('--in-top',t.top-bar.top);put('--name-y',b.top-t.top);
+}
+// Where the links and icons end, so the moving edge of the panel hides them exactly as it passes.
+function measureMenu(){if(menuDialog?.open)for(const part of menuDialog.querySelectorAll('.mobile-menu-links,.mobile-menu-utilities'))part.style.setProperty('--end',part.offsetTop+part.offsetHeight+'px')}
+function foldMenu(){
+  if(!menuDialog.open)return;
+  if(calmMenu.matches||!phoneMenu.matches){closeMore();return}
+  menuDialog.scrollTop=0;menuDialog.classList.remove('is-open');clearTimeout(menuTimer);menuTimer=setTimeout(foldedMenu,420);
+}
+function foldedMenu(){clearTimeout(menuTimer);if(menuDialog.open&&!menuDialog.classList.contains('is-open'))closeMore()}
 if(moreButton&&menuLinks&&menuActions){
   menuDialog=document.createElement('dialog');menuDialog.id='mobileSiteMenu';menuDialog.setAttribute('aria-label','Website menu');
-  menuDialog.innerHTML='<span class="mobile-menu-name" aria-hidden="true"></span><button type="button" class="mobile-menu-close" aria-label="Close website menu" autofocus><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14"/><path d="M3 10h14"/><path d="M3 15h14"/></svg></button><nav class="mobile-menu-links" aria-label="Website sections"></nav><div class="mobile-menu-utilities"></div>';
+  menuDialog.innerHTML='<span class="shell-brand mobile-menu-name" aria-hidden="true"></span><button type="button" class="mobile-menu-close" aria-label="Close website menu" autofocus><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14"/><path d="M3 10h14"/><path d="M3 15h14"/></svg></button><nav class="mobile-menu-links" aria-label="Website sections"></nav><div class="mobile-menu-utilities"></div>';
   menuDialog.querySelector('.mobile-menu-name').textContent=document.querySelector('.shell-brand')?.textContent||'';
   more.append(menuDialog);moreButton.setAttribute('aria-controls',menuDialog.id);document.body.classList.add('mobile-nav-ready');
   moreButton.addEventListener('click',()=>{
     if(!phoneMenu.matches)return;
-    if(menuDialog.open){closeMore();return}
+    if(menuDialog.open){foldMenu();return}
+    growFromBar();
     menuDialog.querySelector('.mobile-menu-links').append(menuLinks);menuDialog.querySelector('.mobile-menu-utilities').append(menuActions);
-    moreButton.setAttribute('aria-expanded','true');document.body.classList.add('mobile-menu-open');menuDialog.showModal();
+    moreButton.setAttribute('aria-expanded','true');if(innerWidth>document.documentElement.clientWidth)document.documentElement.style.scrollbarGutter='stable';
+    document.body.classList.add('mobile-menu-open');menuDialog.showModal();measureMenu();menuDialog.getBoundingClientRect();menuDialog.classList.add('is-open');
   });
-  menuDialog.querySelector('.mobile-menu-close').addEventListener('click',closeMore);
+  menuDialog.querySelector('.mobile-menu-close').addEventListener('click',()=>{if(menuDialog.classList.contains('is-open'))foldMenu();else{clearTimeout(menuTimer);menuDialog.classList.add('is-open')}});
+  menuDialog.addEventListener('cancel',e=>{e.preventDefault();foldMenu()});
+  menuDialog.addEventListener('transitionend',e=>{if(e.target===menuDialog&&e.pseudoElement==='::before'&&e.propertyName==='height')foldedMenu()});
   menuDialog.addEventListener('keydown',e=>{
     if(e.key!=='Tab')return;
     const controls=[...menuDialog.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]')].filter(el=>el.getClientRects().length&&!el.hidden),first=controls[0],last=controls.at(-1);
     if((e.shiftKey&&document.activeElement===first)||(!e.shiftKey&&document.activeElement===last)){e.preventDefault();(e.shiftKey?last:first)?.focus()}
   });
-  menuDialog.addEventListener('close',()=>{more.insertBefore(menuLinks,menuDialog);actionsHome.append(menuActions);document.body.classList.remove('mobile-menu-open');moreButton.setAttribute('aria-expanded','false');if(phoneMenu.matches)moreButton.focus({preventScroll:true})});
-  menuDialog.addEventListener('click',e=>{if(e.target.closest('a[href]'))closeMore();else if(e.target===menuDialog){const r=menuDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeMore()}});
+  menuDialog.addEventListener('close',()=>{clearTimeout(menuTimer);menuDialog.classList.remove('is-open');document.documentElement.style.scrollbarGutter='';more.insertBefore(menuLinks,menuDialog);actionsHome.append(menuActions);document.body.classList.remove('mobile-menu-open');moreButton.setAttribute('aria-expanded','false');if(phoneMenu.matches)moreButton.focus({preventScroll:true})});
+  menuDialog.addEventListener('click',e=>{if(e.target.closest('a[href]'))foldMenu();else if(e.target===menuDialog){const r=menuDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)foldMenu()}});
 }
 phoneMenu.addEventListener('change',closeMore);
 window.addEventListener('pageshow',closeMore);
+window.addEventListener('resize',measureMenu);
 
 // Keep the month picker available on scroll-up, without covering text on scroll-down.
 let lastScroll=window.scrollY;
