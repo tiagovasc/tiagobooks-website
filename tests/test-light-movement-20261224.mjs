@@ -59,3 +59,11 @@ test('on phones a section painting starts at the top of the screen, behind the m
   assert.match(css,/body\.near-top:has\(>\.section-art\) \.shell-backdrop\{opacity:0\}/);
   assert.match(css,/main \.entry-head\{margin-top:118px\}/,'the title overlaps the painting');
 });
+test('the Library opens with its painting, and its toolbar still rests under the menu',()=>{
+  const html=read('dist/library.html'),css=read('public/unified.css');
+  for(const [,src] of html.match(/<div class="section-art"[\s\S]*?<\/div>/)[0].matchAll(/(\/uploads\/artwork\/[^\s",]+)/g))assert.ok(existsSync('public'+src),src);
+  assert.match(html,/id="libHero" aria-hidden="true"/);
+  assert.match(css,/body:has\(>\.lib-hero\) \.notch\.library-tools\{position:sticky\}/);
+  // Changing the books must not throw a reader back up to the painting.
+  assert.match(html,/window\.scrollTo\(0,keep\?y:booksTop\(y\)\)/);assert.match(read('library/tbr.js'),/libraryBooksTop\?\.\(from\)/);
+});

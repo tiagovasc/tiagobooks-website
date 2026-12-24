@@ -103,6 +103,7 @@ function init(){
     if(u.href!==location.href)history[$('browseSheet')?.open?'replaceState':'pushState'](history.state,'',u);
   }
   function enter(on,k='all',push=true){
+    const from=window.scrollY;
     if(on&&!active){libSearch=search.value;libView=$('viewSwitch').querySelector('[aria-pressed="true"]')?.dataset.view||'covers';search.value=tbrSearch;}
     if(!on&&active){tbrSearch=search.value;search.value=libSearch;pressViews(libView);}
     pager.reset();active=on;body.classList.toggle('tbr-mode',on);$('tbrMain').hidden=!on;$('main').inert=on;
@@ -114,7 +115,7 @@ function init(){
     search.placeholder=on?'Search TBR books, authors, cities or shops':'Search title, author, subject, notes';$('searchClear').hidden=!search.value;
     if(on){sources(k);views(view);render();load();}else{search.dispatchEvent(new Event('input',{bubbles:true}));}
     if($('browseCollection'))$('browseCollection').value=on?'toread':'library';
-    if(push){address();window.scrollTo({top:0,behavior:'instant'});}window.dispatchEvent(new Event('resize'));
+    if(push){address();window.scrollTo({top:window.libraryBooksTop?.(from)||0,behavior:'instant'});}window.dispatchEvent(new Event('resize'));
   }
   async function load(){
     if(books)return;

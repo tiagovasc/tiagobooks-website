@@ -5,7 +5,7 @@ apply();
 if(!window.CLOUD_LIBRARY)document.getElementById('appearanceBtn')?.addEventListener('click',()=>{const ui=appearance();const dark=ui.theme==='dark'||(!['dark','light'].includes(ui.theme)&&matchMedia('(prefers-color-scheme:dark)').matches);ui.theme=dark?'light':'dark';try{localStorage.setItem(key,JSON.stringify(ui))}catch{}apply()});
 window.addEventListener('storage',apply);window.addEventListener('pageshow',e=>{if(e.persisted)apply()});
 // Active navigation is rendered with each document, before its first paint.
-function measureShell(){const style=document.documentElement.style,shell=document.getElementById('siteShell'),section=document.getElementById('sectionTools')||document.getElementById('notch');const set=(key,value)=>{if(style.getPropertyValue(key)!==value)style.setProperty(key,value)};if(shell)set('--shell-h',shell.getBoundingClientRect().bottom+'px');if(!section)set('--section-h','0px');if(section){set('--section-h',section.offsetHeight+'px');set('--notch-h',section.getBoundingClientRect().bottom+'px')}}
+function measureShell(){const style=document.documentElement.style,shell=document.getElementById('siteShell'),section=document.getElementById('sectionTools')||document.getElementById('notch');const set=(key,value)=>{if(style.getPropertyValue(key)!==value)style.setProperty(key,value)};if(shell)set('--shell-h',shell.getBoundingClientRect().bottom+'px');if(!section)set('--section-h','0px');if(section){set('--section-h',section.offsetHeight+'px');set('--notch-h',(parseFloat(getComputedStyle(section).top)||0)+section.offsetHeight+'px')}}
 measureShell();if(window.ResizeObserver){const observer=new ResizeObserver(measureShell);for(const el of [document.getElementById('siteShell'),document.getElementById('sectionTools')||document.getElementById('notch')])if(el)observer.observe(el)}window.addEventListener('resize',measureShell);
 
 
@@ -52,6 +52,10 @@ window.addEventListener('pageshow',closeMore);
 
 // Keep the month picker available on scroll-up, without covering text on scroll-down.
 let lastScroll=window.scrollY;
+// The Library toolbar sits under its painting, then rests below the menu; only then does the plain strip cover the books behind it.
+const libHero=document.getElementById('libHero'),libTools=libHero&&document.getElementById('notch');
+const toolsStuck=()=>{if(libTools)document.body.classList.toggle('tools-stuck',libTools.getBoundingClientRect().top<=(parseFloat(getComputedStyle(libTools).top)||0)+1)};
+toolsStuck();window.addEventListener('scroll',toolsStuck,{passive:true});window.addEventListener('resize',toolsStuck);
 const nearTop=y=>document.body.classList.toggle('near-top',y<160);nearTop(Math.max(0,window.scrollY));
 window.addEventListener('scroll',()=>{const y=Math.max(0,window.scrollY);nearTop(y);if(Math.abs(y-lastScroll)<8)return;
   document.body.classList.toggle('reading-down',y>lastScroll&&y>120);lastScroll=y;

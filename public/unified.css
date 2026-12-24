@@ -990,7 +990,25 @@ body:has(>.section-art) main .entry-head{margin-top:130px}
 }
 @media(min-width:561px) and (max-width:760px){.section-art img{transform:scale(min(var(--phone-zoom,1),1.2))}}
 @media(min-width:761px) and (max-width:1000px){.section-art{height:330px}}
-@media print{.section-art{display:none}}
+@media print{.section-art,.lib-hero{display:none}}
+
+/* The Library opens the same way. Its toolbar follows the title, then rests under the menu. */
+.lib-hero{box-sizing:border-box;width:min(1180px,calc(100% - 40px));height:calc(var(--shell-h,74px) + 246px);margin:0 auto;padding-left:var(--menu-pad,18px);display:flex;align-items:flex-end}
+.lib-hero .entry-title{margin:0 0 24px;font:650 clamp(28px,4.5vw,42px)/1.15 "Segoe UI Variable Display",var(--font);letter-spacing:-1.2px;color:var(--ink);text-shadow:0 0 5px var(--page),0 0 16px var(--page),0 0 28px var(--page)}
+body:has(>.lib-hero) .notch.library-tools{position:sticky}
+/* This fresco is pale, so it shows at full strength with a little more colour. */
+body:has(>.lib-hero)>.section-art img{opacity:1;filter:saturate(1.18) contrast(1.06)}
+:root:root body:has(>.lib-hero):not(.tools-stuck) #statusNext{background:transparent}
+/* On computers the painting is gone by the toolbar, so its icons stay readable. */
+@media(min-width:761px){body:has(>.lib-hero)>.section-art{height:300px;-webkit-mask-image:linear-gradient(#000 48%,transparent 88%),linear-gradient(270deg,transparent,#000 var(--art-edge));mask-image:linear-gradient(#000 48%,transparent 88%),linear-gradient(270deg,transparent,#000 var(--art-edge))}}
+body:has(>.lib-hero) #main.wrap,body.tbr-mode:has(>.lib-hero) #tbrMain{padding-top:24px;min-height:calc(100dvh - var(--notch-h,180px));box-sizing:border-box}
+body:has(>.lib-hero):not(.tools-stuck) .shell-backdrop{height:var(--shell-h)}
+@media(max-width:760px){
+  .lib-hero{width:calc(100% - 20px);height:calc(var(--shell-h,64px) + 196px)}
+  .lib-hero .entry-title{margin-bottom:12px}
+  body:has(>.lib-hero) .shell-backdrop{transition:none}
+  body:has(>.lib-hero):not(.tools-stuck) .shell-backdrop{opacity:0}
+}
 
 /* Approved 24 December 2026: episode video, search pictures, whole painting, Library panel, quiet glow on posts. */
 .e-content .episode-video{position:relative;margin:4px 0 30px}

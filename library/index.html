@@ -595,7 +595,9 @@ span.favorite{cursor:default}
   <symbol id="i-close" viewBox="0 0 20 20"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></symbol>
 </svg>
 
+<div class="section-art" aria-hidden="true"><img src="/uploads/artwork/raphael-the-school-of-athens-hero-1400.webp" srcset="/uploads/artwork/raphael-the-school-of-athens-hero-900.webp 900w, /uploads/artwork/raphael-the-school-of-athens-hero-1400.webp 1400w, /uploads/artwork/raphael-the-school-of-athens-hero.webp 2000w" sizes="(max-width:760px) 560px, 1020px" alt="" fetchpriority="high" style="--art-y:66%;--art-shift:0%;--art-light:1;--phone-y:60%;--phone-zoom:1.4;--phone-from:40%"></div>
 <!-- site-shell:start --><div class="shell-backdrop" aria-hidden="true"></div><header class="site-shell" id="siteShell"><div class="shell-top"><a class="shell-brand" href="/">Tiago Faleiro</a><nav class="unified-nav" aria-label="Main"><div class="nav-more"><button type="button" class="nav-more-toggle is-current" aria-label="Open website menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="navExtra"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button><ul class="nav-extra" id="navExtra"><li><a href="/">Blog</a></li><li><a href="/pages/books">Books</a></li><li><a href="/pages/talks">Talks</a></li><li><a href="/pages/podcast-overview">Anagoge Podcast</a></li><li><a href="/pages/interviews">Interviews</a></li><li><a href="/library" aria-current="page">Library</a></li><li><a href="https://tiagovf.substack.com/subscribe" target="_blank" rel="noopener">Subscribe</a></li><li><a href="/pages/about">About</a></li></ul></div></nav><div class="shell-actions"><a class="shell-action" href="/search" aria-label="Search the website" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg></a><button class="shell-action" id="appearanceBtn" type="button" aria-label="Switch appearance" title="Switch appearance"><svg class="theme-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M3.6 3.6L5 5m10 10 1.4 1.4M3.6 16.4L5 15m10-10 1.4-1.4"/></svg><svg class="theme-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 12.5A7.5 7.5 0 0 1 7.5 3a7.5 7.5 0 1 0 9.5 9.5Z"/></svg></button><a class="shell-action" id="editAccess" hidden href="/editor" aria-label="Edit writing" title="Edit writing"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 3.5l3 3L7 16H4v-3z"/></svg></a></div></div></header><!-- site-shell:end -->
+<div class="lib-hero" id="libHero" aria-hidden="true"><p class="entry-title">Library</p></div>
 <section class="notch library-tools" id="notch" aria-label="Library tools"><h1 class="sr-only">Library</h1>
   <div class="n-main" hidden>
     <div class="brand">
@@ -1289,7 +1291,7 @@ var SEED = [];
     renderStatusSeg(); renderResults();measureNotch();
     window.LibraryRevamp?.refresh();
     buildTimeline(); appendBatch(want||pageSize());
-    window.scrollTo(0,keep?y:0);
+    window.scrollTo(0,keep?y:booksTop(y));
     pager.start(!keep);
     if(window.SiteLayout)window.SiteLayout.ready();
   }
@@ -1503,6 +1505,8 @@ var SEED = [];
     var btn=$(btnId), nr=notch.getBoundingClientRect(), br=$(btnId==='columnsBtn'?'filtersBtn':btnId).getBoundingClientRect();
     pop.style.right=Math.max(8,Math.round(nr.right-br.right))+"px";
     notch.classList.add("hold"); pop.hidden=false; btn.setAttribute("aria-expanded","true");
+    // Under the opening painting a long menu may not fit: bring the toolbar up to its resting place.
+    if(pop.getBoundingClientRect().bottom>innerHeight) window.scrollTo(0,Math.max(window.scrollY,booksTop(Infinity)));
   }
   function anyPopOpen(){ return POPS.some(function(p){ return !$(p[1]).hidden; }); }
 
@@ -1513,9 +1517,13 @@ var SEED = [];
     requestAnimationFrame(function(){ ticking=false; updateTimeline();var tt=window.scrollY>window.innerHeight*2; if(toTop.hidden===tt) toTop.hidden=!tt; fill(); });
   }
   function setNotchMetric(key,value){var style=document.documentElement.style;if(style.getPropertyValue(key)!==value)style.setProperty(key,value);}
+  function toolbarTop(){return parseFloat(getComputedStyle(notch).top)||0;}
+  // The opening painting scrolls away; a reader already past it stays past it when the books change.
+  function booksTop(y){return Math.min(y,Math.max(0,$("libHero").offsetHeight-toolbarTop()));}
+  window.libraryBooksTop=booksTop;
   function measureNotch(){
     var main=notch.querySelector(".n-main"), row2=notch.querySelector(".n-row2");
-    var h=notch.getBoundingClientRect().bottom;
+    var h=toolbarTop()+notch.offsetHeight; // where the toolbar ends once it rests under the menu
     setNotchMetric("--notch-h",h+"px");
     // Browsing columns share the logo-to-view-switch span of the header.
     var bounds=notch.getBoundingClientRect(), left=innerWidth>760?Math.max(222,bounds.left+18):16, right=bounds.right-18;
