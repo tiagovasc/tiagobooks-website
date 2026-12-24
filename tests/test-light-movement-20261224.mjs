@@ -67,3 +67,8 @@ test('the Library opens with its painting, and its toolbar still rests under the
   // Changing the books must not throw a reader back up to the painting.
   assert.match(html,/window\.scrollTo\(0,keep\?y:booksTop\(y\)\)/);assert.match(read('library/tbr.js'),/libraryBooksTop\?\.\(from\)/);
 });
+test('in light mode on phones the title is white on its painting, on screen only',()=>{
+  const css=read('public/unified.css');
+  assert.match(css,/@media screen and \(max-width:760px\)\{\s*:root\[data-theme=light\] \.section-art\{/);
+  assert.match(css,/@media screen and \(max-width:760px\) and \(prefers-color-scheme:light\)\{\s*:root:not\(\[data-theme=dark\]\) \.section-art\{/);
+});

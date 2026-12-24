@@ -1047,3 +1047,17 @@ body:has(>.lib-hero):not(.tools-stuck) .shell-backdrop{height:var(--shell-h)}
 }
 @media(prefers-reduced-motion:reduce){.post-card::before{transition:none!important}}
 html:has(.zoom-dialog[open]){overflow:hidden;scrollbar-gutter:auto}
+
+/* Light mode on phones: a white title on the shaded painting, which ends cleanly above the page. Dark letters with a pale halo looked pasted on (Tiago, 24 December 2026). */
+@media screen and (max-width:760px){
+  :root[data-theme=light] .section-art{height:calc(var(--shell-h,64px) + 200px);-webkit-mask:none;mask:none}
+  :root[data-theme=light] .section-art::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgb(0 0 0/.32) 45%,rgb(0 0 0/.62))}
+  :root[data-theme=light] .section-art img{opacity:1}
+  :root[data-theme=light] body:has(>.section-art) :is(main .entry-head .entry-title,.lib-hero .entry-title){color:#fff;text-shadow:0 1px 14px rgb(0 0 0/.45)}
+}
+@media screen and (max-width:760px) and (prefers-color-scheme:light){
+  :root:not([data-theme=dark]) .section-art{height:calc(var(--shell-h,64px) + 200px);-webkit-mask:none;mask:none}
+  :root:not([data-theme=dark]) .section-art::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgb(0 0 0/.32) 45%,rgb(0 0 0/.62))}
+  :root:not([data-theme=dark]) .section-art img{opacity:1}
+  :root:not([data-theme=dark]) body:has(>.section-art) :is(main .entry-head .entry-title,.lib-hero .entry-title){color:#fff;text-shadow:0 1px 14px rgb(0 0 0/.45)}
+}
