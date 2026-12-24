@@ -57,4 +57,5 @@ test('on phones a section painting starts at the top of the screen, behind the m
   const css=read('public/unified.css');
   assert.match(css,/\.section-art\{top:0;width:100%;height:calc\(var\(--shell-h,76px\) \+ 240px\)/);
   assert.match(css,/body\.near-top:has\(>\.section-art\) \.shell-backdrop\{opacity:0\}/);
+  assert.match(css,/main \.entry-head\{margin-top:118px\}/,'the title overlaps the painting');
 });

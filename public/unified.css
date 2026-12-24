@@ -980,11 +980,13 @@ body:has(>.section-art){position:relative;isolation:isolate}
 body:has(>.section-art) main .entry-head{margin-top:130px}
 @media(max-width:760px){
   /* On phones the painting reaches the top of the screen, behind the menu (Tiago, 24 December 2026). */
-  .section-art{top:0;width:100%;height:calc(var(--shell-h,76px) + 240px);-webkit-mask:linear-gradient(#000 58%,transparent 94%);mask:linear-gradient(#000 58%,transparent 94%)}
+  .section-art{top:0;width:100%;height:calc(var(--shell-h,76px) + 240px);-webkit-mask:linear-gradient(#000 48%,transparent 96%);mask:linear-gradient(#000 48%,transparent 96%)}
   body:has(>.section-art) .shell-backdrop{transition:opacity .2s}
   body.near-top:has(>.section-art) .shell-backdrop{opacity:0}
   .section-art img{left:0;width:100%;object-position:50% var(--phone-y);transform:scale(var(--phone-zoom,1));transform-origin:50% var(--phone-from,0%);-webkit-mask:none;mask:none}
-  body:has(>.section-art) main .entry-head{margin-top:170px}
+  /* The title sits on the painting, with a soft edge in the page colour so it stays readable. */
+  body:has(>.section-art) main .entry-head{margin-top:118px}
+  body:has(>.section-art) main .entry-title{text-shadow:0 0 5px var(--page),0 0 16px var(--page),0 0 28px var(--page)}
 }
 @media(min-width:561px) and (max-width:760px){.section-art img{transform:scale(min(var(--phone-zoom,1),1.2))}}
 @media(min-width:761px) and (max-width:1000px){.section-art{height:330px}}
