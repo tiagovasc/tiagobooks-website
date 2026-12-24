@@ -4,15 +4,19 @@ date: 2025-12-09 10:08:51-06:00
 page: true
 ---
 
-## The Altar and the Machine: Technology, Meaning and the Sacred (2027)
+## The Altar and the Machine: AI, Humanity and the Recovery of the Sacred (2027)
 
 _(forthcoming, The Lutterworth Press) &nbsp;_
 
-A cultural critique of the modern technological crisis. Drawing on Heidegger and cognitive science, I argue that civilization has organized itself around instrumental reason, treating everything as a standing reserve to be optimized and stripping reality of its sacred character. AI is the apex of this: systems possessing immense intelligence but no understanding, no care, no grounding in the Good. When competitive pressures ensure no one slows down, and the systems guiding consequential decisions have no concept of what those decisions are for, the crisis is not technical but spiritual.
+Humanity seems to be accelerating toward a technological dystopia.
 
-The solution is not to reject technology but to subordinate it to something higher. The book develops a philosophy of sacred making, the difference between building that serves only itself and building oriented toward what transcends it, and argues for recovering a mode of being that prioritizes meaning over efficiency.&nbsp;
+We are building machines to think for us, creating companions that simulate affection, and imagining a future in which human limitations have been engineered away. In the pursuit of efficiency and technological progress, modernity seems to be moving toward a world that is less and less human.
 
-It grows out of a series of essays called _The Age of Spiritual Blindness_, expanding and tightening those arguments. The original essays are available upon request.
+*The Altar and the Machine* traces the philosophical underpinnings of this trajectory, examining the history and logic of a worldview that reduces reality to calculation and manipulation. This has intensified with the rise of AI, whose systems can appear increasingly intelligent while displaying remarkably little understanding. How far can intelligence advance without understanding? What are the dangers of pursuing power without wisdom?
+
+Drawing on philosophy and cognitive science, particularly embodied cognition and cognitive offloading, Tiago Faleiro examines the consequences of surrendering judgment to machines and the hidden promises of spiritual salvation that drive their development. He turns to Christian theological anthropology to explore the soul, the image of God, and the human capacity for love and communion.
+
+The book asks how recovering religious wisdom and spiritual practice might help us place technology in the service of a life oriented toward the sacred.
 
 🔗 [Table of Contents](/pages/the-altar-and-the-machine)
 
