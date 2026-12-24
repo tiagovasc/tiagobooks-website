@@ -83,7 +83,7 @@ const activeTag = path.startsWith('/tag/') ? decodeURIComponent(path.slice(5)) :
   </head>
   <body class="writing-site">
     <div id="top"></div>
-    {sectionArt && <div class="section-art" aria-hidden="true"><img src={sectionArt.src} alt="" fetchpriority="high" style={`--art-y:${sectionArt.y}%;--art-shift:${sectionArt.shift}%;--art-light:${sectionArt.light};--art-zoom:${sectionArt.zoom}`} /></div>}
+    {sectionArt && <div class="section-art" aria-hidden="true"><img src={sectionArt.src} alt="" fetchpriority="high" style={`--art-y:${sectionArt.y}%;--art-shift:${sectionArt.shift}%;--art-light:${sectionArt.light};--phone-y:${sectionArt.phone.y}%;--phone-zoom:${sectionArt.phone.zoom};--phone-from:${sectionArt.phone.from}%`} /></div>}
     <a class="skip-link" href="#main">Skip to content</a>
     <Fragment set:html={renderSiteHeader(site,navPath)} />
     {isBlog && <aside class="section-tools" id="sectionTools" aria-label="Blog tools">

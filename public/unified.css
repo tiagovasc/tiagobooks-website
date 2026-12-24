@@ -979,10 +979,14 @@ body:has(>.section-art){position:relative;isolation:isolate}
 .section-art img{position:absolute;left:var(--art-shift);top:0;width:104%;height:100%;object-fit:cover;object-position:50% var(--art-y);border-radius:0;opacity:.88;filter:brightness(var(--art-light));-webkit-mask:linear-gradient(90deg,transparent 5%,#000 42%);mask:linear-gradient(90deg,transparent 5%,#000 42%)}
 body:has(>.section-art) main .entry-head{margin-top:130px}
 @media(max-width:760px){
-  .section-art{width:100%;height:240px;-webkit-mask:linear-gradient(#000 45%,transparent 92%);mask:linear-gradient(#000 45%,transparent 92%)}
-  .section-art img{left:0;width:100%;transform:scale(var(--art-zoom,1));transform-origin:50% 40%;-webkit-mask:none;mask:none}
+  /* On phones the painting reaches the top of the screen, behind the menu (Tiago, 24 December 2026). */
+  .section-art{top:0;width:100%;height:calc(var(--shell-h,76px) + 240px);-webkit-mask:linear-gradient(#000 58%,transparent 94%);mask:linear-gradient(#000 58%,transparent 94%)}
+  body:has(>.section-art) .shell-backdrop{transition:opacity .2s}
+  body.near-top:has(>.section-art) .shell-backdrop{opacity:0}
+  .section-art img{left:0;width:100%;object-position:50% var(--phone-y);transform:scale(var(--phone-zoom,1));transform-origin:50% var(--phone-from,0%);-webkit-mask:none;mask:none}
   body:has(>.section-art) main .entry-head{margin-top:170px}
 }
+@media(min-width:561px) and (max-width:760px){.section-art img{transform:scale(min(var(--phone-zoom,1),1.2))}}
 @media(min-width:761px) and (max-width:1000px){.section-art{height:330px}}
 @media print{.section-art{display:none}}
 

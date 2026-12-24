@@ -53,3 +53,8 @@ test('on wide screens the paintings stay with the centred content, and the page 
     for(const [,src] of footer.matchAll(/(\/uploads\/artwork\/[^\s",]+)/g))assert.ok(existsSync('public'+src),src);
   }
 });
+test('on phones a section painting starts at the top of the screen, behind the menu',()=>{
+  const css=read('public/unified.css');
+  assert.match(css,/\.section-art\{top:0;width:100%;height:calc\(var\(--shell-h,76px\) \+ 240px\)/);
+  assert.match(css,/body\.near-top:has\(>\.section-art\) \.shell-backdrop\{opacity:0\}/);
+});
