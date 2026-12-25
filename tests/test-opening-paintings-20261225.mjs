@@ -1,5 +1,6 @@
 import {paintingCredit} from '../src/lib/painting-credit.mjs';
 // A painting that opened a post ran into the contents list beside it (Tiago, 25 December 2026).
+import { TITLE_CARD_CROPS } from '../src/lib/title-card-crops.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
@@ -14,8 +15,8 @@ test('every post with a contents list keeps its opening painting out of that mar
     assert.equal(head[1].includes('beside-contents'),list,file);beside+=list;
   }
   assert.ok(beside>0,'some posts have both');
-  assert.match(css,/\.entry-head-tall:not\(\.beside-contents\) \.entry-painting\{margin-right:-110px\}/);
-  assert.equal(css.match(/\.entry-head-tall[^{}]*\{[^}]*margin-right:-/g).length,1,'nothing else reaches into the margin');
+  assert.match(css,/\.entry-head:has\(\.entry-painting\):not\(\.beside-contents\)\{margin-inline:-160px\}/);
+  assert.equal(css.match(/entry-(?:head|painting)[^{}]*\{[^}]*margin-(?:inline|right|left):-/g).length,1,'nothing else reaches into the margin');
 });
 test('a pale painting glows no brighter than its caption can bear',()=>{
   assert.equal(glowFor(.1),.6);for(const light of [.4,.6,.9])assert.ok(glowFor(light)*Math.min(1,light*1.5)<=.31,String(light));
@@ -39,3 +40,17 @@ test('a page chosen in the phone menu opens under that menu, which then folds aw
     assert.ok(html.search(/src="\/unified\.js/)<html.indexOf('/js/first-frame.js'),page+' waits for the header script, which runs first');
   }
 });
+test('the title card holds the title, the review line and the date, and says nothing twice',()=>{
+  let cards=0,lifted=0;
+  for(const file of readdirSync(dir).filter(f=>f.endsWith('.html'))){
+    const html=readFileSync(new URL(file,dir),'utf8');if(!html.includes('class="entry-painting"'))continue;cards++;
+    const heading=html.slice(html.indexOf('class="entry-heading"'),html.indexOf('</header>',html.indexOf('class="entry-heading"')));
+    assert.match(heading,/<h1 class="entry-title/,file);assert.match(heading,/<time datetime="[^"]+">[A-Z][a-z]{2} \d{1,2}, \d{4}<\/time>/,file);
+    const plain=s=>s.replace(/<[^>]+>/g,'').replace(/&nbsp;|\u00a0/g,' ').replace(/&#39;|&#x27;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+    const body=html.slice(html.indexOf('>',html.indexOf('class="e-content"'))+1).trim(),first=body.replace(/<a\b[^>]*heading[^>]*>[\s\S]*?<\/a>|<a\b[^>]*>(?:<[^>]+>)?\s*#[\s\S]*?<\/a>/g,'').match(/^<(p|h[1-6])\b[^>]*>([\s\S]*?)<\/\1>/);
+    if(/class="e-content"[^>]*data-first-line-in-card/.test(html)){lifted++;assert.equal(plain(heading.match(/class="entry-subtitle"[^>]*>([\s\S]*?)<\/p>/)[1]),plain(first[2]),file+' hides only the line the card shows');assert.ok(!/<a\b/.test(first[2]),file)}
+    else assert.ok(!/^a book review of/i.test(plain(first?.[2]||'')),file+' has its review line in the card');
+  }
+  assert.ok(cards>80&&lifted>55,`${cards} cards, ${lifted} subtitles`);
+});
+test('every special crop names a real post',()=>{for(const slug of Object.keys(TITLE_CARD_CROPS))assert.ok(readFileSync(`dist/posts/${slug}.html`,'utf8').includes('entry-painting'),slug)});

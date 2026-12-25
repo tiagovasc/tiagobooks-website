@@ -7,7 +7,9 @@ description: "PhD candidate working on psychedelic experience, philosophy of rel
 
 Hi!
 
-I’m a PhD candidate at the Global Centre for Advanced Studies (GCAS), co-supervised by John Vervaeke and Peter Sjöstedt-Hughes. My research focuses on psychedelic experience and its long-term integration, drawing on philosophy of religion, Heideggerian phenomenology, neuroscience, and 4E cognitive science. My wider interests also include philosophy of technology and mystical experience. I examine how religious traditions contribute to personal transformation, arguing that orientation toward a transcendent ideal of the Good is essential to lasting flourishing.
+I’m a philosophy PhD candidate at the Global Centre for Advanced Studies (GCAS).
+
+My supervisors are John Vervaeke and Peter Sjöstedt-Hughes, and my research focuses on psychedelic experience and its long-term integration, drawing on philosophy of religion, Heideggerian phenomenology, neuroscience, and 4E cognitive science. My wider interests also include philosophy of technology and mystical experience. I examine how religious traditions contribute to personal transformation, arguing that orientation toward a transcendent ideal of the Good is essential to lasting flourishing.
 
 I hold an MSc in Applied Neuroscience from King’s College London’s Institute of Psychiatry, Psychology & Neuroscience, where I researched psychedelic therapy for depression, following undergraduate studies in philosophy and psychology.
 

@@ -38,6 +38,17 @@ export function postSummary(post) {
   return paragraph.slice(0, 158).replace(/\s+\S*$/, '').replace(/[,;:\u2013\u2014-]+$/, '') + '\u2026';
 }
 
+// Apostrophes as the article's own text prints them.
+const curly = text => text.replace(/(?<=\p{L})'(?=\p{L})/gu, '’');
+// The first line of a post, when it is only a subtitle: the title card shows it in place of the text.
+// A line with a link stays in the text.
+export function openingSubtitle(post) {
+  const first = (post.body || '').trim().split(/\r?\n\s*\r?\n/)[0] || '';
+  if (post.data.protected || post.data.subtitle || /\]\(|<a\b/i.test(first) || /^##?\s/.test(first)) return '';
+  const line = plainText(first.replace(/^#+\s+/, ''));
+  return /^a book review of /i.test(line) && line.length <= 250 ? curly(line) : curly(postSubtitle(post));
+}
+
 // Imported subtitles live in the opening heading or emphasized line. Never mine
 // later section headings, provenance notes or podcast abstracts for a subtitle.
 export function postSubtitle(post) {

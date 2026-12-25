@@ -9,8 +9,8 @@ const blocks = body.trim().split(/\r?\n\s*\r?\n/);
 // A short first line ("Hi!") is the greeting, set large.
 const greeting = blocks[0] && blocks[0].length <= 40 && !/^[#>*\-!]/.test(blocks[0]) ? blocks.shift()! : '';
 // The first sentence stands beside the portrait. One holding links or emphasis stays in the text.
-const [, first = '', more = ''] = (blocks[0] ?? '').match(/^([^[\]_*<>]+?[a-z)][.!?])\s+(?=[A-Z])([\s\S]*)$/) ?? [];
-if (first) blocks[0] = more;
+const [, first = '', more = ''] = (blocks[0] ?? '').match(/^([^[\]_*<>]+?[a-z)][.!?])(?:\s+(?=[A-Z])([\s\S]*))?$/) ?? [];
+if (first) { if (more) blocks[0] = more; else blocks.shift(); }
 const lead = first ? await markdownToHtml(first) : '';
 const rest = await markdownToHtml(blocks.join('\n\n'));
 ---

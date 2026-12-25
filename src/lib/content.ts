@@ -40,6 +40,8 @@ export async function getTagMap(): Promise<Map<string, { label: string; posts: P
 const fmt = (opts: Intl.DateTimeFormatOptions, d: Date) =>
   new Intl.DateTimeFormat('en-US', { timeZone: site.timezone, ...opts }).format(d);
 
+/** "Oct 9, 2026" as shown on a title card. */
+export const cardDate = (d: Date) => fmt({ month: 'short', day: 'numeric', year: 'numeric' }, d);
 /** "Oct 9" as shown in the post list. */
 export const shortDate = (d: Date) => fmt({ month: 'short', day: 'numeric' }, d);
 /** "May 23, 2026" as shown on a post. */

@@ -52,7 +52,7 @@ test('the Miller correction changes one author and nothing else, once',async()=>
 test('the About page shows the portrait, both supervisors and every authored paragraph once',()=>{
   const html=read('dist/pages/about.html'),body=read('src/content/pages/about.md');
   assert.equal((html.match(/class="about-portrait"/g)||[]).length,1);assert.ok(existsSync(new URL('../dist/uploads/tiago-faleiro-portrait.webp',import.meta.url)));
-  assert.match(html,/co-supervised by John Vervaeke and Peter Sjöstedt-Hughes\./);assert.equal((html.match(/<h1/g)||[]).length,1);
+  assert.match(html,/My supervisors are John Vervaeke and Peter Sjöstedt-Hughes, and my research/);assert.equal((html.match(/<h1/g)||[]).length,1);
   const text=html.slice(html.indexOf('class="about-intro"')).replace(/<script[\s\S]*?<\/script>/g,'').replace(/<\/?(em|strong|a)\b[^>]*>/g,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
   for(const paragraph of body.split('---').slice(2).join('---').trim().split(/\r?\n\s*\r?\n/)){
     const words=paragraph.replace(/[_*]/g,'').slice(0,40).trim();assert.equal(text.split(words).length,2,words);
