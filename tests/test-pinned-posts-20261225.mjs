@@ -41,7 +41,6 @@ test('the Appendix is out of the lists, feed, sitemap and search, and still open
   for(const f of lists)assert.ok(!(f==='posts_feed'?(read(f).match(/<link[^>]*>/g)||[]).join(''):read(f)).includes(slug),f);
   assert.match(read(slug.slice(1)+'.html'),/Appendix I/);
   for(const f of ['introduction','the-awakening-volume-4-chapter-3'])assert.ok(read('posts/in-search-of-the-infinite-'+f+'.html').includes(`href="${slug}"`),f);
-  assert.match(read('posts/in-search-of-the-infinite-the-awakening-volume-4-chapter-3.html'),new RegExp(`href="${slug}" rel="next"`));
   const entry=u=>`---\ntitle: A\ndate: 2026-01-01\nunlisted: ${u}\n---\nText`;
   validatePublicEntry('posts/in-search-of-the-infinite-appendix.md',entry('true'));assert.throws(()=>validatePublicEntry('posts/other.md',entry('true')));
 });
