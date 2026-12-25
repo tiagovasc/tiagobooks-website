@@ -1,4 +1,5 @@
 ---
+pinned: true
 title: What Heidegger Can Teach Us About OpenAI Breaking Into Hugging Face
 date: 2026-07-28 02:19:00-05:00
 tags:

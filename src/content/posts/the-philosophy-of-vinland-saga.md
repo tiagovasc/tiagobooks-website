@@ -1,4 +1,5 @@
 ---
+pinned: true
 title: The Philosophy of Vinland Saga
 date: 2024-12-09 11:09:00-06:00
 tags:

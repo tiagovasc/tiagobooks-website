@@ -1,4 +1,5 @@
 ---
+pinned: true
 title: My Seven-Year LSD Writing Project
 date: 2025-04-05 14:08:00-05:00
 tags:

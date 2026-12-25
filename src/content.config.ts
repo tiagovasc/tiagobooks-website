@@ -54,7 +54,7 @@ export const collections = {
     loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/posts' }),
     schema: z.object({ ...shared, date: z.coerce.date(),
       externalUrl: z.string().refine(v=>!v||isExternalArticleUrl(v), 'Use a complete HTTPS article URL').optional(),
-      // Pinned posts stay at the top of the Blog, newest first; the first of them takes the large card.
+      // Pinned posts are listed under the Blog's "Pinned" tab, newest first. The main list stays in date order.
       pinned: z.boolean().default(false),
       readingMinutes: z.number().int().positive().optional(),
     }),

@@ -1,4 +1,5 @@
 ---
+pinned: true
 title: The Philosophy & Symbolism of The Wild Robot
 date: 2025-02-27 11:02:00-06:00
 tags:

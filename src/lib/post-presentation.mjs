@@ -7,8 +7,8 @@ export const isBlogPostVisible = (post, showPodcastPosts = BLOG_VISIBILITY.showP
   showPodcastPosts || !(post.data.tags || []).some(tag => tag.toLowerCase() === 'podcast');
 export const blogMenuSections = (showPodcastPosts = BLOG_VISIBILITY.showPodcastPosts) =>
   BLOG_SECTIONS.filter(tag => showPodcastPosts || tag !== 'Podcast');
-// Pinned posts first; the rest keep their order.
-export const pinnedFirst = posts => [...posts.filter(p => p.data.pinned), ...posts.filter(p => !p.data.pinned)];
+// The posts under the Blog's "Pinned" tab. The main list stays in date order.
+export const pinnedPosts = posts => posts.filter(p => p.data.pinned);
 export const visibleTags = tags => BLOG_SECTIONS.filter(tag => tags.includes(tag));
 export const displayTitle = title => title.trim().replace(/^Podcast:\s*/i, '').replace(/^In Search of the Infinite\s+-\s+/, 'In Search of the Infinite: ');
 

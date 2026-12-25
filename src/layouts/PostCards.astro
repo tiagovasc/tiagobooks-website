@@ -3,11 +3,10 @@
 // choose between them with "blogLayout" in src/data/site.json ("cards" or "list").
 import { shortDate, yearOf, tagSlug, monthOf, type Post } from '../lib/content';
 import { parseFragment } from 'parse5';
-import { displayTitle, pinnedFirst, postSubtitle, visibleTags } from '../lib/post-presentation.mjs';
+import { displayTitle, postSubtitle, visibleTags } from '../lib/post-presentation.mjs';
 import { postHref } from '../lib/linked-post.mjs';
 interface Props { posts: Post[] }
 const { posts } = Astro.props;
-const ordered:Post[] = pinnedFirst(posts);
 const decodeEntities=(value:string)=>{
   const text=(node:any):string=>node.nodeName==='#text'?node.value:(node.childNodes||[]).map(text).join('');
   return text(parseFragment(value));
@@ -30,7 +29,7 @@ function details(p:Post){
 }
 ---
 <ul class="post-cards h-feed">
-  {ordered.map((p,shown) => { const d=details(p); const month=monthOf(p.data.date); const first=shown===0; const early=shown<3; return (
+  {posts.map((p,shown) => { const d=details(p); const month=monthOf(p.data.date); const first=shown===0; const early=shown<3; return (
         <li class:list={['h-entry post-card',{'post-lead':first&&!!p.data.image}]} data-blog-entry data-entry={p.id} data-pinned={p.data.pinned ? '' : undefined} data-year={Number(month.slice(0,4))} data-month={month} data-tags={JSON.stringify(p.data.tags.map(tagSlug))}>
           <div class="pc-visual"><a class:list={['pc-thumb', {'pc-artwork': !!p.data.image}]} href={postHref(p)} target={p.data.externalUrl ? '_blank' : undefined} rel={p.data.externalUrl ? 'noopener noreferrer' : undefined} tabindex="-1" aria-hidden="true" data-tone={[...p.id].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7)%5}>
             {p.data.image && <img src={p.data.thumbnail || p.data.artwork?.thumbnail || p.data.image} alt="" width="480" height="300" srcset={first&&(p.data.thumbnail||p.data.artwork?.thumbnail) ? `${p.data.thumbnail || p.data.artwork?.thumbnail} 480w, ${p.data.image} 1600w` : undefined} sizes={first ? "(min-width:761px) 1000px, 100vw" : undefined} loading={early?"eager":"lazy"} fetchpriority={early?"high":undefined} decoding="async" style={`--thumbnail-position:${p.data.thumbnailCrop?.x ?? 50}% ${p.data.thumbnailCrop?.y ?? 50}%;--thumbnail-zoom:${p.data.thumbnailCrop?.zoom ?? 1}`} />}
@@ -39,7 +38,6 @@ function details(p:Post){
             <h2 class="pc-title"><a class="p-name u-url" href={postHref(p)} target={p.data.externalUrl ? '_blank' : undefined} rel={p.data.externalUrl ? 'noopener noreferrer' : undefined}>{d.heading}</a></h2>
             {d.sub && <p class="pc-sub p-summary">{d.sub}</p>}
             <div class="pc-meta">
-              {p.data.pinned && <span class="pc-pinned"><svg class="pin-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-.8 6.2 3.3 3.3V15h-11v-2.5l3.3-3.3zM12 15v6"/></svg>Pinned</span>}
               {visibleTags(p.data.tags).map(t=><a class="pc-tag" href={`/blog?tag=${encodeURIComponent(tagSlug(t))}`}>{t}</a>)}
               <span class="pc-reading"><time class="pc-date dt-published" datetime={p.data.date.toISOString()}>{d.date}</time><span class="pc-meta-separator" aria-hidden="true">·</span><span class="pc-time">{d.minutes} min read</span></span>
             </div>

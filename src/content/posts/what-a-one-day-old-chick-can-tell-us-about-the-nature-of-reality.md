@@ -1,4 +1,5 @@
 ---
+pinned: true
 title: What a One-Day-Old Chick Can Tell Us About the Nature of Reality
 date: 2026-03-22 16:29:00-05:00
 tags:

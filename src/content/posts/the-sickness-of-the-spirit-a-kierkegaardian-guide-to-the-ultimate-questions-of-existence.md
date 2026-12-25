@@ -1,4 +1,5 @@
 ---
+pinned: true
 title: 'The Sickness of the Spirit: A Kierkegaardian Guide to the Ultimate Questions
   of Existence'
 date: 2025-06-21 14:24:00-05:00

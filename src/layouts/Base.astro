@@ -5,8 +5,8 @@ import '../../public/unified.css';
 import site from '../lib/site-config.mjs';
 import { renderSiteHeader, renderSiteFooter } from '../lib/site-shell.mjs';
 import { layoutGuardMarkup } from '../lib/layout-ready.mjs';
-import { getTagMap } from '../lib/content';
-import { blogMenuSections, isBlogPostVisible } from '../lib/post-presentation.mjs';
+import { getTagMap, getListedPosts } from '../lib/content';
+import { blogMenuSections, isBlogPostVisible, pinnedPosts } from '../lib/post-presentation.mjs';
 import { normalizeSiteLink, absoluteSiteLink } from '../lib/link-policy.mjs';
 
 interface Props {
@@ -24,12 +24,14 @@ interface Props {
   navPath?: string;
   /** Hold the first frame until the opening painting is in the page, so it can grow out of the list. */
   opensWithPainting?: boolean;
+  /** A post shows the way back to the Blog where the Blog shows its tabs. */
+  backToBlog?: boolean;
   /** The painting behind a section's title (src/lib/section-art.mjs). */
   sectionArt?: { src: string; y: number; shift: number; light: number; zoom: number };
 }
 const {
   title, description = site.description, path = Astro.url.pathname, image,
-  noindex = false, type = 'website', published, updated, jsonLd, pagefindBody = false, navPath = path, opensWithPainting = false, sectionArt,
+  noindex = false, type = 'website', published, updated, jsonLd, pagefindBody = false, navPath = path, opensWithPainting = false, backToBlog = false, sectionArt,
 } = Astro.props;
 
 const canonical = new URL(path === '/' ? '/' : path, site.url).toString();
@@ -38,7 +40,8 @@ const pageTitle = title && path !== '/' ? `${title} · ${site.title}` : site.tit
 // Every page has a link preview: its own picture, or the site's share card.
 const imageUrl = absoluteSiteLink(image || '/uploads/share-card.png');
 const isBlog = navPath === '/' || navPath === '/blog' || navPath.startsWith('/posts') || navPath.startsWith('/tag/');
-const tagMap = isBlog ? await getTagMap() : new Map();
+const tagMap = isBlog && !backToBlog ? await getTagMap() : new Map();
+const pinned = isBlog && !backToBlog ? pinnedPosts(await getListedPosts()).filter(post=>isBlogPostVisible(post)) : [];
 const tagChoices = blogMenuSections().map(label=>{
   const key=label.replace(/\s+/g,'-'),tag=tagMap.get(key);
   return [key,tag ? {...tag,posts:tag.posts.filter(post=>isBlogPostVisible(post))} : undefined] as const;
@@ -92,9 +95,13 @@ const activeTag = path.startsWith('/tag/') ? decodeURIComponent(path.slice(5)) :
     {sectionArt && <div class="section-art" aria-hidden="true"><img src={sectionArt.src} alt="" fetchpriority="high" style={`--art-y:${sectionArt.y}%;--art-shift:${sectionArt.shift}%;--art-light:${sectionArt.light};--phone-y:${sectionArt.phone.y}%;--phone-zoom:${sectionArt.phone.zoom};--phone-from:${sectionArt.phone.from}%`} /></div>}
     <a class="skip-link" href="#main">Skip to content</a>
     <Fragment set:html={renderSiteHeader(site,navPath)} />
-    {isBlog && <aside class="section-tools" id="sectionTools" aria-label="Blog tools">
+    {backToBlog && <nav class="section-tools" id="sectionTools" aria-label="Back to the blog">
+      <a class="back-to-blog" href="/blog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to blog</a>
+    </nav>}
+    {isBlog && !backToBlog && <aside class="section-tools" id="sectionTools" aria-label="Blog tools">
       <nav class="tag-chips" aria-label="Filter blog by tag">
         <a href="/blog" data-blog-tag="" aria-current={!activeTag && (path === '/' || path === '/blog') ? 'true' : undefined}>All posts</a>
+        {pinned.length > 0 && <a href="/blog?tag=Pinned" data-blog-tag="Pinned">Pinned<span>{pinned.length}</span></a>}
         {tagChoices.map(([key,tag])=><a href={`/blog?tag=${encodeURIComponent(key)}`} data-blog-tag={key} aria-current={activeTag===key?'true':undefined}>{tag.label}<span>{tag.posts.length}</span></a>)}
       </nav>
     </aside>}

@@ -1,4 +1,5 @@
 ---
+pinned: true
 title: 'Mercy, Judgment, and the Refusal of Form: What the Criticism of Bryan Johnson
   Reveals About Psychedelic Culture'
 date: 2026-05-19 03:49:00-05:00

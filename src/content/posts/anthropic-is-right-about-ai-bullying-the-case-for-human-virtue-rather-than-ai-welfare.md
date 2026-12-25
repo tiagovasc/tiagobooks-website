@@ -1,4 +1,5 @@
 ---
+pinned: true
 title: 'Anthropic Is Right About AI Bullying: The Case For Human Virtue Rather Than
   AI Welfare'
 date: 2026-10-09 08:45:00-05:00

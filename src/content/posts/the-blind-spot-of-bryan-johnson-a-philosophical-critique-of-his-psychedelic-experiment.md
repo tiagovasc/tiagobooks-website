@@ -1,4 +1,5 @@
 ---
+pinned: true
 title: 'The Blind Spot of Bryan Johnson: A Philosophical Critique of his Psychedelic
   Experiment'
 date: 2026-04-09 14:48:00-05:00

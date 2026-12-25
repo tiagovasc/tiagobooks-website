@@ -229,3 +229,10 @@ if(matchMedia('(hover:hover) and (min-width:761px)').matches)document.querySelec
   const card=e.target.closest('.post-card:not(.post-lead)'),img=card?.querySelector('.pc-thumb img');
   if(img&&!card.style.getPropertyValue('--card-art'))card.style.setProperty('--card-art',`url(${JSON.stringify(img.currentSrc||img.src)})`);
 },{passive:true});
+// "Back to blog" returns to the list as the reader left it: same tab, same place. Without that history it is an ordinary link.
+document.querySelector('.back-to-blog')?.addEventListener('click',e=>{
+  if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const nav=window.navigation,entries=nav?.entries?.()||[],path=url=>new URL(url).pathname;let i=nav?.currentEntry?.index??-1;
+  while(i>=0&&path(entries[i].url)===location.pathname)i--;
+  if(i>=0&&['/','/blog'].includes(path(entries[i].url))){e.preventDefault();nav.traverseTo(entries[i].key)}
+});

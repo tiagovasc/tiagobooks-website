@@ -1,4 +1,5 @@
 ---
+pinned: true
 title: 'How the Bound Man Moves: A Reflection on Plato, Stories, Agency, and the Paradox
   of Self-Liberation'
 date: 2025-08-19 10:48:00-05:00

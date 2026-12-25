@@ -103,6 +103,7 @@ const credit = art && paintingCredit(art);
   pagefindBody={!noindex}
   navPath={isEpisode ? PODCAST_PAGE : undefined}
   opensWithPainting={!!lead}
+  backToBlog={kind === 'post' && !isEpisode}
   sectionArt={kind === 'page' && !d.protected ? SECTION_ART[entry.id as keyof typeof SECTION_ART] : undefined}
 >
   <article class="h-entry" data-entry-kind={kind} data-about={entry.id==='about' ? '' : undefined} data-pagefind-filter={noindex ? undefined : `section:${searchSection}`}>

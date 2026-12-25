@@ -1,4 +1,5 @@
 ---
+pinned: true
 title: Why We Need Iris Murdoch Now
 date: 2026-11-04T22:01:30Z
 tags:
