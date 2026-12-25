@@ -77,6 +77,8 @@ export function mergeLibrarySave(previous,incoming){
     for(const field of ['tbr_ids','tbr_sources','applied_corrections'])if(old[field])next[field]=unique([...old[field],...(b[field]||[])]);
     if(old.discovery_records)next.discovery_records=unionRecords(old.discovery_records,b.discovery_records);
     if(old.book_identity_version)next.book_identity_version=old.book_identity_version;
+    // Audited shelves are set by their own procedure; a page that never loaded them must not erase them.
+    for(const field of ['audited_category_id','audit_status','category_scores'])if(old[field]!==undefined)next[field]=old[field];
     return next;
   });
   // Removing a book from Library removes that membership only. Its TBR identity
@@ -86,7 +88,7 @@ export function mergeLibrarySave(previous,incoming){
 
 export function projectTbrCatalogue(catalogue,books){
   const byId=new Map(books.map(b=>[String(b.id),b]));
-  const fields=['title','author','additional_authors','subtitle','cover','description','publisher','publication_year','owned','read_status','rating','favorite'];
+  const fields=['title','author','additional_authors','subtitle','cover','description','publisher','publication_year','owned','read_status','rating','favorite','audited_category_id'];
   return {...catalogue,books:catalogue.books.map(m=>{
     const book=byId.get(m.book_id);if(!book?.book_identity_version)return {...m,canonical_ready:false};
     const out={...m,canonical_ready:!!book.book_identity_version};

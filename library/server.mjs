@@ -15,6 +15,7 @@ import {applyMissingCovers} from './missing-cover-recovery.mjs';
 import {applyBookIdentification} from './book-identification-recovery.mjs';
 import {applyPhysicalLibraryCorrections,withdrawPhysicalAdditions} from './physical-library-corrections.mjs';
 import {applyOperations,validateOperations,stampLegacyChanges,SYNC_PROTOCOL} from './sync-operations.mjs';
+import {publicCategories} from './book-categories.mjs';
 import {readFile,stat} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -121,7 +122,7 @@ export function plausibleSave(previousCount,nextCount){
 
 // Visitors get the library without descriptions (fetched one book at a time when a book is opened) and without
 // merge bookkeeping that no screen shows. The signed-in editor always loads the complete records it saves back.
-const PUBLIC_OMIT=['notes','notes_url','_sync_versions','description','merged_records','merge_conflicts','acquisition_events','discovery_records','book_identity_version','series_original_record'];
+const PUBLIC_OMIT=['notes','notes_url','_sync_versions','description','merged_records','merge_conflicts','acquisition_events','discovery_records','book_identity_version','series_original_record','audit_status','category_scores'];
 const described=b=>typeof b?.description==='string'&&b.description.trim()!=='';
 export function publicBooks(books){return books.map(b=>{
   const o={};for(const k of Object.keys(b))if(!PUBLIC_OMIT.includes(k))o[k]=b[k];
@@ -205,12 +206,12 @@ async function librarySnapshot(){
     descriptionsVariant:await compressed(Buffer.from(JSON.stringify(Object.fromEntries(descriptions))),6)};
   return snapshot;
 }
-export function resetCaches(){page=null;snapshot=null;previewVariant=null;attempts.clear();allFailures.count=0;}
+export function resetCaches(){page=null;snapshot=null;previewVariant=null;categoriesVariant=null;attempts.clear();allFailures.count=0;}
 
 const STATIC_TYPES={'.svg':'image/svg+xml','.ico':'image/x-icon','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg'};
 const TBR_FILES={'library-sync.js':'text/javascript; charset=utf-8','tbr.js':'text/javascript; charset=utf-8','tbr.css':'text/css; charset=utf-8','tbr-bookshops.json':'application/json; charset=utf-8','tbr-catalogue.json':'application/json; charset=utf-8'};
 const tbrVariants=new Map();
-let previewVariant=null;
+let previewVariant=null,categoriesVariant=null;
 const ROOT_FILES=['favicon.svg','favicon.ico','apple-touch-icon.png'];
 const COVER=/^covers\/(?:web\/)?[a-zA-Z0-9_.-]+\.(jpg|png|webp|jpeg)$/;
 
@@ -319,6 +320,12 @@ export const server=http.createServer(async(req,res)=>{
       const snap=await librarySnapshot();if(!snap)return send(res,503,{error:'Library is not initialized'});
       if(!authenticated(req)||url.searchParams.get('view')==='public')return sendVariant(req,res,snap.publicVariant,{type:'application/json',etag:`"r${snap.revision}-month-public"`,cache:'private, no-cache',extra:{'X-Library-Revision':String(snap.revision),Vary:'Accept-Encoding, Cookie'}});
       return sendVariant(req,res,snap.variant,{type:'application/json',etag:`"r${snap.revision}"`,cache:'private, no-store',extra:{'X-Library-Revision':String(snap.revision),Vary:'Accept-Encoding, Cookie'}});
+    }
+    if(url.pathname==='/book-categories.json'&&req.method==='GET'){
+      const snap=await librarySnapshot();if(!snap)return send(res,503,{error:'Library is not initialized'});
+      const taxonomy=JSON.parse(await readFile(path.join(root,'book-categories.json'),'utf8')),etag=`"r${snap.revision}-${taxonomy.version}"`;
+      if(categoriesVariant?.etag!==etag)categoriesVariant={etag,variant:await compressed(Buffer.from(JSON.stringify(publicCategories(taxonomy,snap.allBooks))),6)};
+      return sendVariant(req,res,categoriesVariant.variant,{type:'application/json',etag,cache:'no-cache',extra:{'X-Library-Revision':String(snap.revision)}});
     }
     if(url.pathname==='/book-descriptions.json'&&req.method==='GET'){
       const snap=await librarySnapshot();if(!snap)return send(res,503,{error:'Library is not initialized'});
