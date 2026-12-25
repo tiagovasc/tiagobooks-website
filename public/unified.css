@@ -951,12 +951,13 @@ body:is([data-tab=reading],[data-tab=next]) .gh>:not(.sr){visibility:hidden}
 /* ===== Light and movement, 24 December 2026 ===== */
 /* The painting's own colours fall softly on the page around it. The small copy is blurred, so it costs almost nothing. */
 .entry-head{isolation:isolate}
-.entry-painting::before{content:"";position:absolute;z-index:-1;inset:34% -9% -8%;background:var(--art-thumb) center/cover;filter:blur(70px) saturate(1.9) brightness(1.5);opacity:var(--art-glow,.6);pointer-events:none}
+/* Blurred when the site is built (src/lib/painting-light.mjs), so it can travel with the card. The outset draws past the box without making the page scroll sideways. */
+.entry-painting::before{content:"";position:absolute;z-index:-1;inset:34% -9% -8%;border:0 solid;border-image:var(--light-wide) 0 fill/0/175px stretch;filter:saturate(1.9) brightness(1.5);opacity:var(--art-glow,.6);pointer-events:none}
 :root[data-theme=dark] .entry-head:has(.entry-painting) figcaption{color:#C7C7CC}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .entry-head:has(.entry-painting) figcaption{color:#C7C7CC}}
-:root[data-theme=light] .entry-painting::before{filter:blur(70px) saturate(1.6) brightness(2.1);opacity:.32}
-@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .entry-painting::before{filter:blur(70px) saturate(1.6) brightness(2.1);opacity:.32}}
-@media(max-width:760px){.entry-painting::before,:root[data-theme=light] .entry-painting::before,:root:not([data-theme=dark]) .entry-painting::before{inset:3% 0 -7%;filter:blur(40px) saturate(1.7) brightness(1.4)}}
+:root[data-theme=light] .entry-painting::before{filter:saturate(1.6) brightness(2.1);opacity:.32}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .entry-painting::before{filter:saturate(1.6) brightness(2.1);opacity:.32}}
+@media(max-width:760px){.entry-painting::before,:root[data-theme=light] .entry-painting::before,:root:not([data-theme=dark]) .entry-painting::before{inset:3% 0 -7%;border-image:var(--light-phone) 0 fill/0/100px stretch;filter:saturate(1.7) brightness(1.4)}}
 /* Until the full painting arrives, its small copy holds the place. */
 .entry-painting>div{background:var(--surface) var(--art-thumb) var(--art-position,center)/cover}
 
@@ -965,21 +966,34 @@ body:is([data-tab=reading],[data-tab=next]) .gh>:not(.sr){visibility:hidden}
 @media(hover:hover){.post-card:not(.post-lead):hover .pc-thumb img{transform:scale(calc(var(--thumbnail-zoom,1)*1.06));filter:brightness(1.08)}}
 /* The opening painting has a fixed place, so it need not wait for the page to be measured. */
 html.layout-pending .entry-painting{visibility:visible}
-::view-transition-group(post-painting){animation-name:revert;animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1);animation-fill-mode:both;overflow:clip;border-radius:8px}
-::view-transition-old(post-painting),::view-transition-new(post-painting){animation-name:revert;animation-duration:.5s;animation-fill-mode:both;opacity:revert;mix-blend-mode:revert;height:100%;width:100%;object-fit:cover}
-/* Meanwhile the page fades in, and the title arrives over the painting instead of appearing once it lands. The soft light around it is drawn afterwards, so nothing heavy is painted mid-flight. */
+::view-transition-group(post-painting){animation-name:revert;animation-duration:.52s;animation-timing-function:cubic-bezier(.32,.5,.1,1);animation-fill-mode:both;overflow:clip;border-radius:8px}
+::view-transition-old(post-painting),::view-transition-new(post-painting){animation-name:revert;animation-duration:.52s;animation-fill-mode:both;opacity:revert;mix-blend-mode:revert;height:100%;width:100%;object-fit:cover}
+/* The frame, the title with its shading, and the light around the card travel with it (painting-move.js), so nothing appears on its own at the end. */
+:is(.painting-moves:not(.painting-back),.painting-leaves) .entry-painting::before{view-transition-name:post-glow}
+.painting-moves::view-transition-group(post-glow){z-index:1}
+.painting-moves::view-transition-group(post-box){z-index:2;overflow:clip;border-radius:8px}
+.painting-moves::view-transition-group(post-painting){z-index:3}
+.painting-moves::view-transition-group(post-title){z-index:4}
+.painting-moves::view-transition-old(post-box),.painting-moves::view-transition-new(post-box),.painting-moves::view-transition-old(post-title),.painting-moves::view-transition-new(post-title),.painting-moves::view-transition-old(post-glow),.painting-moves::view-transition-new(post-glow){width:100%;height:100%;object-fit:fill;opacity:1}
+.painting-moves::view-transition-new(post-title){animation:arrive .3s .07s ease-out both}
+.painting-moves::view-transition-new(post-glow){animation:arrive .45s ease-out both}
+.painting-moves::view-transition-old(post-title){animation:arrive .14s ease reverse both}
+.painting-moves::view-transition-old(post-glow){animation:arrive .3s ease reverse both}
+/* The list leaves before the essay's words arrive, and the other way round on return: two texts are never read through each other. */
 .painting-moves::view-transition-old(root){opacity:1}
-.painting-moves::view-transition-new(root){animation:arrive .26s ease both}
-.painting-moves::view-transition-new(post-title){animation:arrive .3s .15s ease both}
-.painting-moves::view-transition-old(post-title){opacity:1;animation:arrive .12s ease reverse both}
+.painting-moves::view-transition-new(root){animation:arrive .2s ease both}
+.painting-moves:not(.painting-back) :is(.e-content,.entry-painting figcaption){animation:arrive .28s .16s ease-out both}
+.painting-moves::view-transition-old(post-text){opacity:1;animation:arrive .12s ease reverse both}
+.painting-back::view-transition-new(root){animation:arrive .26s .08s ease both}
 .painting-moves:not(.painting-whole)::view-transition-old(post-painting),.painting-moves:not(.painting-whole)::view-transition-new(post-painting){animation-duration:.22s}
 /* A painting shown whole starts from the same crop as its thumbnail and opens out: one picture, never two. */
-.painting-whole::view-transition-new(post-painting){animation:none;opacity:1;object-position:var(--move-from,center)}
+.painting-whole::view-transition-new(post-painting){animation:leave-crop .52s cubic-bezier(.32,.5,.1,1) both;opacity:1;object-position:var(--move-from,center);transform-origin:var(--move-from,center)}
 .painting-whole::view-transition-old(post-painting){animation:none;opacity:0}
-.painting-whole.painting-back::view-transition-old(post-painting){opacity:1;object-position:var(--move-from,center)}
-.painting-whole.painting-back::view-transition-new(post-painting){opacity:0}
-.painting-moves .entry-painting::before{display:none}
-.painting-moved .entry-painting::before{animation:arrive .5s ease backwards}
+.painting-whole.painting-back::view-transition-old(post-painting){animation:enter-crop .52s cubic-bezier(.32,.5,.1,1) both;opacity:1;object-position:var(--move-from,center);transform-origin:var(--move-from,center)}
+.painting-whole.painting-back::view-transition-new(post-painting){animation:none;opacity:0}
+@keyframes leave-crop{from{transform:scale(var(--move-zoom,1))}}
+@keyframes enter-crop{to{transform:scale(var(--move-zoom,1))}}
+.painting-leaves .entry-painting figcaption{visibility:hidden}
 @keyframes arrive{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.pc-thumb img{transition:none}@view-transition{navigation:none}}
 

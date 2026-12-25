@@ -59,7 +59,23 @@ test('a painting opens smoothly: its title comes with it, a whole one moves alon
   assert.match(js,/\[large\.title, TITLE\]/,'the title is not hidden behind the moving painting');
   assert.match(js,/whole \? card\.querySelector\('img'\) : card/,'a tall painting is not stretched over its card');
   assert.match(css,/\.painting-whole::view-transition-old\(post-painting\)\{animation:none;opacity:0\}/,'one picture, never two');
-  assert.match(css,/\.painting-moves \.entry-painting::before\{display:none\}/,'the blurred light waits');
+  // The frame, the title's shading and the light travel with the card instead of appearing on it (Tiago, 25 December 2026).
+  assert.match(js,/for \(const part of \['post-box', TITLE, 'post-glow'\]\)/,'every part keeps its place on the card');
+  assert.doesNotMatch(css,/\.painting-moves \.entry-painting::before\{display:none\}|painting-moved/,'the light does not arrive afterwards');
+  assert.match(css,/:is\(\.painting-moves:not\(\.painting-back\),\.painting-leaves\) \.entry-painting::before\{view-transition-name:post-glow\}/,'going back to related posts, that page keeps its own light out of the way');
+  const layer=part=>Number(css.match(new RegExp(`view-transition-group\\(${part}\\)\\{z-index:(\\d)`))?.[1]);
+  assert.deepEqual(['post-glow','post-box','post-painting','post-title'].map(layer),[1,2,3,4],'light, frame, painting, title: from back to front');
+  assert.match(css,/\.painting-moves:not\(\.painting-back\) :is\(\.e-content,\.entry-painting figcaption\)\{animation:arrive \.28s \.16s/,'the text waits for the list to leave');
   assert.match(js,/pointerdown', fetchAhead/);assert.match(shell,/selector_matches:'\.post-card a/);
   assert.match(readFileSync('dist/posts/confessions-by-augustine-a-life-changing-book.html','utf8'),/id="opening-painting"[\s\S]{0,900}?decoding="async"/);
+});
+test('the light around a card is a small ready-made picture, never a live blur',()=>{
+  const rules=[...css.matchAll(/\.entry-painting::before\{([^}]*)\}/g)].map(m=>m[1]);assert.ok(rules.length>=4);
+  for(const rule of rules)assert.doesNotMatch(rule,/blur\(/);
+  let cards=0;
+  for(const file of readdirSync(dir).filter(f=>f.endsWith('.html'))){
+    const html=readFileSync(new URL(file,dir),'utf8');if(!html.includes('class="entry-painting"'))continue;cards++;
+    for(const size of ['wide','phone']){const light=html.match(new RegExp(`--light-${size}:url\\((data:image/webp;base64,[^)]+)\\)`))?.[1];assert.ok(light&&light.length<6000,`${file} ${size} ${light?.length}`)}
+  }
+  assert.ok(cards>80);
 });

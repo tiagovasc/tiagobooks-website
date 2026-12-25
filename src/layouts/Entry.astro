@@ -10,7 +10,7 @@ import { displayTitle, visibleTags, readingMinutes, postSummary, openingSubtitle
 import site from '../lib/site-config.mjs';
 import { SECTION_ART } from '../lib/section-art.mjs';
 import { TITLE_CARD_CROPS } from '../lib/title-card-crops.mjs';
-import { paintingGlow } from '../lib/painting-light.mjs';
+import { paintingGlow, softLight, LIGHTS } from '../lib/painting-light.mjs';
 
 interface Props { entry: any; kind: 'post' | 'page'; replaceBody?: boolean }
 const { entry, kind, replaceBody = false } = Astro.props;
@@ -65,7 +65,7 @@ const cardCrop = { ...thumbCrop, ...cardAdjust }, phoneCrop = { ...thumbCrop, ..
 const lead = art && d.image && !opensWithPicture ? {
   // Wide paintings fill the card. Tall and square ones, and files too small to fill it sharply, stand whole on their own colours.
   shape: art.width / art.height >= 1.2 && art.width >= 820 ? 'wide' : 'tall',
-  style: `--art-glow:${await paintingGlow(art.thumbnail ?? d.image)};--art-thumb:url(${JSON.stringify(art.thumbnail ?? d.image)});--art-ratio:${(art.width / art.height).toFixed(3)};--art-position:${cardCrop.x}% ${cardCrop.y}%;--art-phone:${phoneCrop.x}% ${phoneCrop.y}%${phoneCrop.lift ? `;--art-lift:${phoneCrop.lift}px` : ''}`,
+  style: `--art-glow:${await paintingGlow(art.thumbnail ?? d.image)};${(await Promise.all(Object.entries(LIGHTS).map(async ([name, size]) => { const light = await softLight(art.thumbnail ?? d.image, size); return light ? `--light-${name}:url(${light});` : ''; }))).join('')}--art-thumb:url(${JSON.stringify(art.thumbnail ?? d.image)});--art-ratio:${(art.width / art.height).toFixed(3)};--art-position:${cardCrop.x}% ${cardCrop.y}%;--art-phone:${phoneCrop.x}% ${phoneCrop.y}%${phoneCrop.lift ? `;--art-lift:${phoneCrop.lift}px` : ''}`,
   lifted: !!phoneCrop.lift,
 } : null;
 // The text's own first line ("A book review of ...") is the card's subtitle, so it is not shown twice.
