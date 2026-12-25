@@ -146,8 +146,8 @@ test('book chapters without hand-written chapter links get previous/next cards; 
   const other=await(await fetch(base+'/posts/a-700-page-argument-that-beauty-should-come-first')).text();assert.doesNotMatch(other,/class="chapter-nav"/);
 });
 
-test('the GitHub icon points to this website repository on every page',async()=>{
-  for(const route of ['/','/blog','/pages/about']){const html=await(await fetch(base+route)).text();assert.match(html,/href="https:\/\/github.com\/tiagovasc\/tiagobooks-website"/,route);assert.doesNotMatch(html,/tiagovasc\/book-library/,route)}
+test('no page links to the GitHub repositories',async()=>{
+  for(const route of ['/','/blog','/pages/about']){const html=await(await fetch(base+route)).text();assert.doesNotMatch(html,/github\.com\/tiagovasc/,route)}
 });
 
 test('header actions arrive complete and identical across pages before JavaScript, with separate owner caches',async()=>{

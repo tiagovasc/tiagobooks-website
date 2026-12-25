@@ -108,7 +108,7 @@ const credit = art && paintingCredit(art);
   <article class="h-entry" data-entry-kind={kind} data-about={entry.id==='about' ? '' : undefined} data-pagefind-filter={noindex ? undefined : `section:${searchSection}`}>
     <header class:list={['entry-head', lead && `entry-head-${lead.shape}`, lead?.lifted && 'art-lifted', lead && hasContents && 'beside-contents']} style={lead?.style} {...thumbMeta}>
     {lead && <figure class="entry-painting" id="opening-painting" data-pagefind-ignore>
-      <div><img src={d.image} alt={art.alt} width={art.width} height={art.height} loading="eager" fetchpriority="high" /></div>
+      <div><img src={d.image} alt={art.alt} width={art.width} height={art.height} loading="eager" fetchpriority="high" decoding="async" /></div>
       <figcaption><cite>{credit.title}</cite>{credit.artist && ` by ${credit.artist}`}{credit.year && ` (${credit.year})`}</figcaption>
     </figure>}
     <div class="entry-heading">

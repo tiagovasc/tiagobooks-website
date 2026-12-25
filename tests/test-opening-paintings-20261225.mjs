@@ -54,3 +54,12 @@ test('the title card holds the title, the review line and the date, and says not
   assert.ok(cards>80&&lifted>55,`${cards} cards, ${lifted} subtitles`);
 });
 test('every special crop names a real post',()=>{for(const slug of Object.keys(TITLE_CARD_CROPS))assert.ok(readFileSync(`dist/posts/${slug}.html`,'utf8').includes('entry-painting'),slug)});
+test('a painting opens smoothly: its title comes with it, a whole one moves alone, and nothing heavy is drawn on the way',()=>{
+  const js=readFileSync('public/js/painting-move.js','utf8'),shell=readFileSync('public/unified.js','utf8');
+  assert.match(js,/\[large\.title, TITLE\]/,'the title is not hidden behind the moving painting');
+  assert.match(js,/whole \? card\.querySelector\('img'\) : card/,'a tall painting is not stretched over its card');
+  assert.match(css,/\.painting-whole::view-transition-old\(post-painting\)\{animation:none;opacity:0\}/,'one picture, never two');
+  assert.match(css,/\.painting-moves \.entry-painting::before\{display:none\}/,'the blurred light waits');
+  assert.match(js,/pointerdown', fetchAhead/);assert.match(shell,/selector_matches:'\.post-card a/);
+  assert.match(readFileSync('dist/posts/confessions-by-augustine-a-life-changing-book.html','utf8'),/id="opening-painting"[\s\S]{0,900}?decoding="async"/);
+});

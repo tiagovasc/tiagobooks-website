@@ -911,7 +911,7 @@ body:is([data-tab=reading],[data-tab=next]) .gh>:not(.sr){visibility:hidden}
   .entry-head-tall .entry-painting>div{isolation:isolate}
   .entry-head-tall .entry-painting>div::before{content:"";position:absolute;z-index:-1;inset:-80px;background:var(--art-thumb) center/cover;filter:blur(44px) saturate(1.3) brightness(.5)}
   .entry-head-tall .entry-painting>div::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(transparent 15%,rgba(8,7,6,.5) 70%)}
-  .entry-head-tall .entry-painting img{inset:22px 26px 22px auto;width:var(--plate);height:calc(100% - 44px);object-fit:contain;object-position:100% 50%;transform:none}
+  .entry-head-tall .entry-painting img{inset:0 26px 0 auto;width:var(--plate);height:auto;aspect-ratio:var(--art-ratio);margin-block:auto;background:var(--art-thumb) center/cover;transform:none}
   .entry-head-tall .entry-painting~.entry-heading{padding-right:calc(var(--plate) + 56px);background:none}
 }
 /* Beside a contents list the card keeps to the text column; elsewhere it reaches into both margins. */
@@ -967,6 +967,20 @@ body:is([data-tab=reading],[data-tab=next]) .gh>:not(.sr){visibility:hidden}
 html.layout-pending .entry-painting{visibility:visible}
 ::view-transition-group(post-painting){animation-name:revert;animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1);animation-fill-mode:both;overflow:clip;border-radius:8px}
 ::view-transition-old(post-painting),::view-transition-new(post-painting){animation-name:revert;animation-duration:.5s;animation-fill-mode:both;opacity:revert;mix-blend-mode:revert;height:100%;width:100%;object-fit:cover}
+/* Meanwhile the page fades in, and the title arrives over the painting instead of appearing once it lands. The soft light around it is drawn afterwards, so nothing heavy is painted mid-flight. */
+.painting-moves::view-transition-old(root){opacity:1}
+.painting-moves::view-transition-new(root){animation:arrive .26s ease both}
+.painting-moves::view-transition-new(post-title){animation:arrive .3s .15s ease both}
+.painting-moves::view-transition-old(post-title){opacity:1;animation:arrive .12s ease reverse both}
+.painting-moves:not(.painting-whole)::view-transition-old(post-painting),.painting-moves:not(.painting-whole)::view-transition-new(post-painting){animation-duration:.22s}
+/* A painting shown whole starts from the same crop as its thumbnail and opens out: one picture, never two. */
+.painting-whole::view-transition-new(post-painting){animation:none;opacity:1;object-position:var(--move-from,center)}
+.painting-whole::view-transition-old(post-painting){animation:none;opacity:0}
+.painting-whole.painting-back::view-transition-old(post-painting){opacity:1;object-position:var(--move-from,center)}
+.painting-whole.painting-back::view-transition-new(post-painting){opacity:0}
+.painting-moves .entry-painting::before{display:none}
+.painting-moved .entry-painting::before{animation:arrive .5s ease backwards}
+@keyframes arrive{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.pc-thumb img{transition:none}@view-transition{navigation:none}}
 
 /* One sentence of the text, large. */

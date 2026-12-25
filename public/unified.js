@@ -146,7 +146,7 @@ document.querySelectorAll('.ep-thumb img,.ep-video img').forEach(img=>{if(img.co
   const urls=links.filter(a=>!here(a)).map(a=>new URL(a.href).pathname);
   const rules=r=>{const s=document.createElement('script');s.type='speculationrules';s.textContent=JSON.stringify(r);document.head.append(s)};
   const ahead=urls.filter(u=>u!=='/library');
-  rules({prerender:[{source:'list',urls:ahead,eagerness:'moderate'}],prefetch:[{source:'list',urls,eagerness:'moderate'}]});
+  rules({prerender:[{source:'list',urls:ahead,eagerness:'moderate'}],prefetch:[{source:'list',urls,eagerness:'moderate'},{source:'document',where:{selector_matches:'.post-card a[href^="/posts/"],.related-posts a'},eagerness:'moderate'}]});
   // Reaching for the menu (pointer over it, keyboard focus in it, or opening the phone menu) fetches every
   // choice once: a handful of small documents, kept by the browser for a few minutes.
   let opened=false;const open=()=>{if(opened)return;opened=true;const c=navigator.connection;if(c?.saveData||/^(slow-2g|2g)$/.test(c?.effectiveType||''))return;rules({prefetch:[{source:'list',urls,eagerness:'immediate'}]})};
