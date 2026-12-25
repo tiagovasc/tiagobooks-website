@@ -9,10 +9,11 @@ import {isBlogPostVisible} from '../src/lib/post-presentation.mjs';
 const walk=node=>[node,...(node.childNodes||[]).flatMap(walk)];
 const attr=(node,name)=>node.attrs?.find(a=>a.name===name)?.value;
 const text=node=>node.nodeName==='#text'?node.value:(node.childNodes||[]).map(text).join('');
-const listed=[];
+const listed=[],reachable=[];
 for(const file of await readdir('src/content/posts')){
   if(!file.endsWith('.md'))continue;
   const source=await readFile('src/content/posts/'+file,'utf8'),data=load(source.match(/^---\r?\n([\s\S]*?)\r?\n---/)[1]);
+  if(!data.draft&&!data.protected)reachable.push({slug:file.slice(0,-3),data});
   if(!data.draft&&!data.unlisted&&!data.protected)listed.push({slug:file.slice(0,-3),data});
 }
 const posts=listed.filter(p=>p.data.artwork);
@@ -78,7 +79,7 @@ test('each essay opens with its credited painting once, outside its own text and
 });
 
 test('book posts use their own illustrations as thumbnails, with the approved Appendix exception',async()=>{
-  const chapters=listed.filter(p=>p.data.tags.includes('In Search of the Infinite'));
+  const chapters=reachable.filter(p=>p.data.tags.includes('In Search of the Infinite'));
   assert.equal(chapters.length,19);
   for(const {slug,data} of chapters){
     if(slug==='in-search-of-the-infinite-appendix'){

@@ -37,7 +37,8 @@ test('the Blog lists pinned posts first, marked, and visitors get no pin button'
 test('the Appendix is out of the lists, feed, sitemap and search, and still opens from the book',()=>{
   const slug='/posts/in-search-of-the-infinite-appendix',read=f=>readFileSync('dist/'+f,'utf8');
   const lists=['index.html','blog.html','posts.html','posts_feed','search-words.json','sitemap-0.xml',...readdirSync('dist/tag').filter(f=>f.endsWith('.html')).map(f=>'tag/'+f)];
-  for(const f of lists)assert.ok(!read(f).includes(slug),f);
+  // The feed carries the Introduction's full text, whose link to the Appendix stays.
+  for(const f of lists)assert.ok(!(f==='posts_feed'?(read(f).match(/<link[^>]*>/g)||[]).join(''):read(f)).includes(slug),f);
   assert.match(read(slug.slice(1)+'.html'),/Appendix I/);
   for(const f of ['introduction','the-awakening-volume-4-chapter-3'])assert.ok(read('posts/in-search-of-the-infinite-'+f+'.html').includes(`href="${slug}"`),f);
   assert.match(read('posts/in-search-of-the-infinite-the-awakening-volume-4-chapter-3.html'),new RegExp(`href="${slug}" rel="next"`));
