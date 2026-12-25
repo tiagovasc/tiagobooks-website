@@ -8,6 +8,7 @@ import { relatedPosts } from '../lib/related-posts';
 import { displayTitle, visibleTags, readingMinutes, postSummary, BLOG_VISIBILITY } from '../lib/post-presentation.mjs';
 import site from '../lib/site-config.mjs';
 import { SECTION_ART } from '../lib/section-art.mjs';
+import { paintingGlow } from '../lib/painting-light.mjs';
 
 interface Props { entry: any; kind: 'post' | 'page'; replaceBody?: boolean }
 const { entry, kind, replaceBody = false } = Astro.props;
@@ -17,12 +18,16 @@ const tags = visibleTags(d.tags);
 const path = `/${kind === 'post' ? 'posts' : 'pages'}/${entry.id}`;
 
 let Content: any = null;
+// Two or more headings give the post a contents list beside the text (public/unified.js), so its painting keeps to the text column.
+let hasContents = false;
 let payload = '';
 if (d.protected) {
   const html = await markdownToHtml(entry.body ?? '');
   payload = JSON.stringify(await encryptHtml(html, sitePassword()));
 } else {
-  ({ Content } = await render(entry));
+  const rendered = await render(entry);
+  Content = rendered.Content;
+  hasContents = kind === 'post' && rendered.headings.filter(h => h.depth === 2 && h.slug !== 'footnote-label').length >= 2;
 }
 
 // Social preview = explicit image, else first image in the body (Pika setting).
@@ -54,7 +59,7 @@ const ownPicture = (entry.body ?? '').search(/!\[[^\]]*\]\(|<img\b/);
 const opensWithPicture = ownPicture >= 0 && (entry.body ?? '').slice(0, ownPicture).split(/\s+/).filter(Boolean).length < 60;
 const lead = art && d.image && !opensWithPicture ? {
   shape: art.width / art.height >= 1.2 ? 'wide' : 'tall',
-  style: `--art-thumb:url(${JSON.stringify(art.thumbnail ?? d.image)});--art-width:${art.width}px;--art-ratio:${Math.max(art.width / art.height, 0.72).toFixed(3)};--art-position:${d.thumbnailCrop?.x ?? 50}% ${d.thumbnailCrop?.y ?? 50}%`,
+  style: `--art-glow:${await paintingGlow(art.thumbnail ?? d.image)};--art-thumb:url(${JSON.stringify(art.thumbnail ?? d.image)});--art-width:${art.width}px;--art-ratio:${Math.max(art.width / art.height, 0.72).toFixed(3)};--art-position:${d.thumbnailCrop?.x ?? 50}% ${d.thumbnailCrop?.y ?? 50}%`,
 } : null;
 // The picture shown beside this post in search results.
 const thumb = kind === 'post' && !noindex ? d.thumbnail || d.artwork?.thumbnail || d.image : undefined;
@@ -90,7 +95,7 @@ const jsonLd = kind === 'post' && !d.protected ? {
   sectionArt={kind === 'page' && !d.protected ? SECTION_ART[entry.id as keyof typeof SECTION_ART] : undefined}
 >
   <article class="h-entry" data-entry-kind={kind} data-about={entry.id==='about' ? '' : undefined} data-pagefind-filter={noindex ? undefined : `section:${searchSection}`}>
-    <header class:list={['entry-head', lead && `entry-head-${lead.shape}`]} style={lead?.style} {...thumbMeta}>
+    <header class:list={['entry-head', lead && `entry-head-${lead.shape}`, lead && hasContents && 'beside-contents']} style={lead?.style} {...thumbMeta}>
     {lead && <figure class="entry-painting" id="opening-painting" data-pagefind-ignore>
       <div><img src={d.image} alt={art.alt} width={art.width} height={art.height} loading="eager" fetchpriority="high" /></div>
       <figcaption><cite>{art.title}</cite>, {art.artist}{art.year && `, ${art.year}`}</figcaption>

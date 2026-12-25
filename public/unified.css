@@ -892,6 +892,9 @@ body:is([data-tab=reading],[data-tab=next]) .gh>:not(.sr){visibility:hidden}
 @media(min-width:1101px){
   .entry-head-wide .entry-painting{width:min(100% + 220px,var(--art-width),500px*var(--art-ratio));margin-left:min(0px,(100% - min(100% + 220px,var(--art-width),500px*var(--art-ratio)))/2)}
   .entry-head-tall{margin-right:-110px}
+  /* The contents list stands in that margin. */
+  .entry-head-tall.beside-contents{margin-right:0}
+  .entry-head-wide.beside-contents .entry-painting{width:min(100%,var(--art-width),500px*var(--art-ratio));margin-left:0}
 }
 /* The newest post leads the Blog; the rest of the list keeps its rows. A tag filter returns it to a plain row. */
 .post-card.post-lead{display:block;position:relative;padding-top:0}
@@ -927,7 +930,9 @@ body:is([data-tab=reading],[data-tab=next]) .gh>:not(.sr){visibility:hidden}
 /* The painting's own colours fall softly on the page around it. The small copy is blurred, so it costs almost nothing. */
 .entry-head{isolation:isolate}
 .entry-painting{position:relative}
-.entry-painting::before{content:"";position:absolute;z-index:-1;inset:12% -9% -8%;background:var(--art-thumb) center/cover;filter:blur(70px) saturate(1.9) brightness(1.5);opacity:.6;pointer-events:none}
+.entry-painting::before{content:"";position:absolute;z-index:-1;inset:34% -9% -8%;background:var(--art-thumb) center/cover;filter:blur(70px) saturate(1.9) brightness(1.5);opacity:var(--art-glow,.6);pointer-events:none}
+:root[data-theme=dark] .entry-head:has(.entry-painting) :is(figcaption,.entry-meta-top){color:#C7C7CC}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .entry-head:has(.entry-painting) :is(figcaption,.entry-meta-top){color:#C7C7CC}}
 :root[data-theme=light] .entry-painting::before{filter:blur(70px) saturate(1.6) brightness(2.1);opacity:.32}
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]) .entry-painting::before{filter:blur(70px) saturate(1.6) brightness(2.1);opacity:.32}}
 @media(max-width:760px){.entry-painting::before,:root[data-theme=light] .entry-painting::before,:root:not([data-theme=dark]) .entry-painting::before{inset:3% 0 -7%;filter:blur(40px) saturate(1.7) brightness(1.4)}}
