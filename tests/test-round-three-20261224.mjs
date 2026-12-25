@@ -24,6 +24,10 @@ test('the opening painting can be opened whole, and a Library panel uses the cov
   assert.match(read('public/js/enhancements.js'),/:is\(\.e-content, \.entry-painting\) img/);
   assert.match(read('library/index.html'),/classList\.toggle\("has-cover",!!b\.cover\)/);
 });
+test('the glow and the picture zoom answer to the whole post, without widening the page',()=>{
+  const css=read('public/unified.css');assert.match(css,/\.post-card:not\(\.post-lead\)::before\{content:"";position:absolute;z-index:-1;inset:-12px 0 -12px -70px;/);
+  assert.match(css,/\.post-card:not\(\.post-lead\):hover \.pc-thumb img\{transform:scale/);
+});
 test('the glow on posts stays faint',()=>{
   const strength=Number(read('public/unified.css').match(/\.post-card:not\(\.post-lead\):hover::before\{opacity:([\d.]+)\}/)[1]);assert.ok(strength<=.3);
 });

@@ -936,7 +936,7 @@ body:is([data-tab=reading],[data-tab=next]) .gh>:not(.sr){visibility:hidden}
 
 /* From a list to an essay, the small painting grows into the large one, and shrinks back (public/js/painting-move.js names the pair). */
 .pc-thumb img{transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s}
-@media(hover:hover){.post-card:not(.post-lead):has(.pc-visual a:hover,.pc-title a:hover) .pc-thumb img{transform:scale(calc(var(--thumbnail-zoom,1)*1.06));filter:brightness(1.08)}}
+@media(hover:hover){.post-card:not(.post-lead):hover .pc-thumb img{transform:scale(calc(var(--thumbnail-zoom,1)*1.06));filter:brightness(1.08)}}
 /* The opening painting has a fixed place, so it need not wait for the page to be measured. */
 html.layout-pending .entry-painting{visibility:visible}
 ::view-transition-group(post-painting){animation-name:revert;animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1);animation-fill-mode:both;overflow:clip;border-radius:8px}
@@ -1050,7 +1050,7 @@ body:has(>.lib-hero):not(.tools-stuck) .shell-backdrop{height:var(--shell-h)}
 
 .post-card:not(.post-lead){position:relative}
 @media(hover:hover) and (min-width:761px){
-  .post-card:not(.post-lead)::before{content:"";position:absolute;z-index:-1;top:-14px;bottom:-14px;left:-90px;width:560px;background:var(--card-art,none) center/cover;filter:blur(30px) saturate(1.5) brightness(1.35);-webkit-mask:radial-gradient(closest-side,#000 25%,transparent);mask:radial-gradient(closest-side,#000 25%,transparent);opacity:0;transition:opacity .5s;pointer-events:none}
+  .post-card:not(.post-lead)::before{content:"";position:absolute;z-index:-1;inset:-12px 0 -12px -70px;background:var(--card-art,none) 0 0/200px 100%;filter:blur(46px) saturate(1.6) brightness(1.5);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 60%,transparent),linear-gradient(transparent,#000 35%,#000 65%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 12%,#000 60%,transparent),linear-gradient(transparent,#000 35%,#000 65%,transparent);mask-composite:intersect;opacity:0;transition:opacity .5s;pointer-events:none}
   .post-card:not(.post-lead):hover::before{opacity:.26}
   .post-cards{position:relative;isolation:isolate}
 }
