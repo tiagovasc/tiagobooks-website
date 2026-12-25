@@ -1,5 +1,6 @@
 ---
 title: "Appendix"
+unlisted: true
 subtitle: "In Search of the Infinite"
 date: 2025-01-20 11:09:00-06:00
 tags:

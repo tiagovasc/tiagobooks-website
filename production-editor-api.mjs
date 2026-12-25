@@ -2,6 +2,7 @@ import {load} from 'js-yaml';
 import {readBody} from './library/http-utils.mjs';
 import {createPublisher,PublishError,validEntry} from './github-publisher.mjs';
 import {isExternalArticleUrl} from './src/lib/linked-post.mjs';
+import {LINK_ONLY} from './src/lib/post-presentation.mjs';
 
 export function validatePublicEntry(file,text,secrets=[]){
   if(!validEntry(file))throw new PublishError(400,'Invalid entry path');
@@ -13,7 +14,7 @@ export function validatePublicEntry(file,text,secrets=[]){
   if(!m||typeof m!=='object'||Array.isArray(m)||typeof m.title!=='string'||!m.title.trim())invalid();
   if(file.startsWith('posts/')&&m.date===undefined)invalid();
   for(const field of ['date','updated'])if(m[field]!==undefined&&(m[field]===null||!Number.isFinite(new Date(m[field]).getTime())))invalid();
-  for(const field of ['draft','unlisted','protected'])if(m[field]!==undefined&&m[field]!==false)throw new PublishError(400,'Only public entries can be published here. Keep private drafts outside the public repository.');
+  for(const field of ['draft','unlisted','protected'])if(m[field]!==undefined&&m[field]!==false&&!(field==='unlisted'&&m[field]===true&&LINK_ONLY.includes(file)))throw new PublishError(400,'Only public entries can be published here. Keep private drafts outside the public repository.');
   if(m.pinned!==undefined&&typeof m.pinned!=='boolean')invalid();
   for(const field of ['subtitle','description','image','thumbnail','pullQuote'])if(m[field]!==undefined&&typeof m[field]!=='string')invalid();
   if(m.externalUrl!==undefined&&m.externalUrl!==''&&!isExternalArticleUrl(m.externalUrl))invalid();

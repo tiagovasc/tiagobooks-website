@@ -1,3 +1,4 @@
+import {LINK_ONLY} from '../src/lib/post-presentation.mjs';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {load} from 'js-yaml';
@@ -23,7 +24,7 @@ for(const file of files){
     const frontmatter=text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
     if(!frontmatter){errors.push(`${file}: missing frontmatter`);continue}
     const meta=load(frontmatter[1]);
-    if(['draft','unlisted','protected'].some(key=>meta?.[key]))errors.push(`${file}: non-public content belongs outside this repository`);
+    if(['draft','unlisted','protected'].some(key=>meta?.[key]&&!(key==='unlisted'&&LINK_ONLY.includes(file.replace('src/content/','')))))errors.push(`${file}: non-public content belongs outside this repository`);
   }
 }
 if(!/^var SEED = \[\];\r?$/m.test(readFileSync('library/index.html','utf8')))errors.push('library/index.html: embedded personal catalogue');

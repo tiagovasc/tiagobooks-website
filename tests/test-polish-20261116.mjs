@@ -25,7 +25,7 @@ test('the article layout passes that summary and the first Blog thumbnails load 
   const entry=await read('src/layouts/Entry.astro');
   assert.match(entry,/description=\{d\.description \|\| d\.subtitle \|\| \(kind === 'post' \? postSummary\(entry\) : ''\) \|\| undefined\}/);
   const cards=await read('src/layouts/PostCards.astro');
-  assert.match(cards,/const early=shown\+\+<3/);
+  assert.match(cards,/const early=shown<3/);
   assert.match(cards,/loading=\{early\?"eager":"lazy"\}/);
 });
 

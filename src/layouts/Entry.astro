@@ -3,7 +3,7 @@
 import { paintingCredit } from '../lib/painting-credit.mjs';
 import { render } from 'astro:content';
 import { encryptHtml, markdownToHtml, sitePassword } from '../lib/protect';
-import { longDate, cardDate, tagSlug, getListedPosts } from '../lib/content';
+import { longDate, cardDate, tagSlug, getAllPosts } from '../lib/content';
 import Base from './Base.astro';
 import { relatedPosts } from '../lib/related-posts';
 import { displayTitle, visibleTags, readingMinutes, postSummary, openingSubtitle, BLOG_VISIBILITY } from '../lib/post-presentation.mjs';
@@ -45,7 +45,7 @@ const searchSection = kind === 'page' ? 'Pages' : d.tags.includes('Podcast') ? '
 const BOOK_TAG = 'In Search of the Infinite';
 let prevChapter: any = null, nextChapter: any = null;
 if (kind === 'post' && d.tags.includes(BOOK_TAG) && !/\*\*(Previous|Next):/.test(entry.body ?? '')) {
-  const chapters = (await getListedPosts()).filter((p) => p.data.tags.includes(BOOK_TAG)).sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
+  const chapters = (await getAllPosts()).filter((p) => !p.data.protected && p.data.tags.includes(BOOK_TAG)).sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
   const at = chapters.findIndex((p) => p.id === entry.id);
   if (at >= 0) { prevChapter = chapters[at - 1] ?? null; nextChapter = chapters[at + 1] ?? null; }
 }

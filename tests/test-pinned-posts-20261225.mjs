@@ -14,7 +14,7 @@ test('pinning changes one metadata line and unpinning restores the file exactly'
   for(const file of readdirSync('src/content/posts').filter(f=>f.endsWith('.md'))){
     const raw=readFileSync('src/content/posts/'+file,'utf8'),before=setPinned(raw,false);if(!meta(raw).pinned)assert.equal(before,raw,file);
     const on=setPinned(before,true);assert.equal(meta(on).pinned,true,file);assert.equal(setPinned(on,true),on,file);assert.equal(setPinned(on,false),before,file);
-    if(!/^(draft|unlisted|protected):\s*true/m.test(raw))validatePublicEntry('posts/'+file,on);
+    validatePublicEntry('posts/'+file,on);
     const {pinned,...rest}=meta(on);assert.deepEqual(rest,meta(before),file);
   }
   assert.equal(setPinned('---\r\ntitle: A\r\n---\r\npinned: text',true),'---\r\npinned: true\r\ntitle: A\r\n---\r\npinned: text');
@@ -33,4 +33,14 @@ test('the Blog lists pinned posts first, marked, and visitors get no pin button'
   for(const card of cards)assert.ok(files.includes(card.match(/data-entry="([^"]+)"/)[1]+'.md'));
   assert.ok(!readFileSync('public/date-rail.js','utf8').includes('date-count'),'no post count under the month');assert.match(readFileSync('library/index.html','utf8'),/class="date-count"/,'the Library keeps its count');
   assert.match(readFileSync('public/blog-filter.js','utf8'),/#editAccess:not\(\[hidden\]\)/);
+});
+test('the Appendix is out of the lists, feed, sitemap and search, and still opens from the book',()=>{
+  const slug='/posts/in-search-of-the-infinite-appendix',read=f=>readFileSync('dist/'+f,'utf8');
+  const lists=['index.html','blog.html','posts.html','posts_feed','search-words.json','sitemap-0.xml',...readdirSync('dist/tag').filter(f=>f.endsWith('.html')).map(f=>'tag/'+f)];
+  for(const f of lists)assert.ok(!read(f).includes(slug),f);
+  assert.match(read(slug.slice(1)+'.html'),/Appendix I/);
+  for(const f of ['introduction','the-awakening-volume-4-chapter-3'])assert.ok(read('posts/in-search-of-the-infinite-'+f+'.html').includes(`href="${slug}"`),f);
+  assert.match(read('posts/in-search-of-the-infinite-the-awakening-volume-4-chapter-3.html'),new RegExp(`href="${slug}" rel="next"`));
+  const entry=u=>`---\ntitle: A\ndate: 2026-01-01\nunlisted: ${u}\n---\nText`;
+  validatePublicEntry('posts/in-search-of-the-infinite-appendix.md',entry('true'));assert.throws(()=>validatePublicEntry('posts/other.md',entry('true')));
 });
