@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
+import {posix} from 'node:path';
 import {load} from 'js-yaml';
 import {pinnedFirst} from '../src/lib/post-presentation.mjs';
 import {setPinned} from '../public/js/pin-posts.js';
@@ -43,4 +44,17 @@ test('the Appendix is out of the lists, feed, sitemap and search, and still open
   for(const f of ['introduction','the-awakening-volume-4-chapter-3'])assert.ok(read('posts/in-search-of-the-infinite-'+f+'.html').includes(`href="${slug}"`),f);
   const entry=u=>`---\ntitle: A\ndate: 2026-01-01\nunlisted: ${u}\n---\nText`;
   validatePublicEntry('posts/in-search-of-the-infinite-appendix.md',entry('true'));assert.throws(()=>validatePublicEntry('posts/other.md',entry('true')));
+});
+test('the live server image contains every file and package the server imports',()=>{
+  // A missing file stopped the 25 December release from starting; the old version kept serving.
+  const copies=[...readFileSync('Dockerfile','utf8').split(/^FROM /m).at(-1).matchAll(/^COPY (?:--from=build )?(.+) \S+$/gm)].flatMap(m=>m[1].split(' ')).map(f=>f.replace('/app/',''));
+  const copied=f=>copies.some(c=>f===c||f.startsWith(c+'/')),seen=new Set(),queue=['server.mjs'];
+  while(queue.length){
+    const file=queue.pop();if(seen.has(file))continue;seen.add(file);assert.ok(copied(file),file+' is missing from the image');
+    for(const [,name] of readFileSync(file,'utf8').matchAll(/^\s*(?:import\s*|(?:import|export)\b[^'"\n]*\bfrom\s*)['"]([^'"]+)['"]/gm)){
+      if(name.startsWith('node:'))continue;
+      if(name.startsWith('.'))queue.push(posix.join(posix.dirname(file),name));else assert.ok(copied('node_modules/'+name),name+' is missing from the image');
+    }
+  }
+  assert.ok(seen.size>15,String(seen.size));
 });

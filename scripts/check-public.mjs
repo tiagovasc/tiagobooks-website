@@ -1,4 +1,4 @@
-import {LINK_ONLY} from '../src/lib/post-presentation.mjs';
+import {LINK_ONLY} from '../src/lib/linked-post.mjs';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {load} from 'js-yaml';

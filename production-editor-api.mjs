@@ -1,8 +1,7 @@
 import {load} from 'js-yaml';
 import {readBody} from './library/http-utils.mjs';
 import {createPublisher,PublishError,validEntry} from './github-publisher.mjs';
-import {isExternalArticleUrl} from './src/lib/linked-post.mjs';
-import {LINK_ONLY} from './src/lib/post-presentation.mjs';
+import {isExternalArticleUrl,LINK_ONLY} from './src/lib/linked-post.mjs';
 
 export function validatePublicEntry(file,text,secrets=[]){
   if(!validEntry(file))throw new PublishError(400,'Invalid entry path');

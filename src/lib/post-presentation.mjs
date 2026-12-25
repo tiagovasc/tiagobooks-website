@@ -7,9 +7,6 @@ export const isBlogPostVisible = (post, showPodcastPosts = BLOG_VISIBILITY.showP
   showPodcastPosts || !(post.data.tags || []).some(tag => tag.toLowerCase() === 'podcast');
 export const blogMenuSections = (showPodcastPosts = BLOG_VISIBILITY.showPodcastPosts) =>
   BLOG_SECTIONS.filter(tag => showPodcastPosts || tag !== 'Podcast');
-// Published posts the owner chose to keep out of the lists while links to them still open. Anything else unlisted is refused,
-// because this repository is public (Tiago, 25 December 2026).
-export const LINK_ONLY = ['posts/in-search-of-the-infinite-appendix.md'];
 // Pinned posts first; the rest keep their order.
 export const pinnedFirst = posts => [...posts.filter(p => p.data.pinned), ...posts.filter(p => !p.data.pinned)];
 export const visibleTags = tags => BLOG_SECTIONS.filter(tag => tags.includes(tag));
