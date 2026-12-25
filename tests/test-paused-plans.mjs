@@ -12,7 +12,8 @@ test('paused intent sync is versioned, idempotent and does not change reading hi
 });
 test('Paused groups distinguish intentions without changing other sections',()=>{
   const html=readFileSync(new URL('../library/index.html',import.meta.url),'utf8');
-  const source=html.slice(html.indexOf('  function groupOf(b){'),html.indexOf('  var NONE_LABEL='));
+  const effectiveSort=html.slice(html.indexOf('  function displaySort(){'),html.indexOf('  function acquisitionSort(){'));
+  const source=effectiveSort+html.slice(html.indexOf('  function groupOf(b){'),html.indexOf('  var NONE_LABEL='));
   const context={ui:{status:'paused',sort:'dateread'},queueRank:b=>b.date_read?2:3};vm.createContext(context);vm.runInContext(source,context);
   assert.equal(context.groupOf({pause_plan:'return'}),'~pause_return');assert.equal(context.groupOf({pause_plan:'unfinished'}),'~pause_unfinished');assert.equal(context.groupOf({}),'~pause_other');
   context.ui.status='read';assert.equal(context.groupOf({date_read:'2026-11-08',pause_plan:'return'}),'2026-11');
