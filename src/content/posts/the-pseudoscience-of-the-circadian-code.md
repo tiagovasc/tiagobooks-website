@@ -16,7 +16,7 @@ artwork:
   source: https://www.metmuseum.org/art/collection/search/437380
 ---
 
-**_A book review of&nbsp;‘_The Circadian Code: Lose Weight, Supercharge Your Energy and Sleep Well Every N_’ by_ Satchin Panda**
+**_A book review of&nbsp;‘_The Circadian Code: Lose Weight, Supercharge Your Energy and Sleep Well Every Night_’ by_ Satchin Panda**
 
 I have struggled with sleep problems for as long as I can remember. I historically went to bed late, rarely felt sleepy until well past midnight, and often required more than an hour to actually fall asleep. When I eventually got into fitness in my late teens, I began the arduous process of fixing my sleep schedule. Little by little, I managed to normalize it, but doing so required great effort and took many years of trial and error. To aid this process, I read extensively on sleep hygiene and, by extension, the circadian rhythm that heavily influences it. Recently, someone recommended _The Circadian Code_ to me, noting that Dr. Satchin Panda is a supposed expert on the subject. Although I already knew a great deal about the topic and my sleep was decently managed, I figured I might find some novel information to further improve my quality of life. That assumption was a mistake. The book is bad, and I regret picking it up. I noticed the issues immediately and wanted to stop reading, but I decided to finish it for the sake of this review, hoping to better inform others before they waste their time.
 

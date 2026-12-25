@@ -15,7 +15,7 @@ artwork:
   year: '1890'
 ---
 
-**_A book review of&nbsp;‘_Confrontation with the Unconscious: Jungian Depth Psychology and Psychedelic Ex_’ by_ Scott J. Hill**
+**_A book review of&nbsp;‘_Confrontation with the Unconscious: Jungian Depth Psychology and Psychedelic Experience_’ by_ Scott J. Hill**
 
 Ever since reading Jung, I couldn’t help but draw parallels with the psychedelic experience. In fact, nothing seems more suitable as a framework, but somehow I never seemed to encounter much material about psychedelics and Jung. When I originally saw _Confrontation with the Unconscious_ many years ago, it was the only one of its kind, and many years later, it’s still the only one I can find. The book begins with a brief history of psychedelic research and then lays some foundation of Jung’s concepts and principles before finally diving into more direct comparisons. I liked how the author made use of the psychotomimetic model of psychedelics, which is usually told in the context of how psychedelics were first used but quickly dismissed. While the psychedelic experience is most certainly not reduceable to a psychotic episode, some similarities in phenomenology cannot be dismissed, and the author explores this in-depth in a way that I found enlightening.
 
