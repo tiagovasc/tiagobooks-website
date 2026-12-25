@@ -1032,7 +1032,8 @@ var SEED = [];
   }
   function cmp(a,b){ return a<b?-1:(a>b?1:0); }
   // Newest-first reading order opens with what is on the nightstand: reading now, then next up, then the dated history.
-  function acquisitionSort(){return ui.sort==="acquired"||ui.sort==="acquired_asc";}
+  function displaySort(){return ui.status==="all"?"acquired":ui.sort;}
+  function acquisitionSort(){return displaySort()==="acquired"||displaySort()==="acquired_asc";}
   function acquisitionInfo(b){
     if(b.acquisition_basis==="purchase_receipt")return "Purchased "+displayDate(b.acquired_date)+" · "+(b.acquisition_source||"receipt");
     if(b.acquisition_basis==="user_trip")return "Edinburgh and London trip · October 2026; exact purchase date unconfirmed";
@@ -1043,7 +1044,7 @@ var SEED = [];
   }
   function queueRank(b){ if(b.date_read) return 2; if(b.read_status==="reading") return 0; if(b.read_status==="next") return 1; return 3; }
   function sortList(list){
-    var s=ui.sort, tk=new Map();
+    var s=displaySort(), tk=new Map();
     list.forEach(function(b){ tk.set(b,titleKey(b)); });
     var byTitle=function(a,b){ return cmp(tk.get(a),tk.get(b)); };
     var undatedLast=function(x,y){ return (!x)!==(!y)?(x?-1:1):0; };
@@ -1058,7 +1059,7 @@ var SEED = [];
     else if(s==="subject") list.sort(function(a,b){ var x=a.subject?fold(a.subject):"\uffff", y=b.subject?fold(b.subject):"\uffff"; return cmp(x,y)||byTitle(a,b); });
   }
   function groupOf(b){
-    var s=ui.sort;
+    var s=displaySort();
     if(ui.status==='paused'&&(s==='dateread'||s==='dateread_asc'))return '~pause_'+(b.pause_plan||'other');
     if(s==="acquired"||s==="acquired_asc")return ["purchase_log","user_recent","purchase_receipt","user_trip"].indexOf(b.acquisition_basis)!==-1?"~purchases":b.acquisition_basis==="goodreads_added"?"~earlier":"~acquisition_unknown";
     if(s==="dateread"){ var q=queueRank(b); return q===0?"~reading":(q===1?"~next":(b.date_read?String(b.date_read).slice(0,7):"~none")); }
@@ -1391,7 +1392,8 @@ var SEED = [];
   function defaultSort(){return ui.status==='unread'?'acquired':'dateread';}
   function renderResults(){
     var q=($('search').value||'').trim(),fc=activeFilters(),el=$('results'),badge=$('filterCount');
-    var sort=$('sort'),sortLabel=sort.closest('.pill-select'),custom=ui.sort!==defaultSort();
+    var sort=$('sort'),sortLabel=sort.closest('.pill-select'),custom=ui.status!=="all"&&ui.sort!==defaultSort();
+    sort.disabled=ui.status==="all";sort.value=displaySort();
     sortLabel.classList.toggle('is-active',custom);sortLabel.title=custom?'Custom sorting active — use the sort chip below to reset':'Sort and group';
     var dot=sortLabel.querySelector('.sort-active-dot');if(!dot){dot=document.createElement('span');dot.className='sort-active-dot';dot.setAttribute('aria-hidden','true');sortLabel.prepend(dot);}dot.hidden=!custom;
     $('filtersBtn').classList.toggle('is-active',!!fc);$('filtersBtn').setAttribute('aria-label',fc?'Filters, '+fc+' active':'Filters');
@@ -1999,27 +2001,11 @@ var SEED = [];
     if(window.CLOUD_CAN_EDIT&&!$('librarySyncSlot')){var syncSlot=document.createElement('div');syncSlot.id='librarySyncSlot';syncSlot.className='library-sync-slot';syncSlot.innerHTML='<div class="library-sync-status" role="status"><span>Checking changes…</span><span></span></div>';notch.appendChild(syncSlot);}
     loadingLibrary=true;loadFailed=false;content.hidden=false;$("empty").hidden=true;$("loadmore").hidden=true;content.setAttribute("aria-busy","true");
     content.innerHTML='<div class="boot-grid" role="status" aria-label="Loading the library">'+new Array(13).join('<span class="boot-card"></span>')+'</div>';renderStatusSeg();
-    showWarmLibrary();
+    // The warm snapshot is sampled and grouped by reading date. Wait for the owned catalogue.
     fetch(LITE?"books.json?view=public":"books.json",{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); serverRevision=r.headers.get("X-Library-Revision"); return r.json(); })
       .then(function(d){ var books=Array.isArray(d)?d:(d&&d.books); if(Array.isArray(books)){ metadataBaseSnapshot=JSON.stringify(books);state.books=books.map(normalize); if(d&&typeof d.title==="string") state.title=d.title; } else if(window.CLOUD_LIBRARY){ throw new Error("Unexpected library format"); } else { seedFromBuiltin(); } return true; })
       .catch(function(){ if(window.CLOUD_LIBRARY) return false; if(!loadLocal()) seedFromBuiltin(); return true; })
       .then(async function(ok){if(ok&&window.CLOUD_LIBRARY&&window.CLOUD_CAN_EDIT&&!LITE){try{await startLibrarySync();}catch(error){lastSaveError=error.message;toast(error.message,10000);ok=false;}}else if(ok&&window.CLOUD_LIBRARY){import('/library-sync.js?v='+encodeURIComponent(window.LIBRARY_BUILD_ID||'1')).then(function(module){module.watchPublicUpdates(function(books,revision){var y=window.scrollY;state.books=books.map(normalize);serverRevision=revision;reindex();buildFilters();renderView(false);requestAnimationFrame(function(){window.scrollTo(0,y);});},serverRevision);}).catch(function(){});} loadingLibrary=false;if(ok){ loadFailed=false; bootRender(); openLinkedBook();resolveLibraryReady(true);retryPendingFavorites(); } else {showLoadError();resolveLibraryReady(false);} });
-  }
-  function showWarmLibrary(){
-    var data=window.LibraryWarm&&window.LibraryWarm.read();
-    if(['topic','format','rating','own','subject','enrich','show'].some(function(k){return ui[k]&&ui[k]!=='all';})||ui.year)return;
-    if(!data||!data.owned.onlyOwned||ui.view!=='covers'||ui.status!=='all'||ui.sort!=='dateread'||ui.favorites||searchTerms().length)return;
-    warmPresentation=data.owned;renderStatusSeg();
-    var books=data.owned.books.map(normalize);sortList(books);
-    books=window.LibraryWarm.rows(books,bookColumns(content,'grid'),groupOf);
-    var html='',key=null,sd=shortDates();
-    books.forEach(function(book){var k=groupOf(book);if(k!==key){if(key!==null)html+='</div></section>';key=k;var label=groupLabel(k);html+='<section class="group"><div class="gh"><span class="gtext">'+esc(label.text||label.sr)+'</span><h2 class="sr">'+esc(label.text||label.sr)+'</h2><span class="leader"></span><span class="gcount">'+countBooks(data.owned.counts[k]||0)+'</span></div><div class="grid">';}html+=tileHTML(book,sd);});
-    if(key!==null)html+='</div></section>';
-    // Presentation has its own inert DOM. Authoritative state and editing baselines stay untouched.
-    content.innerHTML=html;content.inert=true;content.dataset.warmPreview='true';markLoaded(content);
-    content.querySelectorAll('img.cv-img').forEach(function(img){img.loading='eager';});
-    buildTimeline(data.owned.counts);measureNotch();positionTimeline();
-    if(window.SiteLayout)window.SiteLayout.ready();
   }
   function stageSyncedBooks(){try{window.LibrarySync.stage(JSON.parse(serialize()));}catch(error){saveFailed=true;serverSaveState='error';lastSaveError=error.message;toast(error.message,10000);throw error;}}
   async function startLibrarySync(){
