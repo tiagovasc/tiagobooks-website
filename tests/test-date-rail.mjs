@@ -160,7 +160,7 @@ test('empty and filtered rebuilds discard stale selections and choose an availab
   f.focus(null);f.rebuild(new Map([['2024-11',1]]));
   assert.equal(f.rail.hidden,false);assert.equal(f.rail.select.value,'2024-11');
   assert.equal(f.rail.year.textContent,'2024');assert.equal(f.rail.month.textContent,'November');
-  assert.equal(f.rail.count.textContent,'1 post');
+  assert.equal(f.rail.count.textContent,'','the Blog shows no post count under the month');
   assert.deepEqual(f.rail.buttons.filter(button=>button.classList.contains('active')).map(button=>button.dataset.date),['2024-11']);
 });
 

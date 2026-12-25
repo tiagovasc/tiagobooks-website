@@ -29,6 +29,7 @@ collections:
       - { label: External article URL, name: externalUrl, widget: string, required: false, hint: 'Optional HTTPS link. The card keeps its normal design and opens this article. Leave blank for a normal post.' }
       - { label: Reading minutes override, name: readingMinutes, widget: number, value_type: int, min: 1, required: false, hint: 'Usually automatic. Set this for a linked article whose full text is hosted elsewhere.' }
       - { label: Publish date, name: date, widget: datetime, date_format: 'YYYY-MM-DD', time_format: 'HH:mm', format: "YYYY-MM-DD'T'HH:mm:ss'Z'" }
+      - { label: Pin to the top of the Blog, name: pinned, widget: boolean, required: false, default: false, hint: 'Pinned posts stay above the rest, newest first. The first one takes the large card.' }
       - { label: Tags, name: tags, widget: list, required: false, default: [] }
       - { label: Featured image, name: image, widget: image, required: false }
       - { label: Spotify episode URL, name: spotify, widget: string, required: false, hint: 'Optional. Otherwise the Podcast page links to the show.' }

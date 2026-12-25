@@ -21,7 +21,7 @@ export function createDateRail(rows,headings){
     // Keep the entering year in place while the previous year's months collapse.
     const anchor=current&&current.slice(0,4)!==year&&track.clientHeight?yearButton.offsetTop-track.scrollTop:null;
     current=chosen;
-    rail.querySelector('[data-rail-year]').textContent=chosen.slice(0,4);rail.querySelector('.date-month').textContent=monthName(chosen);const n=counts.get(chosen)||0;rail.querySelector('.date-count').textContent=n+' '+(n===1?'post':'posts');
+    rail.querySelector('[data-rail-year]').textContent=chosen.slice(0,4);rail.querySelector('.date-month').textContent=monthName(chosen);
     const select=rail.querySelector('select');if(document.activeElement!==select)select.value=chosen;
     for(const b of buttons){const active=b.classList.contains('month-tick')&&b.dataset.date===chosen;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','date');else b.removeAttribute('aria-current');if(b.classList.contains('month-tick'))b.hidden=b.dataset.date.slice(0,4)!==year;else b.classList.toggle('current-year',b.dataset.date.slice(0,4)===year)}
     if(!track.clientHeight)return;
@@ -39,6 +39,6 @@ export function createDateRail(rows,headings){
     rail.style.setProperty('--archive-year-count',monthsPerYear.size);
     rail.style.setProperty('--archive-month-count',Math.max(...monthsPerYear.values()));
     rail.dataset.monthCounts=JSON.stringify(Object.fromEntries(counts));
-    rail.innerHTML=`<div class="date-context"><div data-rail-year></div><div class="date-month"></div><div class="date-count"></div></div><nav class="date-track" aria-label="Jump to a publication month">${buttons}</nav><select class="mobile-month" aria-label="Jump to publication month">${keys.map(k=>`<option value="${k}">${monthName(k)} ${k.slice(0,4)}</option>`).join('')}</select>`;position();update();window.enhanceDateRail?.(rail);
+    rail.innerHTML=`<div class="date-context"><div data-rail-year></div><div class="date-month"></div></div><nav class="date-track" aria-label="Jump to a publication month">${buttons}</nav><select class="mobile-month" aria-label="Jump to publication month">${keys.map(k=>`<option value="${k}">${monthName(k)} ${k.slice(0,4)}</option>`).join('')}</select>`;position();update();window.enhanceDateRail?.(rail);
   }};
 }

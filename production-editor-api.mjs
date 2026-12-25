@@ -14,6 +14,7 @@ export function validatePublicEntry(file,text,secrets=[]){
   if(file.startsWith('posts/')&&m.date===undefined)invalid();
   for(const field of ['date','updated'])if(m[field]!==undefined&&(m[field]===null||!Number.isFinite(new Date(m[field]).getTime())))invalid();
   for(const field of ['draft','unlisted','protected'])if(m[field]!==undefined&&m[field]!==false)throw new PublishError(400,'Only public entries can be published here. Keep private drafts outside the public repository.');
+  if(m.pinned!==undefined&&typeof m.pinned!=='boolean')invalid();
   for(const field of ['subtitle','description','image','thumbnail','pullQuote'])if(m[field]!==undefined&&typeof m[field]!=='string')invalid();
   if(m.externalUrl!==undefined&&m.externalUrl!==''&&!isExternalArticleUrl(m.externalUrl))invalid();
   if(m.readingMinutes!==undefined&&(!Number.isInteger(m.readingMinutes)||m.readingMinutes<=0))invalid();
