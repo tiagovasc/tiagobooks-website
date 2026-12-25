@@ -27,7 +27,8 @@ for(const row of document.querySelectorAll('.unified-nav,.tag-chips,#statusSeg')
 const more=document.querySelector('.nav-more'),moreButton=more?.querySelector('button');
 const phoneMenu=matchMedia('(max-width:760px)'),menuLinks=more?.querySelector('.nav-extra'),menuActions=document.querySelector('#siteShell .shell-actions'),actionsHome=menuActions?.parentElement;
 let menuDialog;
-function closeMore(){if(menuDialog?.open)menuDialog.close();moreButton?.setAttribute('aria-expanded','false')}
+// The bar is drawn again in the same frame the menu goes; the close event only comes a frame later.
+function closeMore(){if(menuDialog?.open){document.body.classList.remove('mobile-menu-open');menuDialog.close()}moreButton?.setAttribute('aria-expanded','false')}
 // The open menu is the bar itself, grown: it takes the bar's measured place, so nothing shifts at either end.
 const calmMenu=matchMedia('(prefers-reduced-motion:reduce)');
 let menuTimer=0;
@@ -42,10 +43,41 @@ function measureMenu(){if(menuDialog?.open)for(const part of menuDialog.querySel
 function foldMenu(){
   if(!menuDialog.open)return;
   if(calmMenu.matches||!phoneMenu.matches){closeMore();return}
-  menuDialog.scrollTop=0;menuDialog.classList.remove('is-open');clearTimeout(menuTimer);menuTimer=setTimeout(foldedMenu,420);
+  menuDialog.scrollTop=0;menuDialog.classList.remove('is-open');clearTimeout(menuTimer);menuTimer=setTimeout(foldedMenu,460);
 }
 function foldedMenu(){clearTimeout(menuTimer);if(menuDialog.open&&!menuDialog.classList.contains('is-open'))closeMore()}
+// Choosing a page keeps the menu in place; the page that opens draws the same menu in its first frame and folds it up,
+// so one page never cuts into another halfway. Browsers that cannot hold the first frame fold the menu at once instead.
+const CARRY='tiago-menu-carry',canCarry='onpagereveal' in window&&'blocking' in HTMLScriptElement.prototype;
+let arrived=false;
+function carryMenu(e,a){
+  if(!canCarry||calmMenu.matches||!phoneMenu.matches||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.origin!==location.origin||(a.target&&a.target!=='_self'))return false;
+  try{localStorage.setItem(CARRY,JSON.stringify({at:Date.now(),to:a.pathname,scroll:menuDialog.scrollTop}))}catch{return false}
+  clearTimeout(menuTimer);menuTimer=setTimeout(()=>{dropCarry();foldMenu()},8000);return true;
+}
+function dropCarry(){let carry=null;try{carry=JSON.parse(localStorage.getItem(CARRY));localStorage.removeItem(CARRY)}catch{}return carry}
+function openMenu(){
+  growFromBar();
+  menuDialog.querySelector('.mobile-menu-links').append(menuLinks);menuDialog.querySelector('.mobile-menu-utilities').append(menuActions);
+  moreButton.setAttribute('aria-expanded','true');if(innerWidth>document.documentElement.clientWidth)document.documentElement.style.scrollbarGutter='stable';
+  document.body.classList.add('mobile-menu-open');menuDialog.showModal();measureMenu();menuDialog.getBoundingClientRect();menuDialog.classList.add('is-open');
+}
+async function arriveWithMenu(carry){
+  arrived=true;menuDialog.classList.add('arriving','at-once');openMenu();menuDialog.scrollTop=carry.scroll||0;menuDialog.getBoundingClientRect();
+  // Lift it once the page behind is laid out and the pictures on its first screen are decoded, but never make anyone wait long for them.
+  const frame=()=>new Promise(requestAnimationFrame),until=performance.now()+1200;
+  await frame();while(document.documentElement.classList.contains('layout-pending')&&performance.now()<until)await frame();
+  const seen=[...document.images].filter(i=>{const r=i.getBoundingClientRect();return r.width&&r.bottom>0&&r.top<innerHeight&&!menuDialog.contains(i)});
+  await Promise.race([Promise.allSettled(seen.map(i=>i.decode())),new Promise(done=>setTimeout(done,700))]);
+  // One that is later still comes in softly instead of popping up under the moving menu.
+  for(const i of seen)if(!i.complete){i.style.opacity='0';const show=()=>{i.style.opacity='';i.animate([{opacity:0},{}],{duration:350,easing:'ease-out'})};i.decode().then(show,show)}
+  await frame();menuDialog.classList.remove('at-once');menuDialog.getBoundingClientRect();
+  if(menuDialog.open&&menuDialog.classList.contains('is-open'))foldMenu();
+}
 if(moreButton&&menuLinks&&menuActions){
+  addEventListener("pagereveal",e=>{const carry=dropCarry();if(!carry||Date.now()-carry.at>8000||carry.to!==location.pathname||calmMenu.matches||!phoneMenu.matches||menuDialog.open)return;const swap=e.viewTransition;if(swap){swap.ready.catch(()=>{});swap.skipTransition()}arriveWithMenu(carry)});
+  // The page left behind is kept for Back with its menu closed.
+  addEventListener('pagehide',()=>{if(menuDialog.open){arrived=true;closeMore()}});
   menuDialog=document.createElement('dialog');menuDialog.id='mobileSiteMenu';menuDialog.setAttribute('aria-label','Website menu');
   menuDialog.innerHTML='<span class="shell-brand mobile-menu-name" aria-hidden="true"></span><button type="button" class="mobile-menu-close" aria-label="Close website menu" autofocus><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14"/><path d="M3 10h14"/><path d="M3 15h14"/></svg></button><nav class="mobile-menu-links" aria-label="Website sections"></nav><div class="mobile-menu-utilities"></div>';
   menuDialog.querySelector('.mobile-menu-name').textContent=document.querySelector('.shell-brand')?.textContent||'';
@@ -53,24 +85,21 @@ if(moreButton&&menuLinks&&menuActions){
   moreButton.addEventListener('click',()=>{
     if(!phoneMenu.matches)return;
     if(menuDialog.open){foldMenu();return}
-    growFromBar();
-    menuDialog.querySelector('.mobile-menu-links').append(menuLinks);menuDialog.querySelector('.mobile-menu-utilities').append(menuActions);
-    moreButton.setAttribute('aria-expanded','true');if(innerWidth>document.documentElement.clientWidth)document.documentElement.style.scrollbarGutter='stable';
-    document.body.classList.add('mobile-menu-open');menuDialog.showModal();measureMenu();menuDialog.getBoundingClientRect();menuDialog.classList.add('is-open');
+    openMenu();
   });
   menuDialog.querySelector('.mobile-menu-close').addEventListener('click',()=>{if(menuDialog.classList.contains('is-open'))foldMenu();else{clearTimeout(menuTimer);menuDialog.classList.add('is-open')}});
   menuDialog.addEventListener('cancel',e=>{e.preventDefault();foldMenu()});
-  menuDialog.addEventListener('transitionend',e=>{if(e.target===menuDialog&&e.pseudoElement==='::before'&&e.propertyName==='height')foldedMenu()});
+  menuDialog.addEventListener('transitionend',e=>{if(e.target===menuDialog&&e.pseudoElement==='::before'&&e.propertyName==='transform')foldedMenu()});
   menuDialog.addEventListener('keydown',e=>{
     if(e.key!=='Tab')return;
     const controls=[...menuDialog.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]')].filter(el=>el.getClientRects().length&&!el.hidden),first=controls[0],last=controls.at(-1);
     if((e.shiftKey&&document.activeElement===first)||(!e.shiftKey&&document.activeElement===last)){e.preventDefault();(e.shiftKey?last:first)?.focus()}
   });
-  menuDialog.addEventListener('close',()=>{clearTimeout(menuTimer);menuDialog.classList.remove('is-open');document.documentElement.style.scrollbarGutter='';more.insertBefore(menuLinks,menuDialog);actionsHome.append(menuActions);document.body.classList.remove('mobile-menu-open');moreButton.setAttribute('aria-expanded','false');if(phoneMenu.matches)moreButton.focus({preventScroll:true})});
-  menuDialog.addEventListener('click',e=>{if(e.target.closest('a[href]'))foldMenu();else if(e.target===menuDialog){const r=menuDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)foldMenu()}});
+  menuDialog.addEventListener('close',()=>{clearTimeout(menuTimer);menuDialog.classList.remove('is-open','arriving','at-once');document.documentElement.style.scrollbarGutter='';more.insertBefore(menuLinks,menuDialog);actionsHome.append(menuActions);document.body.classList.remove('mobile-menu-open');moreButton.setAttribute('aria-expanded','false');const quiet=arrived;arrived=false;if(quiet)document.activeElement?.blur?.();else if(phoneMenu.matches)moreButton.focus({preventScroll:true})});
+  menuDialog.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a){if(!carryMenu(e,a))foldMenu()}else if(e.target===menuDialog){const r=menuDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)foldMenu()}});
 }
 phoneMenu.addEventListener('change',closeMore);
-window.addEventListener('pageshow',closeMore);
+window.addEventListener('pageshow',e=>{if(e.persisted||!arrived)closeMore()});
 window.addEventListener('resize',measureMenu);
 
 // Keep the month picker available on scroll-up, without covering text on scroll-down.

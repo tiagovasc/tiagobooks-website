@@ -1,5 +1,6 @@
 ---
 // Shared body for posts and pages: normal render, or encrypted payload for protected entries.
+import { paintingCredit } from '../lib/painting-credit.mjs';
 import { render } from 'astro:content';
 import { encryptHtml, markdownToHtml, sitePassword } from '../lib/protect';
 import { longDate, tagSlug, getListedPosts } from '../lib/content';
@@ -78,6 +79,7 @@ const jsonLd = kind === 'post' && !d.protected ? {
   mainEntityOfPage: new URL(path, site.url).toString(),
   ...(image ? { image: new URL(image, site.url).toString() } : {}),
 } : undefined;
+const credit = art && paintingCredit(art);
 ---
 <Base
   title={title}
@@ -98,7 +100,7 @@ const jsonLd = kind === 'post' && !d.protected ? {
     <header class:list={['entry-head', lead && `entry-head-${lead.shape}`, lead && hasContents && 'beside-contents']} style={lead?.style} {...thumbMeta}>
     {lead && <figure class="entry-painting" id="opening-painting" data-pagefind-ignore>
       <div><img src={d.image} alt={art.alt} width={art.width} height={art.height} loading="eager" fetchpriority="high" /></div>
-      <figcaption><cite>{art.title}</cite>, {art.artist}{art.year && `, ${art.year}`}</figcaption>
+      <figcaption><cite>{credit.title}</cite>{credit.artist && ` by ${credit.artist}`}{credit.year && ` (${credit.year})`}</figcaption>
     </figure>}
     <div class="entry-heading">
     {kind === 'post' && <div class="entry-meta-top" data-pagefind-ignore>{tags.map((t:string)=><a href={tagHref(t)}>{t}</a>)}<time datetime={d.date.toISOString()}>{longDate(d.date)}</time>{!d.protected&&!d.externalUrl&&<span>{readingMinutes(entry.body)} min read</span>}</div>}

@@ -80,6 +80,12 @@ const activeTag = path.startsWith('/tag/') ? decodeURIComponent(path.slice(5)) :
     <link rel="icon" href="/favicon.svg?v=quill-20261106" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico?v=quill-20261106" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=quill-20261106" sizes="180x180" />
+    <!-- In the head so that, when a menu is carried over from the last page, the first frame can wait until the header script has opened it. -->
+    <script is:inline src="/js/enhancements.js" defer></script>
+    <script is:inline src="/js/library-warm.js" defer></script>
+    <script is:inline src="/unified.js" defer></script>
+    <script is:inline>try{if(localStorage.getItem('tiago-menu-carry')&&'blocking' in HTMLScriptElement.prototype)document.write('<script src="/js/first-frame.js" defer blocking="render"><\/script>')}catch{}</script>
+    <script is:inline src="/feel.js" defer></script>
   </head>
   <body class="writing-site">
     <div id="top"></div>
@@ -97,9 +103,5 @@ const activeTag = path.startsWith('/tag/') ? decodeURIComponent(path.slice(5)) :
     </main>
     <Fragment set:html={renderSiteFooter()} />
     {site.footerHtml && <div class="site-footer-html" set:html={site.footerHtml} />}
-    <script is:inline src="/js/enhancements.js" defer></script>
-    <script is:inline src="/js/library-warm.js" defer></script>
-  <script is:inline src="/unified.js" defer></script>
-  <script is:inline src="/feel.js" defer></script>
   </body>
 </html>

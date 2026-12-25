@@ -702,12 +702,15 @@ body.tbr-mode .library-tools #statusSeg{display:flex!important}
 /* Final phone panel/list checks. */
 /* Approved option 02: name plus an icon-only trigger; utilities live in the phone modal. */
 body.mobile-menu-open{overflow:hidden}
-#mobileSiteMenu{position:fixed;inset:var(--bar-y,8px) auto auto var(--bar-x,8px);margin:0;box-sizing:border-box;width:var(--bar-w,calc(100% - 16px));max-width:none;height:calc(100dvh - 2*var(--bar-y,8px));max-height:none;padding:var(--in-top,6px) var(--in-right,20px) 12px var(--in-left,20px);border:0;border-radius:18px;background:none;color:var(--ink);font:14px/1.5 var(--font);overflow:auto;overscroll-behavior:contain}
+#mobileSiteMenu{position:fixed;inset:var(--bar-y,8px) auto auto var(--bar-x,8px);margin:0;box-sizing:border-box;width:var(--bar-w,calc(100% - 16px));max-width:none;height:calc(100dvh - 2*var(--bar-y,8px));max-height:none;padding:var(--in-top,6px) var(--in-right,20px) 12px var(--in-left,20px);border:0;border-radius:18px;background:none;color:var(--ink);font:14px/1.5 var(--font);overflow:auto;overscroll-behavior:contain;--fold:calc(100dvh - 2*var(--bar-y,8px) - var(--bar-h,56px));clip-path:inset(-1px -1px -40px round 19px)}
 /* Three rows with equal outer ones: the page list sits in the middle of the screen, the icons at the bottom. */
 #mobileSiteMenu[open]{display:grid;grid-template-rows:minmax(52px,1fr) auto minmax(60px,1fr)}
-/* The panel starts as the bar, to the pixel, and only its height changes. The bar itself is not drawn meanwhile, so no edge shows twice. */
-#mobileSiteMenu::before{content:"";position:fixed;z-index:-1;left:var(--bar-x,8px);top:var(--bar-y,8px);width:var(--bar-w,calc(100% - 16px));height:var(--bar-h,56px);border-radius:18px;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 12px 28px -20px #0004;pointer-events:none}
-#mobileSiteMenu.is-open::before{height:calc(100dvh - 2*var(--bar-y,8px))}
+/* The panel is one finished sheet that slides out from behind the bar's own rounded top (the clip above), so the phone never redraws it while it moves,
+   even with a page loading behind. Folded, it is the bar to the pixel. The bar itself is not drawn meanwhile, so no edge shows twice. */
+#mobileSiteMenu::before{content:"";position:fixed;z-index:-1;left:var(--bar-x,8px);top:calc(var(--bar-y,8px) - 40px);width:var(--bar-w,calc(100% - 16px));height:calc(100dvh - 2*var(--bar-y,8px) + 40px);transform:translateY(calc(-1*var(--fold)));border-radius:18px;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 12px 28px -20px #0004;pointer-events:none}
+#mobileSiteMenu.is-open::before{transform:none}
+/* The line along the top of the bar, which the clip would otherwise hide. */
+#mobileSiteMenu::after{content:"";position:fixed;left:var(--bar-x,8px);top:var(--bar-y,8px);width:var(--bar-w,calc(100% - 16px));height:var(--bar-h,56px);border-radius:18px;box-shadow:0 0 0 1px var(--line);clip-path:inset(-1px -1px 60%);pointer-events:none}
 #mobileSiteMenu :is(.mobile-menu-links,.mobile-menu-utilities){clip-path:inset(-20px -20px calc(var(--end,0px) - var(--bar-h,56px)) -20px)}
 #mobileSiteMenu.is-open :is(.mobile-menu-links,.mobile-menu-utilities){clip-path:inset(-20px -20px min(-20px,var(--end,0px) - 100dvh + 2*var(--bar-y,8px)) -20px)}
 body.mobile-menu-open #siteShell{background:none;box-shadow:none}
@@ -720,7 +723,8 @@ body.mobile-menu-open #siteShell :is(.shell-top>.shell-brand,.nav-more-toggle){o
 #mobileSiteMenu .shell-action svg{width:22px;height:22px}
 #mobileSiteMenu .nav-extra{position:static;display:flex;flex-direction:column;gap:0;width:100%;min-width:0;max-height:none;margin:0;padding:0;overflow:visible;background:transparent;box-shadow:none;border:0;border-radius:0;list-style:none}
 #mobileSiteMenu .nav-extra li:last-child a{border-bottom:0}
-#mobileSiteMenu::backdrop{background:#0004;backdrop-filter:blur(3px);opacity:0}
+/* Plain page colour, not a blur: a blur is recomputed for every frame of the page behind it. The page then fades up as the menu folds. */
+#mobileSiteMenu::backdrop{background:#0004;background:var(--page,#0004);opacity:0}
 #mobileSiteMenu.is-open::backdrop{opacity:1}
 #mobileSiteMenu:not(.is-open) :is(.nav-extra li,.shell-actions){opacity:0;pointer-events:none}
 #mobileSiteMenu .shell-action[hidden]{display:none}
@@ -729,7 +733,7 @@ body.mobile-menu-open #siteShell :is(.shell-top>.shell-brand,.nav-more-toggle){o
 #mobileSiteMenu .nav-extra a[aria-current=page]{color:var(--accent);font-weight:600;background:transparent}
 #mobileSiteMenu :is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 @media(max-width:760px){
- .mobile-nav-ready .site-shell .shell-top>.shell-actions{display:none}
+ :is(.mobile-nav-ready,html.layout-pending) .site-shell .shell-top>.shell-actions{display:none}
  .site-shell .unified-nav{justify-content:flex-end}
  .site-shell .nav-more-toggle{width:44px;height:44px;padding:10px;gap:0}
  .site-shell .nav-more-toggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
@@ -885,15 +889,19 @@ body:is([data-tab=reading],[data-tab=next]) .gh>:not(.sr){visibility:hidden}
 .entry-head-wide .entry-painting>div{aspect-ratio:var(--art-ratio)}
 .entry-head-tall .entry-painting>div{aspect-ratio:var(--art-ratio);max-height:460px}
 @media(min-width:761px){
-  .entry-head-tall{display:grid;grid-template-columns:minmax(0,1fr) min(290px,var(--art-width));gap:40px;align-items:center;margin-bottom:30px}
-  .entry-head-tall .entry-painting{order:2;margin:0}
+  /* A tall painting is set into the text like a plate in a book: the title starts level with it and the article runs beside it, then under it. */
+  .h-entry:has(>.entry-head-tall){isolation:isolate}
+  .entry-head-tall{display:contents}
+  .entry-head-tall .entry-painting{float:right;width:min(290px,42%,var(--art-width));margin:6px 0 22px 40px}
+  .entry-head-tall .entry-heading{margin-bottom:26px}
   .entry-head-tall .entry-title{margin-bottom:0}
+  /* Pictures, players, tables and code keep the full width, so they wait until the painting ends. */
+  .entry-head-tall~.e-content :is(figure,iframe,video,table,pre),.entry-head-tall~:not(.e-content){clear:right}
 }
 @media(min-width:1101px){
   .entry-head-wide .entry-painting{width:min(100% + 220px,var(--art-width),500px*var(--art-ratio));margin-left:min(0px,(100% - min(100% + 220px,var(--art-width),500px*var(--art-ratio)))/2)}
-  .entry-head-tall{margin-right:-110px}
-  /* The contents list stands in that margin. */
-  .entry-head-tall.beside-contents{margin-right:0}
+  /* Without a contents list beside the text, the painting reaches into that margin. */
+  .entry-head-tall:not(.beside-contents) .entry-painting{margin-right:-110px}
   .entry-head-wide.beside-contents .entry-painting{width:min(100%,var(--art-width),500px*var(--art-ratio));margin-left:0}
 }
 /* The newest post leads the Blog; the rest of the list keeps its rows. A tag filter returns it to a plain row. */
@@ -1107,15 +1115,17 @@ html:has(.zoom-dialog[open]){overflow:hidden;scrollbar-gutter:auto}
     :is(#browseSheet,#dateSheet) .browse-heading{position:relative;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
     :is(#browseSheet,#dateSheet) .browse-heading::before{content:"";position:absolute;left:50%;top:-13px;width:36px;height:4px;margin-left:-18px;border-radius:4px;background:var(--line-2,var(--muted));opacity:.8}
     /* The bar at the top grows into the menu. */
-    #mobileSiteMenu::before{transition:height .26s cubic-bezier(.3,.7,.2,1);will-change:height}
-    #mobileSiteMenu.is-open::before{transition:height .44s var(--spring)}
-    #mobileSiteMenu .mobile-menu-links{transition:clip-path .26s cubic-bezier(.3,.7,.2,1)}
+    #mobileSiteMenu{--fold-ease:cubic-bezier(.35,.05,.1,1)}
+    #mobileSiteMenu::before{transition:transform .36s var(--fold-ease);will-change:transform}
+    #mobileSiteMenu.is-open::before{transition:transform .44s var(--spring)}
+    /* Closing, the links ride up with the sheet and fade; opening, its edge uncovers them. */
+    #mobileSiteMenu :is(.mobile-menu-links,.mobile-menu-utilities){transition:transform .36s var(--fold-ease),clip-path 0s .36s;will-change:transform}
+    #mobileSiteMenu:not(.is-open) :is(.mobile-menu-links,.mobile-menu-utilities){transform:translateY(calc(-1*var(--fold)))}
     #mobileSiteMenu.is-open .mobile-menu-links{transition:clip-path .44s var(--spring)}
-    #mobileSiteMenu::backdrop{transition:opacity .24s}
+    #mobileSiteMenu::backdrop{transition:opacity .34s ease-out}
     #mobileSiteMenu .mobile-menu-close path{transition:transform .26s cubic-bezier(.3,.7,.2,1),opacity .12s}
     #mobileSiteMenu.is-open .mobile-menu-close path{transition:transform .34s var(--spring),opacity .12s}
-    #mobileSiteMenu :is(.nav-extra li,.shell-actions){transition:opacity .12s,transform 0s .13s}
-    #mobileSiteMenu .mobile-menu-utilities{transition:clip-path .26s cubic-bezier(.3,.7,.2,1)}
+    #mobileSiteMenu :is(.nav-extra li,.shell-actions){transition:opacity .09s,transform 0s .36s}
     #mobileSiteMenu.is-open .mobile-menu-utilities{transition:clip-path .44s var(--spring)}
     #mobileSiteMenu:not(.is-open) :is(.nav-extra li,.shell-actions){transform:translateY(-12px)}
     #mobileSiteMenu.is-open :is(.nav-extra li,.shell-actions){transition:opacity .22s ease-out,transform .4s var(--spring);transition-delay:calc(50ms + var(--turn,8)*28ms)}
@@ -1204,3 +1214,12 @@ dialog.drawer.fades.open{opacity:1}
 @media(max-width:760px) and (max-height:640px){#mobileSiteMenu .nav-extra a{min-height:0;padding:clamp(6px,1.5dvh,11px) 10px;font-size:18px}}
 @media(pointer:coarse) and (min-width:761px){.tab-pills button{position:relative}.tab-pills button::before{content:"";position:absolute;inset:-8px -3px}}
 @media(max-width:360px){#tbrDialog .tbr-detail{grid-template-columns:72px minmax(0,1fr);gap:14px;padding:16px}#tbrDialog .facts{grid-template-columns:72px minmax(0,1fr);gap:4px 10px;font-size:13px}}
+
+/* From page to page on a phone (25 Dec 2026): the menu is carried over and folds up from the new page (public/unified.js); other links let the new page fade in over the old. */
+#mobileSiteMenu.at-once,#mobileSiteMenu.at-once *,#mobileSiteMenu.at-once::before,#mobileSiteMenu.at-once::backdrop{transition:none!important}
+#mobileSiteMenu.arriving :focus-visible{outline:none}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+  ::view-transition-old(root){opacity:1}
+  ::view-transition-new(root){animation:page-in .24s ease both}
+  @keyframes page-in{from{opacity:0}}
+}

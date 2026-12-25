@@ -19,6 +19,7 @@ const ASSETS=[
   ['/js/enhancements.js','dist/js/enhancements.js'],
   ['/js/library-warm.js','dist/js/library-warm.js'],
   ['/js/painting-move.js','dist/js/painting-move.js'],
+  ['/js/first-frame.js','dist/js/first-frame.js'],
 ];
 const quoted=url=>new RegExp(`(["'])${url.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\1`,'g');
 const versions=new Map();

@@ -1,3 +1,4 @@
+import {paintingCredit} from '../src/lib/painting-credit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
@@ -64,7 +65,7 @@ test('each essay opens with its credited painting once, outside its own text and
     if(figures.length){
       const img=walk(figures[0]).find(n=>n.nodeName==='img');
       assert.equal(attr(img,'src'),data.image,slug);assert.equal(attr(img,'alt'),data.artwork.alt,slug);
-      assert.ok(text(figures[0]).includes(data.artwork.title)&&text(figures[0]).includes(data.artwork.artist),slug+' credit');
+      const {title,artist,year}=paintingCredit(data.artwork);assert.equal(text(figures[0]).trim(),title+(artist&&` by ${artist}`)+(year&&` (${year})`),slug+' credit');
     }
     for(const name of ['og:image','twitter:image']){
       const meta=nodes.find(n=>n.nodeName==='meta'&&(attr(n,'property')===name||attr(n,'name')===name));

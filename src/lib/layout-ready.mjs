@@ -11,6 +11,8 @@ export function layoutGuard(){
     requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'));requestAnimationFrame(reveal);});
   }
   window.SiteLayout={ready(){frame=true;flush();}};
+  // A page that is complete before its first frame shows complete, instead of flashing empty for two frames.
+  window.addEventListener('pagereveal',()=>{if(!finished&&dom&&frame){window.dispatchEvent(new Event('resize'));reveal();}},{once:true});
   document.addEventListener('DOMContentLoaded',()=>{dom=true;flush();},{once:true});
   window.addEventListener('pageshow',event=>{if(event.persisted)reveal();});
   flush();
