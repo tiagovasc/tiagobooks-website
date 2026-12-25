@@ -12,6 +12,12 @@ export const pinnedPosts = posts => posts.filter(p => p.data.pinned);
 export const visibleTags = tags => BLOG_SECTIONS.filter(tag => tags.includes(tag));
 export const displayTitle = title => title.trim().replace(/^Podcast:\s*/i, '').replace(/^In Search of the Infinite\s+-\s+/, 'In Search of the Infinite: ');
 
+// "Title: subtitle" in two parts, for the Blog's cards and a post's own title. A post with its own subtitle keeps its title whole.
+export function splitTitle(title, subtitle = '') {
+  const cut = subtitle ? -1 : title.indexOf(': ');
+  return cut > 0 ? [title.slice(0, cut), title.slice(cut + 2)] : [title, ''];
+}
+
 export function readingMinutes(body='') {
   const text=plainText(body.replace(/```[\s\S]*?```/g,' ').replace(/<[^>]*>/g,' ')
     .replace(/^\s*https?:\/\/\S+\s*$/gm,' ').replace(/\$\$[\s\S]*?\$\$/g,' ')

@@ -6,7 +6,7 @@ import { encryptHtml, markdownToHtml, sitePassword } from '../lib/protect';
 import { longDate, cardDate, tagSlug, getAllPosts } from '../lib/content';
 import Base from './Base.astro';
 import { relatedPosts } from '../lib/related-posts';
-import { displayTitle, visibleTags, readingMinutes, postSummary, openingSubtitle, BLOG_VISIBILITY } from '../lib/post-presentation.mjs';
+import { displayTitle, splitTitle, visibleTags, readingMinutes, postSummary, openingSubtitle, BLOG_VISIBILITY } from '../lib/post-presentation.mjs';
 import site from '../lib/site-config.mjs';
 import { SECTION_ART } from '../lib/section-art.mjs';
 import { TITLE_CARD_CROPS } from '../lib/title-card-crops.mjs';
@@ -71,6 +71,8 @@ const lead = art && d.image && !opensWithPicture ? {
 // The text's own first line ("A book review of ...") is the card's subtitle, so it is not shown twice.
 const lifted = lead && !d.subtitle ? openingSubtitle(entry) : '';
 const subtitle = d.subtitle || lifted;
+// The part after the colon is set as a subtitle. The colon stays in the heading for search, copying and screen readers.
+const [mainTitle, titleRest] = kind === 'post' && !isEpisode ? splitTitle(title, subtitle) : [title, ''];
 // The picture shown beside this post in search results.
 const thumb = kind === 'post' && !noindex ? d.thumbnail || d.artwork?.thumbnail || d.image : undefined;
 const thumbMeta = thumb ? { 'data-pagefind-meta': 'thumb[data-thumb], crop[data-crop]', 'data-thumb': thumb, 'data-crop': `${d.thumbnailCrop?.x ?? 50}% ${d.thumbnailCrop?.y ?? 50}%` } : {};
@@ -114,7 +116,7 @@ const credit = art && paintingCredit(art);
     </figure>}
     <div class="entry-heading">
     {kind === 'post' && <div class="entry-meta-top" data-pagefind-ignore>{tags.map((t:string)=><a href={tagHref(t)}>{t}</a>)}<time datetime={d.date.toISOString()}>{lead ? cardDate(d.date) : longDate(d.date)}</time>{!d.protected&&!d.externalUrl&&<span>{readingMinutes(entry.body)} min read</span>}</div>}
-    <h1 class="entry-title p-name" data-pagefind-meta="title">{title}</h1>
+    <h1 class="entry-title p-name" data-pagefind-meta="title">{mainTitle}{titleRest && <><span class="sr-only">: </span><span class="title-rest">{titleRest}</span></>}</h1>
     {subtitle && !d.protected && <p class="entry-subtitle" data-pagefind-ignore={lifted ? '' : undefined}>{subtitle}</p>}
     {kind === 'post' && <p class="entry-meta" hidden data-pagefind-ignore>
       <time class="dt-published" datetime={d.date.toISOString()}>{longDate(d.date)}</time>

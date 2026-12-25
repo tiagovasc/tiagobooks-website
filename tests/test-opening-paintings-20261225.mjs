@@ -79,3 +79,15 @@ test('the light around a card is a small ready-made picture, never a live blur',
   }
   assert.ok(cards>80);
 });
+test('a title with a colon shows its second part as a subtitle, the same on the card and in the list',()=>{
+  const blog=readFileSync('dist/blog.html','utf8');let split=0;
+  for(const file of readdirSync(dir).filter(f=>f.endsWith('.html'))){
+    const html=readFileSync(new URL(file,dir),'utf8'),h1=html.match(/<h1 class="entry-title[^>]*>([\s\S]*?)<\/h1>/)[1],text=h1.replace(/<[^>]+>/g,'');
+    if(html.includes('Back to all episodes'))continue;
+    if(!text.includes(': ')||html.includes('class="entry-subtitle"')){assert.ok(!h1.includes('title-rest'),file);continue}
+    const [,main,rest]=h1.match(/^([\s\S]*?)<span class="sr-only">: <\/span><span class="title-rest">([\s\S]*?)<\/span>$/)||[];assert.ok(main&&rest,file);assert.ok(!/<|: /.test(main),file);split++;
+    const card=blog.slice(blog.indexOf(`data-entry="${file.slice(0,-5)}"`));assert.equal(card.match(/class="p-name u-url"[^>]*>([^<]*)</)[1],main,file);
+    const title=html.match(/<title>([\s\S]*?) · /)[1];assert.equal(title,text,file+' keeps its full title');
+  }
+  assert.ok(split>=10,String(split));
+});

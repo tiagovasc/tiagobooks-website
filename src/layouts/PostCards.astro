@@ -3,7 +3,7 @@
 // choose between them with "blogLayout" in src/data/site.json ("cards" or "list").
 import { shortDate, yearOf, tagSlug, monthOf, type Post } from '../lib/content';
 import { parseFragment } from 'parse5';
-import { displayTitle, postSubtitle, visibleTags } from '../lib/post-presentation.mjs';
+import { displayTitle, postSubtitle, splitTitle, visibleTags } from '../lib/post-presentation.mjs';
 import { postHref } from '../lib/linked-post.mjs';
 interface Props { posts: Post[] }
 const { posts } = Astro.props;
@@ -16,11 +16,9 @@ const plain=(md:string)=>decodeEntities(md
   .replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/^\s*(#{1,6}|>|[-*+]|\d+\.)\s+/gm,'').replace(/^\s*https?:\/\/\S+\s*$/gm,' ')
   .replace(/[*_`~]/g,'').replace(/\$\$[\s\S]*?\$\$/g,' '));
 function details(p:Post){
-  const title=displayTitle(p.data.title), cut=title.indexOf(': ');
-  const subtitle=postSubtitle(p);
-  const split=!subtitle&&cut>0&&!p.data.tags.includes('Podcast');
-  const heading=split?title.slice(0,cut):title;
-  let sub=decodeEntities(subtitle||(split?title.slice(cut+2):'')||p.data.description||'').replace(/\s+/g,' ').trim();
+  const title=displayTitle(p.data.title), subtitle=postSubtitle(p);
+  const [heading,rest]=p.data.tags.includes('Podcast')?[title,'']:splitTitle(title,subtitle);
+  let sub=decodeEntities(subtitle||rest||p.data.description||'').replace(/\s+/g,' ').trim();
   const text=p.data.protected?'':plain(p.body||'');
   if(!sub&&text){const para=text.split(/\n\s*\n/).map(s=>s.replace(/\s+/g,' ').trim()).find(s=>s.length>40)||'';const end=[...para.matchAll(/[.!?](?=\s+[A-Z"“‘(]|\s*$)/g)].find(m=>!/(^|\s)([A-Z]|Dr|Mr|Mrs|Ms|St|vs|e\.g|i\.e)$/.test(para.slice(0,m.index)));const sentence=(end?para.slice(0,end.index+1):para).trim();sub=sentence.length>150?sentence.slice(0,147).replace(/\s+\S*$/,'')+'…':sentence}
   const words=text.split(/\s+/).filter(Boolean).length;

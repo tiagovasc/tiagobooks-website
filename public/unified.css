@@ -1278,3 +1278,7 @@ dialog.drawer.fades.open{opacity:1}
 @media(hover:hover){.section-tools .back-to-blog:hover{color:var(--ink)}.back-to-blog:hover svg{transform:translateX(-3px)}}
 @media(max-width:760px){.section-tools .back-to-blog{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.back-to-blog svg{transition:none}}
+/* The part of a post's title after the colon, set as its subtitle (25 Dec 2026). */
+.entry-title .title-rest{display:block;margin-top:10px;color:var(--muted);font:400 20px/1.4 var(--font);letter-spacing:0;text-wrap:balance}
+.entry-painting~.entry-heading .title-rest{margin-top:8px;color:#e8e2d8;font-size:17px}
+@media(min-width:761px){.entry-painting~.entry-heading .title-rest{font-size:20px}}
