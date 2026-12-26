@@ -58,10 +58,10 @@ test('the About page shows the portrait, both supervisors and every authored par
     const words=paragraph.replace(/[_*]/g,'').slice(0,40).trim();assert.equal(text.split(words).length,2,words);
   }
 });
-test('Subscribe sits before About in every menu and opens Substack in a new tab',()=>{
+test('Subscribe sits before About in every menu and opens Substack in the same tab',()=>{
   for(const file of ['dist/blog.html','dist/pages/about.html','dist/library.html']){
     const nav=read(file).match(/<nav class="unified-nav"[\s\S]*?<\/nav>/)[0],items=[...nav.matchAll(/<a ([^>]*)>([^<]+)<\/a>/g)];
     assert.deepEqual(items.slice(-2).map(m=>m[2]),['Subscribe','About'],file);
-    assert.match(items.at(-2)[1],/href="https:\/\/tiagovf\.substack\.com\/subscribe" target="_blank" rel="noopener"/);
+    assert.match(items.at(-2)[1],/href="https:\/\/tiagovf\.substack\.com\/subscribe" target="_self"/);
   }
 });
