@@ -73,7 +73,7 @@ import Base from '../layouts/Base.astro';
     const start=new URL(location.href);$('ss-q').value=start.searchParams.get('q')||'';const s=start.searchParams.get('scope');if(s&&s!=='pages'&&LABEL[s])scope=s;
     for(const b of document.querySelectorAll<HTMLElement>('[data-scope]'))b.setAttribute('aria-pressed',String(b.dataset.scope===scope));
     loadPagefind().catch(()=>{});if($('ss-q').value)run();
-    // The attribute alone is sometimes ignored when arriving from another page.
-    else $('ss-q').focus({preventScroll:true});
+    // On a first visit the page is hidden until its styles arrive, and a hidden box cannot take the cursor: try again until it shows.
+    else{const until=performance.now()+4000;const ready=()=>{const now=document.activeElement;if(now&&now!==document.body)return;$('ss-q').focus({preventScroll:true});if(document.activeElement!==$('ss-q')&&performance.now()<until)requestAnimationFrame(ready)};ready()}
   </script>
 </Base>

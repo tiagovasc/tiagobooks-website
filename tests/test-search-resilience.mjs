@@ -23,7 +23,7 @@ function fixture(options={}){
   const scopes=['all','blog','podcast','library'].map(scope=>({...element(),dataset:{scope}}));
   const location={origin:'http://fixture',href:'http://fixture/search'};
   const network={library:[],...options};
-  const context=vm.createContext({document:{getElementById:k=>ids[k],querySelectorAll:()=>scopes,querySelector:()=>element()},
+  const context=vm.createContext({document:{getElementById:k=>ids[k],querySelectorAll:()=>scopes,querySelector:()=>element(),activeElement:ids['ss-q']},performance,
     location,history:{replaceState(_state,_unused,url){location.href=String(url)}},URL,setTimeout,clearTimeout,
     searchCatalogue,correctQuery,isKnownWord,titleWords,console,
     async fetch(url){if(url==='/search-words.json')return {ok:true,json:async()=>network.words||null};
