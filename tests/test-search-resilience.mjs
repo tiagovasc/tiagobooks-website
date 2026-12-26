@@ -17,7 +17,7 @@ const flush=()=>new Promise(r=>setImmediate(r));
 
 function fixture(options={}){
   const element=()=>({value:'',textContent:'',innerHTML:'',hidden:false,dataset:{},attributes:{},listeners:{},
-    addEventListener(type,fn){this.listeners[type]=fn},setAttribute(k,v){this.attributes[k]=v}});
+    addEventListener(type,fn){this.listeners[type]=fn},setAttribute(k,v){this.attributes[k]=v},focus(){}});
   const ids=Object.fromEntries(['ss-q','ss-status','ss-results','ss-form','ss-retry'].map(k=>[k,element()]));
   ids['ss-retry'].hidden=true;
   const scopes=['all','blog','podcast','library'].map(scope=>({...element(),dataset:{scope}}));
@@ -139,4 +139,13 @@ test('a misspelled search shows the corrected results and says so; a nonsense wo
   assert.match(f.ids['ss-results'].innerHTML,/Kierkegaard post/);assert.match(f.ids['ss-status'].textContent,/Showing results for “kierkegaard”/);assert.deepEqual([...new Set(asked)],['kierkegaard']);
   f.ids['ss-q'].value='zzqqxx';await f.app.run();await flush();
   assert.equal(f.ids['ss-results'].innerHTML,'');assert.match(f.ids['ss-status'].textContent,/No results/);assert.equal(asked.includes('zzqqxx'),false);
+});
+
+test('results stay on screen while the next letter is typed, and go when the box is emptied',async()=>{
+  const f=fixture({library:[book]});await f.app.run();await flush();
+  f.ids['ss-q'].value='fixture b';f.ids['ss-q'].listeners.input();
+  assert.match(f.ids['ss-results'].innerHTML,/Fixture book/);
+  f.ids['ss-q'].value='';f.ids['ss-q'].listeners.input();
+  assert.equal(f.ids['ss-results'].innerHTML,'');
+  await new Promise(r=>setTimeout(r,170));
 });

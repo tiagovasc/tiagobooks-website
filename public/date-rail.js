@@ -1,5 +1,6 @@
 // Publication archive: understated year context and native mobile month selection.
-const monthName=k=>new Date(Number(k.slice(0,4)),Number(k.slice(5,7))-1,1).toLocaleString('en',{month:'long'});
+const MONTHS='January February March April May June July August September October November December'.split(' ');
+const monthName=k=>MONTHS[Number(k.slice(5,7))-1]||k;
 export function createDateRail(rows,headings){
   const rail=document.createElement('aside');rail.className='date-rail editorial-rail';rail.setAttribute('aria-label','Publication date navigation');rail.hidden=true;document.body.append(rail);
   function position(){const content=document.querySelector('.post-cards,.site-list-of-posts');if(content)rail.style.setProperty('--archive-center',content.getBoundingClientRect().left/2+'px')}

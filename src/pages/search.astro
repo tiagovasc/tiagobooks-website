@@ -41,14 +41,14 @@ import Base from '../layouts/Base.astro';
     const bookRow=(b:any)=>`<a class="ss-row" href="/library#book/${encodeURIComponent(b.id)}"><span class="ss-cover">${b.cover?`<img src="/${esc(thumb(b.cover))}" data-full="/${esc(b.cover)}" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.full){this.src=this.dataset.full;this.removeAttribute('data-full')}else this.remove()">`:''}</span><span class="ss-text"><span class="ss-title">${esc(b.title||'Untitled')}</span>${b.author?`<span class="ss-meta">${esc(b.author)}</span>`:''}</span></a>`;
     const postRow=(d:any)=>`<a class="ss-row ss-post" href="${esc(d.url)}">${d.meta?.thumb?`<span class="ss-thumb"><img src="${esc(d.meta.thumb)}" alt="" loading="lazy" decoding="async" style="object-position:${esc(d.meta.crop||'50% 50%')}" onerror="this.remove()"></span>`:''}<span class="ss-text"><span class="ss-title">${esc(d.meta?.title||d.url)}</span>${d.excerpt?`<span class="ss-excerpt">${d.excerpt}</span>`:''}</span></a>`;
     async function run(){const q=$('ss-q').value.trim(),t=++token;const u=new URL(location.href);if(q)u.searchParams.set('q',q);else u.searchParams.delete('q');if(scope!=='all')u.searchParams.set('scope',scope);else u.searchParams.delete('scope');history.replaceState(null,'',u);
-      renderToken++;$('ss-retry').hidden=true;$('ss-results').innerHTML='';
+      renderToken++;$('ss-retry').hidden=true;
       if(q!==lastQuery){for(const k of Object.keys(limit))delete limit[k];lastQuery=q}
-      if(!q){last={};$('ss-status').textContent='';$('ss-results').setAttribute('aria-busy','false');return}
-      $('ss-status').textContent='Searching…';$('ss-results').setAttribute('aria-busy','true');
+      if(!q){last={};$('ss-results').innerHTML='';$('ss-status').textContent='';$('ss-results').setAttribute('aria-busy','false');return}
+      if(!$('ss-results').innerHTML)$('ss-status').textContent='Searching…';$('ss-results').setAttribute('aria-busy','true');
       try{const [words,all]=await Promise.all([siteWords(),library().catch(()=>null)]);
         const fixed=words?correctQuery(q,words,titleWords(all||[]),w=>!!all&&searchCatalogue(all,w).length>0):q;
         const [blog,podcast,pages]=await Promise.all(['Blog','Podcast','Pages'].map(section=>writing(fixed,section).catch(()=>null))),books=all&&searchCatalogue(all,fixed);
-        if(t!==token)return;corrected=fixed===q?'':fixed;last={blog,podcast,library:books,pages};await render()}catch(e){if(t===token){$('ss-status').textContent='Search is unavailable right now.';$('ss-retry').hidden=false;$('ss-results').setAttribute('aria-busy','false')}}}
+        if(t!==token)return;corrected=fixed===q?'':fixed;last={blog,podcast,library:books,pages};await render()}catch(e){if(t===token){$('ss-results').innerHTML='';$('ss-status').textContent='Search is unavailable right now.';$('ss-retry').hidden=false;$('ss-results').setAttribute('aria-busy','false')}}}
     async function render(){const t=token,r=++renderToken,s=scope,result=last;const current=()=>t===token&&r===renderToken;
       $('ss-results').setAttribute('aria-busy','true');
       const kinds=s==='all'?KINDS:[s];const found=(k:string)=>(k==='library'?result[k]?.length:result[k]?.total)||0;
@@ -67,9 +67,13 @@ import Base from '../layouts/Base.astro';
     $('ss-results').addEventListener('click',(e:any)=>{const b=e.target.closest('[data-more]');if(!b)return;const k=b.dataset.more;if(scope==='all')setScope(k);else{limit[k]=(limit[k]||40)+40;render()}});
     $('ss-form').addEventListener('submit',(e:Event)=>{e.preventDefault();clearTimeout(timer);run()});
     $('ss-retry').addEventListener('click',()=>{clearTimeout(timer);run()});
-    $('ss-q').addEventListener('input',()=>{clearTimeout(timer);token++;renderToken++;$('ss-results').innerHTML='';$('ss-retry').hidden=true;$('ss-status').textContent=$('ss-q').value.trim()?'Searching…':'';timer=setTimeout(run,140)});
+    $('ss-q').addEventListener('input',()=>{clearTimeout(timer);token++;renderToken++;$('ss-retry').hidden=true;
+      // The results stay while the next letter is typed, and are replaced in one go; clearing them made the list blink.
+      if(!$('ss-q').value.trim()){$('ss-results').innerHTML='';$('ss-status').textContent=''}else if(!$('ss-results').innerHTML)$('ss-status').textContent='Searching…';timer=setTimeout(run,140)});
     const start=new URL(location.href);$('ss-q').value=start.searchParams.get('q')||'';const s=start.searchParams.get('scope');if(s&&s!=='pages'&&LABEL[s])scope=s;
     for(const b of document.querySelectorAll<HTMLElement>('[data-scope]'))b.setAttribute('aria-pressed',String(b.dataset.scope===scope));
     loadPagefind().catch(()=>{});if($('ss-q').value)run();
+    // The attribute alone is sometimes ignored when arriving from another page.
+    else $('ss-q').focus({preventScroll:true});
   </script>
 </Base>

@@ -563,7 +563,7 @@ dialog.drawer,dialog.drawer::backdrop{right:calc(100% - 100vw)}
 .library-tools .spacer{display:none}.library-tools .n-row2{padding:4px 0}
 .library-intro{display:none}.tab-filters .browse-chips,.tab-filters .results{display:flex;flex:none;flex-wrap:nowrap;gap:8px;margin:0}.tab-filters .browse-chips button,.tab-filters .results button{display:inline-flex;align-items:center;gap:6px;min-height:30px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);padding:4px 12px;font:13px/1.2 var(--font);white-space:nowrap;cursor:pointer}
 #browseSheet{width:min(480px,calc(100vw - 32px));max-height:85dvh;margin:auto;padding:24px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;overflow:auto;overscroll-behavior:contain}
-#browseSheet::backdrop{background:#0009;backdrop-filter:blur(3px)}
+#browseSheet::backdrop{background:#0009}
 .browse-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.browse-heading h2{font-size:20px;margin:0}.browse-heading button{font-size:28px;background:none;border:0;color:inherit;width:44px;height:44px}
 #browseOptions{display:grid;gap:24px}.browse-section h3{font:500 13px/1.3 var(--font);color:var(--muted);margin:0 0 10px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}.opts .field{flex:1 1 160px}
@@ -626,7 +626,7 @@ body.tbr-mode #tbrMain{padding-bottom:24px}
 .collection-picker{display:block;margin-bottom:12px}.n-row2>.collection-picker{margin-bottom:0}
 .date-open,.date-up{display:none}
 #dateSheet{box-sizing:border-box;max-height:85dvh;width:min(480px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:24px;overflow:auto}
-#dateSheet::backdrop{background:#0009;backdrop-filter:blur(3px)}.date-year{padding:14px 0;border-bottom:1px solid var(--line)}
+#dateSheet::backdrop{background:#0009}.date-year{padding:14px 0;border-bottom:1px solid var(--line)}
 .date-year>button{display:flex;align-items:center;gap:16px;width:100%;text-align:left;font:500 17px var(--font)}.year-bar{height:4px;background:var(--accent);border-radius:3px;margin-left:auto}
 .date-year button{min-height:44px;background:transparent;color:var(--ink);border:0;cursor:pointer}.date-year>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.date-year>div button{padding:8px 10px;border:1px solid var(--line);border-radius:8px}.date-year small{color:var(--muted)}
 .chips-next{display:none;position:absolute;right:0;top:0;min-width:32px;min-height:44px;background:var(--page);color:var(--ink);border:0;font-size:26px;cursor:pointer}
@@ -670,7 +670,7 @@ body.tbr-mode .library-tools #statusSeg{display:flex!important}
 .library-tools .pill-select.icon-select>.i{display:block}
 @media(min-width:761px){body .grid,body .tbr-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #tbrDialog{inset:0;margin:auto;width:min(620px,calc(100vw - 36px));height:fit-content;max-height:calc(100dvh - 48px);border-radius:22px;box-shadow:0 24px 80px #0005}
-#tbrDialog::backdrop{background:#0007;backdrop-filter:blur(5px)}
+#tbrDialog::backdrop{background:#0008;backdrop-filter:none}
 @media(max-width:760px){
  .site-shell,body:has(.library-tools,.section-tools) .site-shell{padding-inline:20px}
  .site-shell .shell-top{gap:18px}
@@ -1293,3 +1293,15 @@ dialog.drawer.fades.open{opacity:1}
 .entry-title .title-rest{display:block;margin-top:10px;color:var(--muted);font:400 20px/1.4 var(--font);letter-spacing:0;text-wrap:balance}
 .entry-painting~.entry-heading .title-rest{margin-top:8px;color:#e8e2d8;font-size:17px}
 @media(min-width:761px){.entry-painting~.entry-heading .title-rest{font-size:20px}}
+/* 26 December 2026, site-wide check. Blurring the page behind a panel added about 100 ms to its first opening; it is only dimmed now. */
+/* The phone's date button has its own arrow beside it, so the old menu mark no longer sits on top of that arrow. */
+.date-rail:has(.date-open)::after{display:none}
+/* Keyboard outlines stay inside rows that scroll sideways, which cut off their top and bottom. */
+.ss-scopes button:focus-visible{outline-offset:-2px}
+:root:root .library-tools #statusSeg button:focus-visible{outline:none}
+.library-tools #statusSeg button:focus-visible::before{content:"";position:absolute;inset:8px -7px;border:2px solid var(--accent);border-radius:8px;pointer-events:none}
+.library-tools #statusSeg button:first-child:focus-visible::before{left:0}
+/* Results arrive above the closing painting without pushing it down the screen. */
+.writing-site:has(.ss-form) main{min-height:calc(100vh - 120px)}
+/* Footer links are easier to hit with a thumb; they look the same. */
+@media(max-width:760px){.footer-links{row-gap:18px}.footer-links a{padding:9px 0;margin:-9px 0}}

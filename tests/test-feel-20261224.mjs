@@ -46,3 +46,10 @@ test('between pages the menu line glides once, on every page',()=>{
   assert.doesNotMatch(move.match(/const glide = root\.animate\([\s\S]*?\);/)[0],/width:/);
   for(const f of ['blog.html','library.html','pages/about.html'])assert.match(read('dist/'+f),/<script src="\/js\/painting-move\.js\?v=/,f);
 });
+
+test('panels only dim the page, months are not spelled by the browser, and the phone date button has one arrow',()=>{
+  const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8'),sheet=read('public/unified.css');
+  assert.doesNotMatch(sheet,/#(?:browseSheet|dateSheet|tbrDialog)::backdrop\{[^}]*blur/);
+  assert.match(sheet,/\.date-rail:has\(\.date-open\)::after\{display:none\}/);
+  for(const p of ['library/index.html','public/date-rail.js'])assert.doesNotMatch(read(p),/toLocaleString\('en',\{month/);
+});

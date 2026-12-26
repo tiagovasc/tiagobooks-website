@@ -51,7 +51,8 @@ export function sortOptions(source) {
 }
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const number=n=>Number(n||0).toLocaleString('en-GB');
-export const tripMonthLabel=s=>new Intl.DateTimeFormat('en-GB',{month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(s.slice(0,7)+'-01T12:00:00Z'));
+const TRIP_MONTH=new Intl.DateTimeFormat('en-GB',{month:'short',year:'numeric',timeZone:'UTC'});
+export const tripMonthLabel=s=>TRIP_MONTH.format(new Date(s.slice(0,7)+'-01T12:00:00Z'));
 const date=tripMonthLabel;
 export function discoveryMonth(book,source='all'){
   const value=source==='bookshops'?(book.sightings?.[0]?.photographed_at||book.discovery_dates?.bookshops?.date):book.discovery_dates?.[source==='all'?book.chronology_source:source]?.date;

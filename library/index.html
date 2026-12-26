@@ -1938,7 +1938,9 @@ var SEED = [];
   }
   function positionTimeline(){var root=discoveryTimeline?$('tbrContent'):content,left=root?root.getBoundingClientRect().left:0;dateRail.style.setProperty('--archive-center',Math.max(84,(left||220)/2)+'px');}
   window.addEventListener('resize',positionTimeline);
-  function monthName(k){return /^\d{4}-\d{2}$/.test(k)?new Date(Number(k.slice(0,4)),Number(k.slice(5,7))-1,1).toLocaleString('en',{month:'long'}):k;}
+  // Asking the browser to spell each month cost half of the time the TBR tab took to open.
+  var MONTH_NAMES='January February March April May June July August September October November December'.split(' ');
+  function monthName(k){return /^\d{4}-\d{2}$/.test(k)?MONTH_NAMES[Number(k.slice(5,7))-1]||k:k;}
   function buildTimeline(warmCounts){
     var ownedWarm=!discoveryTimeline&&loadingLibrary&&warmPresentation;
     var aggregate=warmCounts||(discoveryTimeline&&discoveryTimeline.counts)||(ownedWarm&&ownedWarm.counts);
