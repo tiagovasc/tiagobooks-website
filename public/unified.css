@@ -1007,15 +1007,8 @@ html.layout-pending .entry-painting{visibility:visible}
 .writing-site .e-content .pull-quote p{margin:0;text-align:center;text-wrap:balance;font:400 clamp(25px,3.6vw,36px)/1.3 "Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;letter-spacing:-.3px;color:var(--ink)}
 @media(min-width:1101px){.writing-site .e-content .pull-quote{margin-inline:-50px}}
 
-/* Who wrote it, at the end of an essay. */
-.author-card{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:22px;align-items:center;margin:56px 0 0;padding:22px 24px;border-radius:14px;background:var(--surface);font-family:var(--font)}
-.author-card img{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover}
-.author-card p{margin:0;font-size:15px;line-height:1.5;color:var(--muted)}
-.author-card .author-name{margin-bottom:3px;font-size:18px;font-weight:650}
-.author-name a{color:var(--ink);text-decoration:none}.author-name a:hover{text-decoration:underline;text-decoration-color:var(--sage);text-underline-offset:4px}
-.author-subscribe,.site-footer .footer-subscribe{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--page);font:600 14px/1 var(--font);text-decoration:none}
-.author-subscribe:hover{background:var(--brand);color:var(--brand-ink)}
-@media(max-width:560px){.author-card{grid-template-columns:64px minmax(0,1fr);gap:14px 16px;padding:18px}.author-card img{width:64px;height:64px}.author-subscribe{grid-column:2;justify-self:start}}
+/* The Subscribe button in the closing painting. */
+.site-footer .footer-subscribe{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--page);font:600 14px/1 var(--font);text-decoration:none}
 
 /* The printed book: page edges, a spine and a little warm light. */
 a.bk-cover{position:relative;border-radius:2px 5px 5px 2px;box-shadow:2px 2px 0 #cfc8b8,4px 4px 0 #a9a292,6px 6px 0 #d8d1c1,20px 28px 46px rgba(0,0,0,.5),0 0 120px 24px rgba(201,143,44,.3)}
@@ -1149,7 +1142,7 @@ html:has(.zoom-dialog[open]:not(.in-flight)){overflow:hidden;scrollbar-gutter:au
 ::view-transition-group(nav-line){animation-name:revert;animation-duration:.32s;animation-timing-function:cubic-bezier(.3,.6,.2,1);animation-fill-mode:both}
 ::view-transition-new(nav-line){width:100%;height:100%}
 /* Pressing is handled in one place, so nothing shrinks twice. */
-@media(prefers-reduced-motion:no-preference){button,.shell-action,.author-subscribe,.footer-subscribe{-webkit-tap-highlight-color:transparent}:is(.round,.nbtn,.seg button,.details-btn,.mini-link,.dseg button,.own,.m-item,.to-top):active{transform:none}}
+@media(prefers-reduced-motion:no-preference){button,.shell-action,.footer-subscribe{-webkit-tap-highlight-color:transparent}:is(.round,.nbtn,.seg button,.details-btn,.mini-link,.dseg button,.own,.m-item,.to-top):active{transform:none}}
 
 @media(prefers-reduced-motion:no-preference){
   /* Phones: panels rise from the bottom, follow the finger and leave the way they came. */

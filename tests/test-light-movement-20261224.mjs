@@ -15,12 +15,8 @@ test('every enlarged sentence is exactly in its text and appears once, hidden fr
   }
   assert.doesNotMatch(read('dist/posts_feed'),/pull-quote/);
 });
-test('essays and reviews end with the author; episodes and book chapters do not',()=>{
-  for(const p of posts){
-    if(p.data.draft||p.data.unlisted||p.data.protected)continue;
-    const none=p.data.tags.some(t=>t==='Podcast'||t==='In Search of the Infinite');
-    assert.equal(page(p.id).includes('class="author-card"'),!none,p.id);
-  }
+test('no post ends with an author box',()=>{
+  for(const p of posts){if(p.data.draft||p.data.unlisted||p.data.protected)continue;assert.doesNotMatch(page(p.id),/author-card/,p.id)}
 });
 test('every page ends with the painting, and its owner link still works',()=>{
   for(const file of ['blog.html','library.html','pages/about.html','search.html','404.html']){

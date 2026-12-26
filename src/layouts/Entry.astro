@@ -76,8 +76,6 @@ const [mainTitle, titleRest] = kind === 'post' && !isEpisode ? splitTitle(title,
 // The picture shown beside this post in search results.
 const thumb = kind === 'post' && !noindex ? d.thumbnail || d.artwork?.thumbnail || d.image : undefined;
 const thumbMeta = thumb ? { 'data-pagefind-meta': 'thumb[data-thumb], crop[data-crop]', 'data-thumb': thumb, 'data-crop': `${d.thumbnailCrop?.x ?? 50}% ${d.thumbnailCrop?.y ?? 50}%` } : {};
-// Essays and reviews end with who wrote them. Book chapters keep previous/next, and episodes have their own links.
-const showAuthor = kind === 'post' && !noindex && !isEpisode && !d.tags.includes(BOOK_TAG);
 const chapterLabel = (p: any) => p.data.title.trim().replace(new RegExp('^' + BOOK_TAG + '\\s*[-:\u2013\u2014]\\s*'), '');
 
 const jsonLd = kind === 'post' && !d.protected ? {
@@ -149,13 +147,6 @@ const credit = art && paintingCredit(art);
         {prevChapter ? <a class="chapter-link chapter-prev" href={`/posts/${prevChapter.id}`} rel="prev"><span class="chapter-dir">Previous</span><span class="chapter-title">{chapterLabel(prevChapter)}</span></a> : null}
         {nextChapter ? <a class="chapter-link chapter-next" href={`/posts/${nextChapter.id}`} rel="next"><span class="chapter-dir">Next</span><span class="chapter-title">{chapterLabel(nextChapter)}</span></a> : null}
       </nav>
-    )}
-    {showAuthor && (
-      <aside class="author-card" aria-label="About the author" data-pagefind-ignore>
-        <img src="/uploads/tiago-faleiro-portrait-small.webp" alt="" width="240" height="240" loading="lazy" decoding="async" />
-        <div><p class="author-name"><a href="/pages/about">Tiago Faleiro</a></p><p>PhD candidate at GCAS, author of <cite>In Search of the Infinite</cite> and host of the Anagoge Podcast.</p></div>
-        <a class="author-subscribe" href="https://tiagovf.substack.com/subscribe" target="_blank" rel="noopener">Subscribe</a>
-      </aside>
     )}
     {related.length > 0 && (
       <nav class="related-posts" aria-labelledby="related-posts-title" data-pagefind-ignore>

@@ -22,7 +22,7 @@ window.siteFeel=(()=>{
   }
 
   // ---------- 1. Buttons sink under the finger and settle back ----------
-  const PRESS='button,.shell-action,.author-subscribe,.footer-subscribe,.ep-read,summary.nbtn';
+  const PRESS='button,.shell-action,.footer-subscribe,.ep-read,summary.nbtn';
   const STILL='#statusSeg button,.nav-more-toggle,.mobile-menu-close,.favorite,.stars,.date-track,.delbtn,.search-clear,.date-year,:disabled,[aria-disabled=true]';
   const depths=new WeakMap();let held=null;
   function depth(el){let s=depths.get(el);if(!s){s=new Spring(1,900,55,x=>{el.style.scale=x===1?'':x.toFixed(4)});depths.set(el,s)}return s}
