@@ -41,7 +41,8 @@ const pageTitle = title && path !== '/' ? `${title} · ${site.title}` : site.tit
 const imageUrl = absoluteSiteLink(image || '/uploads/share-card.png');
 const isBlog = navPath === '/' || navPath === '/blog' || navPath.startsWith('/posts') || navPath.startsWith('/tag/');
 const tagMap = isBlog && !backToBlog ? await getTagMap() : new Map();
-const pinned = isBlog && !backToBlog ? pinnedPosts(await getListedPosts()).filter(post=>isBlogPostVisible(post)) : [];
+const listed = isBlog && !backToBlog ? (await getListedPosts()).filter(post=>isBlogPostVisible(post)) : [];
+const pinned = pinnedPosts(listed);
 const tagChoices = blogMenuSections().map(label=>{
   const key=label.replace(/\s+/g,'-'),tag=tagMap.get(key);
   return [key,tag ? {...tag,posts:tag.posts.filter(post=>isBlogPostVisible(post))} : undefined] as const;
@@ -100,7 +101,7 @@ const activeTag = path.startsWith('/tag/') ? decodeURIComponent(path.slice(5)) :
     </nav>}
     {isBlog && !backToBlog && <aside class="section-tools" id="sectionTools" aria-label="Blog tools">
       <nav class="tag-chips" aria-label="Filter blog by tag">
-        <a href="/blog" data-blog-tag="" aria-current={!activeTag && (path === '/' || path === '/blog') ? 'true' : undefined}>All posts</a>
+        <a href="/blog" data-blog-tag="" aria-current={!activeTag && (path === '/' || path === '/blog') ? 'true' : undefined}>All posts<span>{listed.length}</span></a>
         {pinned.length > 0 && <a href="/blog?tag=Pinned" data-blog-tag="Pinned">Pinned<span>{pinned.length}</span></a>}
         {tagChoices.map(([key,tag])=><a href={`/blog?tag=${encodeURIComponent(key)}`} data-blog-tag={key} aria-current={activeTag===key?'true':undefined}>{tag.label}<span>{tag.posts.length}</span></a>)}
       </nav>

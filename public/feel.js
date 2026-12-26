@@ -42,16 +42,18 @@ window.siteFeel=(()=>{
   // ---------- 2. The line under the chosen section travels ----------
   function slidingLine(row,tag='span'){
     const line=document.createElement(tag);line.className='slide-line';line.setAttribute('aria-hidden','true');if(tag==='li')line.role='presentation';
-    let from=null;const draw=()=>{line.style.transform=`translateX(${L.x}px) scaleX(${Math.max(1,R.x-L.x)})`};
+    // The menu's line travels between pages as a picture of itself, so it has a true width there; a stretched one is drawn too long on the way.
+    let from=null;const draw=()=>{const w=Math.max(1,R.x-L.x);if(tag==='li'){line.style.width=w+'px';line.style.transform=`translateX(${L.x}px)`}else line.style.transform=`translateX(${L.x}px) scaleX(${w})`};
     const L=new Spring(0,300,30,draw,.05),R=new Spring(0,300,30,draw,.05);
     function place(jump){
       const on=row.querySelector('[aria-current]:not(.slide-line),[aria-pressed="true"]');
       const shown=on&&on.offsetParent&&!(row.classList.contains('nav-extra')&&phone.matches);
       row.classList.toggle('has-line',!!shown);if(!shown){from=null;return}
       if(line.parentNode!==row)row.append(line);
-      const base=row.getBoundingClientRect(),r=on.getBoundingClientRect(),css=getComputedStyle(on,'::after'),l=parseFloat(css.left)||0,right=parseFloat(css.right)||0;
-      const x=r.left-base.left-row.clientLeft+row.scrollLeft+l,end=r.right-base.left-row.clientLeft+row.scrollLeft-right;
-      const top=r.bottom-base.top-row.clientTop+row.scrollTop-(parseFloat(css.bottom)||0)-(parseFloat(css.height)||1);
+      // The menu's own row has no box on wide screens, so the line is measured from whatever really holds it.
+      const host=line.offsetParent||row,base=host.getBoundingClientRect(),r=on.getBoundingClientRect(),css=getComputedStyle(on,'::after'),l=parseFloat(css.left)||0,right=parseFloat(css.right)||0;
+      const x=r.left-base.left-host.clientLeft+host.scrollLeft+l,end=r.right-base.left-host.clientLeft+host.scrollLeft-right;
+      const top=r.bottom-base.top-host.clientTop+host.scrollTop-(parseFloat(css.bottom)||0)-(parseFloat(css.height)||1);
       line.style.top=top+'px';line.style.height=css.height;line.style.backgroundColor=css.backgroundColor;
       const key=on.dataset.status||on.dataset.collection||on.getAttribute('href');
       if(jump||from===null||from===key||!quick()){
@@ -61,7 +63,7 @@ window.siteFeel=(()=>{
       from=key;
     }
     new MutationObserver(()=>place()).observe(row,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-current','aria-pressed']});
-    new ResizeObserver(()=>place(true)).observe(row);phone.addEventListener('change',()=>place(true));place(true);document.fonts?.ready.then(()=>place(true));
+    const sized=new ResizeObserver(()=>place(true));sized.observe(row);if(row.parentElement)sized.observe(row.closest('#siteShell')||row.parentElement);phone.addEventListener('change',()=>place(true));place(true);document.fonts?.ready.then(()=>place(true));
   }
   for(const row of document.querySelectorAll('.section-tools .tag-chips,.library-tools #statusSeg'))slidingLine(row);
   const mainNav=document.querySelector('#siteShell .nav-extra');if(mainNav)slidingLine(mainNav,'li');
@@ -300,22 +302,42 @@ window.siteFeel=(()=>{
   // ---------- 11. A painting lifts off the page, and can be thrown back ----------
   function painting(dialog,small,large){
     if(!quick())return null;
-    const frame=small.closest('.entry-painting>div')||small,near=()=>{
-      const I=small.getBoundingClientRect(),F=frame.getBoundingClientRect(),nw=large.naturalWidth,nh=large.naturalHeight,fit=getComputedStyle(small).objectFit==='cover'?Math.max(I.width/nw,I.height/nh):Math.min(I.width/nw,I.height/nh);
-      const pos=getComputedStyle(small).objectPosition.split(' ').map(parseFloat),w=nw*fit,h=nh*fit;return {x:I.left+(I.width-w)*(isNaN(pos[0])?50:pos[0])/100,y:I.top+(I.height-h)*(isNaN(pos[1])?50:pos[1])/100,w,h,F};
+    const frame=small.closest('.entry-painting>div')||small,head=frame.closest('.entry-head'),whole=!!head?.matches('.entry-head-tall')&&!phone.matches;
+    const round=parseFloat(getComputedStyle(frame).borderTopLeftRadius)||0,soft=getComputedStyle(small).maskImage?.includes('gradient')?90:0,near=()=>{
+      // The browser draws the page on whole pixels, so the landing place is rounded the same way.
+      const f=frame.getBoundingClientRect(),i=small.getBoundingClientRect(),dx=Math.round(f.left)-f.left,dy=Math.round(f.top)-f.top,on=r=>new DOMRect(r.x+dx,r.y+dy,r.width,r.height),I=on(i),F=on(f),bar=document.querySelector('.shell-backdrop')?.getBoundingClientRect().bottom||0,nw=large.naturalWidth,nh=large.naturalHeight,fit=getComputedStyle(small).objectFit==='cover'?Math.max(I.width/nw,I.height/nh):Math.min(I.width/nw,I.height/nh);
+      const pos=getComputedStyle(small).objectPosition.split(' ').map(parseFloat),w=nw*fit,h=nh*fit;
+      // `see` is the part of the painting the page shows: inside its frame and below the menu.
+      return {x:I.left+(I.width-w)*(isNaN(pos[0])?50:pos[0])/100,y:I.top+(I.height-h)*(isNaN(pos[1])?50:pos[1])/100,w,h,F,bar,end:I.bottom,see:{top:Math.max(I.top,F.top,bar),right:Math.min(I.right,F.right),bottom:Math.min(I.bottom,F.bottom),left:Math.max(I.left,F.left)}};
     };
     if(!large.complete||!large.naturalWidth)return null;
     const px=new Spring(0,300,28,()=>draw(),.1),py=new Spring(0,300,28,()=>draw(),.1),q=new Spring(0,230,28,()=>draw());let leaving=null,drag=null,moved=false;
-    dialog.classList.add('lifted');
+    dialog.classList.add('lifted','in-flight');
+    // Where the scrollbar takes space, the view keeps one width whether it is there or not; otherwise everything in it steps aside.
+    const steady=()=>{if(!phone.matches)dialog.style.width=dialog.style.maxWidth=innerWidth+'px'};steady();
+    // The title and the credit belong to the painting: a copy of them travels on it, so nothing appears or vanishes when it takes off or lands.
+    let words=null;
+    if(head){
+      words=head.cloneNode(false);words.removeAttribute('id');words.classList.add('zoom-words');words.inert=true;words.setAttribute('aria-hidden','true');
+      const figure=small.closest('.entry-painting').cloneNode(false),credit=head.querySelector('figcaption'),title=head.querySelector('.entry-heading');figure.removeAttribute('id');if(credit)figure.append(credit.cloneNode(true));words.append(figure);if(!whole&&title)words.append(title.cloneNode(true));
+      dialog.append(words);head.classList.add(whole?'credit-away':'words-away');
+    }
+    const back=()=>{small.style.visibility='';frame.classList.remove('is-lifted');head?.classList.remove('credit-away','words-away')};
     const rest=()=>{large.style.transform='none';const r=large.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height}};let L=rest(),N=near();
     function draw(){
+      if(leaving)N=near();
       const x=q.x,u=clamp(x),far=clamp(Math.hypot(px.x,py.x)/320),s0=N.w/L.w,s=(s0+(1-s0)*x)*(1-far*.14*u),cut=1-u;
-      large.style.transform=`translate(${(N.x-L.x)*(1-x)+px.x}px,${(N.y-L.y)*(1-x)+py.x}px) scale(${s})`;
-      const k=v=>Math.max(0,v/s0)*cut;large.style.clipPath=cut?`inset(${k(N.F.top-N.y)}px ${k(N.x+N.w-N.F.right)}px ${k(N.y+N.h-N.F.bottom)}px ${k(N.F.left-N.x)}px)`:'';
+      const tx=(N.x-L.x)*(1-x)+px.x,ty=(N.y-L.y)*(1-x)+py.x,S=N.see;large.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
+      // The crop opens past the edges, so the shadow comes and goes with it.
+      const k=v=>Math.max(0,v/s0)*cut-100*u;large.style.clipPath=cut?`inset(${k(S.top-N.y)}px ${k(N.x+N.w-S.right)}px ${k(N.y+N.h-S.bottom)}px ${k(S.left-N.x)}px round ${whole?0:round/s0*cut}px)`:'';
+      if(soft){const b=(N.end-N.y)/s0,m=cut?`linear-gradient(#000 ${b-soft/s0}px,rgb(0 0 0/${u}) ${b}px)`:'';large.style.webkitMaskImage=m;large.style.maskImage=m}
+      if(words){
+        const z=s/s0;words.style.cssText+=`;left:${N.F.left}px;top:${N.F.top}px;width:${N.F.width}px;height:${N.F.height}px;opacity:${clamp(1-u*1.7)};visibility:${u<.6?'visible':'hidden'};transform:translate(${L.x+tx+(N.F.left-N.x)*z-N.F.left}px,${L.y+ty+(N.F.top-N.y)*z-N.F.top}px) scale(${z});clip-path:inset(${Math.max(0,N.bar-N.F.top)*cut}px 0 0)`;
+      }
       dialog.style.setProperty('--room',u*(1-far*.7));
     }
-    large.style.transformOrigin='0 0';small.style.visibility='hidden';frame!==small&&frame.classList.add('is-lifted');draw();q.to(1);
-    addEventListener('resize',settle);function settle(){if(!leaving&&!drag){px.set(0);py.set(0);q.hold();q.x=q.t=1;L=rest();N=near();draw()}}
+    large.style.transformOrigin='0 0';small.style.visibility='hidden';frame!==small&&frame.classList.add('is-lifted');draw();q.end=()=>dialog.classList.remove('in-flight');q.to(1);
+    addEventListener('resize',settle);function settle(){steady();if(!leaving&&!drag){px.set(0);py.set(0);q.hold();q.x=q.t=1;L=rest();N=near();draw()}}
     large.draggable=false;
     large.addEventListener('pointerdown',e=>{moved=false;if(!e.isPrimary||e.button||leaving)return;drag={x:e.clientX-px.x,y:e.clientY-py.x,ax:e.clientX,ay:e.clientY,pts:[[e.timeStamp,e.clientX,e.clientY]]}});
     large.addEventListener('pointermove',e=>{
@@ -329,11 +351,12 @@ window.siteFeel=(()=>{
     large.addEventListener('pointerup',drop);large.addEventListener('pointercancel',drop);
     // A drag ends with a click; it must not also close the painting.
     dialog.addEventListener('click',e=>{if(moved&&e.detail){moved=false;e.stopImmediatePropagation()}},true);
-    dialog.addEventListener('close',()=>{small.style.visibility='';frame.classList.remove('is-lifted')});
-    return {close(done){
-      if(leaving)return;leaving=done;removeEventListener('resize',settle);N=near();
-      const over=()=>{small.style.visibility='';frame.classList.remove('is-lifted');done()};
-      if(!inView(frame.getBoundingClientRect())||!quick()){q.hold();over();return}
+    dialog.addEventListener('close',back);
+    return {close(done,fade){
+      if(leaving)return;leaving=done;removeEventListener('resize',settle);dialog.classList.add('in-flight');N=near();
+      // The picture in the page is drawn first, under the one that has just landed; then that one goes.
+      const over=()=>{small.style.visibility='';requestAnimationFrame(()=>requestAnimationFrame(()=>{back();done()}))};
+      if(!inView(frame.getBoundingClientRect())||!quick()){q.hold();px.hold();py.hold();back();fade();return}
       dialog.style.pointerEvents='none';px.to(0,260,30);py.to(0,260,30);q.to(0,260,31);q.end=over;
     }};
   }

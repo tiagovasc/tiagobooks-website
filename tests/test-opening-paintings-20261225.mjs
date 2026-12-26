@@ -60,12 +60,12 @@ test('a painting opens smoothly: its title comes with it, a whole one moves alon
   assert.match(js,/whole \? card\.querySelector\('img'\) : card/,'a tall painting is not stretched over its card');
   assert.match(css,/\.painting-whole::view-transition-old\(post-painting\)\{animation:none;opacity:0\}/,'one picture, never two');
   // The frame, the title's shading and the light travel with the card instead of appearing on it (Tiago, 25 December 2026).
-  assert.match(js,/for \(const part of \['post-box', TITLE, 'post-glow'\]\)/,'every part keeps its place on the card');
+  assert.match(js,/for \(const part of \['post-box', TITLE, CREDIT, 'post-glow'\]\)/,'every part keeps its place on the card');
   assert.doesNotMatch(css,/\.painting-moves \.entry-painting::before\{display:none\}|painting-moved/,'the light does not arrive afterwards');
   assert.match(css,/:is\(\.painting-moves:not\(\.painting-back\),\.painting-leaves\) \.entry-painting::before\{view-transition-name:post-glow\}/,'going back to related posts, that page keeps its own light out of the way');
-  const layer=part=>Number(css.match(new RegExp(`view-transition-group\\(${part}\\)\\{z-index:(\\d)`))?.[1]);
-  assert.deepEqual(['post-glow','post-box','post-painting','post-title'].map(layer),[1,2,3,4],'light, frame, painting, title: from back to front');
-  assert.match(css,/\.painting-moves:not\(\.painting-back\) :is\(\.e-content,\.entry-painting figcaption\)\{animation:arrive \.28s \.16s/,'the text waits for the list to leave');
+  const layer=part=>Number(css.match(new RegExp(`view-transition-group\\(${part}\\)[^{}]*\\{z-index:(\\d)`))?.[1]);
+  assert.deepEqual(['post-glow','post-box','post-painting','post-title','post-credit'].map(layer),[1,2,3,4,4],'light, frame, painting, words: from back to front');
+  assert.match(css,/\.painting-moves:not\(\.painting-back\) \.e-content\{animation:arrive \.28s \.16s/,'the text waits for the list to leave');
   assert.match(js,/pointerdown', fetchAhead/);assert.match(shell,/selector_matches:'\.post-card a/);
   assert.match(readFileSync('dist/posts/confessions-by-augustine-a-life-changing-book.html','utf8'),/id="opening-painting"[\s\S]{0,900}?decoding="async"/);
 });
@@ -90,4 +90,9 @@ test('a title with a colon shows its second part as a subtitle, the same on the 
     const title=html.match(/<title>([\s\S]*?) · /)[1];assert.equal(title,text,file+' keeps its full title');
   }
   assert.ok(split>=10,String(split));
+});
+test('the credit stands on the painting, bottom right, above the title\'s shade',()=>{
+  const css=readFileSync('public/unified.css','utf8'),rule=css.match(/\n\.entry-painting figcaption\{([^}]+)\}/)[1];
+  for(const part of ['grid-area:1/1','z-index:2','align-self:end','justify-self:end'])assert.ok(rule.includes(part),part);
+  assert.match(css,/\.entry-head:has\(\.entry-painting\)\{grid-template-rows:minmax\(0,1fr\) auto\}/,'on a phone it has a line of its own');
 });

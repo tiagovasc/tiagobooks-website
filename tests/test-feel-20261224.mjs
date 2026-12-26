@@ -25,3 +25,13 @@ test('the phone menu is the bar grown: same place, same look, and only slides',(
   assert.equal(rule.match(/box-shadow:([^;}]+)/)[1],bar.match(/box-shadow:([^;}]+)/)[1]);assert.equal(rule.match(/background:([^;}]+)/)[1],bar.match(/background:([^;}]+)/)[1]);
   assert.match(js,/class="shell-brand mobile-menu-name"/);assert.match(css,/#mobileSiteMenu::before\{transition:transform/);assert.doesNotMatch(css,/#mobileSiteMenu::backdrop\{[^}]*blur/);
 });
+// 26 December 2026: the chosen section's line vanished from the menu, whose row has no box of its own on wide screens.
+test('the line under the chosen section has a box to be drawn in, and is measured from what holds it',()=>{
+  assert.match(css,/#siteShell \.nav-extra\.has-line>\.slide-line\{display:block\}/);assert.match(feel,/const host=line\.offsetParent\|\|row,base=host\.getBoundingClientRect\(\)/);
+});
+test('a painting closes back onto the page without a jump',()=>{
+  const js=read('public/js/enhancements.js');
+  // Title and credit travel on it; the scrollbar's space stays while it flies; where it cannot land, the view fades.
+  assert.match(feel,/classList\.add\('zoom-words'\)/);assert.match(feel,/words\.inert=true/);assert.match(css,/html:has\(\.zoom-dialog\[open\]:not\(\.in-flight\)\)\{overflow:hidden;scrollbar-gutter:auto\}/);
+  assert.match(js,/if \(lifted\) lifted\.close\(finish, fade\); else fade\(\);/);assert.match(js,/prefers-reduced-motion:reduce\)'\)\.matches \|\| !dialog\.animate\) return finish\(\)/);
+});

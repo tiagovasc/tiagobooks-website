@@ -69,3 +69,7 @@ test('a post offers the way back to the Blog and leaves the tabs to the Blog',()
   assert.ok(posts>90);
   assert.match(readFileSync('dist/blog.html','utf8'),/data-blog-tag="General"/);assert.match(readFileSync('public/unified.js','utf8'),/nav\.traverseTo\(entries\[i\]\.key\)/);
 });
+test('All posts shows how many there are, like the other tabs',()=>{
+  const html=readFileSync('dist/blog.html','utf8'),n=+html.match(/data-blog-tag=""[^>]*>All posts<span[^>]*>(\d+)<\/span>/)[1];
+  assert.equal(n,[...html.matchAll(/class="[^"]*\bpost-card\b/g)].length);
+});

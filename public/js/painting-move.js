@@ -1,7 +1,7 @@
 // The small painting in a list grows into the painting that opens the essay, and shrinks back on return.
 // Only names the matching pair; browsers without page transitions simply open the page.
 (() => {
-  const NAME = 'post-painting', TITLE = 'post-title', KEY = 'tiago-painting-move', root = document.documentElement, still = matchMedia('(prefers-reduced-motion:reduce)');
+  const NAME = 'post-painting', TITLE = 'post-title', CREDIT = 'post-credit', KEY = 'tiago-painting-move', root = document.documentElement, still = matchMedia('(prefers-reduced-motion:reduce)');
   const pathOf = url => { try { return new URL(url, location.href).pathname; } catch { return ''; } };
   // The whole card grows out of the small painting as one object: its frame, its title with the shading, and the light around it
   // keep their places on the card at every moment. A painting that stands whole on its card also opens out of its crop.
@@ -9,7 +9,7 @@
   const opening = () => {
     const card = document.querySelector('.entry-painting>div'); if (!card) return null;
     const whole = innerWidth > 760 && !!card.closest('.entry-head-tall');
-    return { node: whole ? card.querySelector('img') : card, card, whole, title: document.querySelector('.entry-painting~.entry-heading'), from: getComputedStyle(card).getPropertyValue('--art-position') };
+    return { node: whole ? card.querySelector('img') : card, card, whole, title: document.querySelector('.entry-painting~.entry-heading'), credit: document.querySelector('.entry-painting figcaption'), from: getComputedStyle(card).getPropertyValue('--art-position') };
   };
   const inList = path => path.startsWith('/posts/') ? [...document.querySelectorAll('.pc-thumb,.related-posts a')]
     .filter(link => pathOf(link.href) === path).map(link => link.matches('.pc-thumb') ? link : link.querySelector('img'))
@@ -23,10 +23,10 @@
     const clear = () => { root.classList.remove(...classes); for (const [node] of pairs) if (node) node.style.viewTransitionName = ''; };
     transition.finished.then(clear, clear);
   }
-  const parts = large => [[large.node, NAME], [large.title, TITLE], ...large.whole ? [[large.card, 'post-box']] : []];
+  const parts = large => [[large.node, NAME], [large.title, TITLE], [large.credit, CREDIT], ...large.whole ? [[large.card, 'post-box']] : []];
   // Moves the parts with the card, between the small painting and the card, by where each one sits on the card.
   function travel(card, small, back) {
-    for (const part of ['post-box', TITLE, 'post-glow']) {
+    for (const part of ['post-box', TITLE, CREDIT, 'post-glow']) {
       const pseudoElement = `::view-transition-group(${part})`, now = getComputedStyle(root, pseudoElement), at = new DOMMatrix(now.transform), w = parseFloat(now.width), h = parseFloat(now.height);
       if (!w || !h || now.position !== 'absolute') continue;
       const sx = small[2] / card[2], sy = small[3] / card[3];

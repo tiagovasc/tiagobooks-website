@@ -53,8 +53,17 @@
       document.documentElement.style.overflow = previousOverflow;
       dialog.remove(); img.focus({preventScroll: true});
     };
-    // With movement on, the painting returns to its place in the page first (feel.js).
-    const leave = () => { if (lifted && dialog.open) lifted.close(finish); else finish(); };
+    // With movement on, the painting returns to its place in the page first (feel.js). Where it cannot, the view fades.
+    let leaving = false;
+    const fade = () => {
+      if (matchMedia('(prefers-reduced-motion:reduce)').matches || !dialog.animate) return finish();
+      dialog.animate({ opacity: 0 }, { duration: 220, easing: 'ease', fill: 'forwards' }).finished.then(finish, finish);
+    };
+    const leave = () => {
+      if (leaving) return; if (!dialog.open) return finish();
+      leaving = true; document.documentElement.style.overflow = previousOverflow;
+      if (lifted) lifted.close(finish, fade); else fade();
+    };
     dialog.addEventListener('close', finish);
     dialog.addEventListener('cancel', event => { event.preventDefault(); leave(); });
     dialog.showModal(); close.focus({preventScroll: true});

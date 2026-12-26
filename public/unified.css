@@ -884,7 +884,8 @@ body:is([data-tab=reading],[data-tab=next]) .gh>:not(.sr){visibility:hidden}
 .entry-painting{display:contents}
 .entry-painting>div{grid-area:1/1;position:relative;min-height:420px;overflow:hidden;border-radius:12px;background:var(--surface)}
 .entry-painting img{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;border-radius:0;object-fit:cover;object-position:var(--art-position);transform:scale(1.02)}
-.entry-painting figcaption{grid-area:2/1;margin-top:9px;color:var(--muted);font:12px/1.45 var(--font);text-align:right}
+/* The credit sits small and quiet in the painting's bottom right corner (Tiago, 26 December 2026): level with the date on a computer, on a line of its own under it on a phone. */
+.entry-painting figcaption{grid-area:1/1;z-index:2;align-self:end;justify-self:end;box-sizing:border-box;color:rgba(236,231,222,.68);font:11px/1.4 var(--font);text-align:right;text-wrap:balance;pointer-events:none}
 .entry-painting cite{font-style:italic}
 .entry-painting~.entry-heading{grid-area:1/1;align-self:end;z-index:1;display:flex;flex-direction:column;align-items:flex-start;padding:120px 18px 20px;border-radius:0 0 12px 12px;background:linear-gradient(transparent,rgba(8,7,6,.6) 120px,rgba(8,7,6,.9));pointer-events:none}
 .entry-painting~.entry-heading>*{pointer-events:auto}
@@ -893,9 +894,13 @@ body:is([data-tab=reading],[data-tab=next]) .gh>:not(.sr){visibility:hidden}
 .entry-painting~.entry-heading .entry-meta-top{order:3;gap:9px;margin:14px 0 0;color:#d9d2c6}
 .entry-painting~.entry-heading .entry-meta-top a{padding:4px 11px;border-radius:20px;background:rgba(255,255,255,.18);color:#fff;font-weight:600}
 .entry-painting~.entry-heading time+span::before{content:"\00b7";margin-right:9px}
-.entry-painting:has(.is-lifted)~.entry-heading{background:none}
+.words-away :is(.entry-heading,figcaption),.credit-away figcaption{visibility:hidden}
 .e-content[data-first-line-in-card]>:is(:first-child,:first-child+hr){display:none}
 @media(max-width:760px){
+  .entry-head:has(.entry-painting){grid-template-rows:minmax(0,1fr) auto}
+  .entry-painting>div{grid-row:1/3}
+  .entry-painting figcaption{grid-row:2;justify-self:stretch;padding:6px 18px 12px;border-radius:0 0 12px 12px;background:rgba(8,7,6,.9);font-size:10.5px}
+  .entry-painting~.entry-heading{padding-bottom:4px;border-radius:0}
   .entry-painting img{object-position:var(--art-phone)}
   .art-lifted .entry-painting>div{isolation:isolate}
   .art-lifted .entry-painting>div::before{content:"";position:absolute;z-index:-1;inset:-60px;background:var(--art-thumb) 50% 100%/cover;filter:blur(30px) brightness(.8)}
@@ -903,6 +908,7 @@ body:is([data-tab=reading],[data-tab=next]) .gh>:not(.sr){visibility:hidden}
 }
 @media(min-width:761px){
   .entry-painting>div{min-height:440px}
+  .entry-painting figcaption{max-width:46%;padding:0 24px 33px 0}
   .entry-painting~.entry-heading{padding:130px 34px 28px;background:linear-gradient(transparent,rgba(8,7,6,.55) 130px,rgba(8,7,6,.9))}
   .entry-painting~.entry-heading .entry-title{font-size:36px;line-height:1.14}
   .entry-painting~.entry-heading .entry-subtitle{font-size:17px}
@@ -912,6 +918,7 @@ body:is([data-tab=reading],[data-tab=next]) .gh>:not(.sr){visibility:hidden}
   .entry-head-tall .entry-painting>div::before{content:"";position:absolute;z-index:-1;inset:-80px;background:var(--art-thumb) center/cover;filter:blur(44px) saturate(1.3) brightness(.5)}
   .entry-head-tall .entry-painting>div::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(transparent 15%,rgba(8,7,6,.5) 70%)}
   .entry-head-tall .entry-painting img{inset:0 26px 0 auto;width:var(--plate);height:auto;aspect-ratio:var(--art-ratio);margin-block:auto;background:var(--art-thumb) center/cover;transform:none}
+  .entry-head-tall .entry-painting figcaption{align-self:center;align-content:end;width:var(--plate);max-width:none;aspect-ratio:var(--art-ratio);margin-right:26px;padding:0 10px 8px;background:linear-gradient(transparent calc(100% - 100px),rgba(8,7,6,.74) calc(100% - 44px),rgba(8,7,6,.88))}
   .entry-head-tall .entry-painting~.entry-heading{padding-right:calc(var(--plate) + 56px);background:none}
 }
 /* Beside a contents list the card keeps to the text column; elsewhere it reaches into both margins. */
@@ -953,8 +960,6 @@ body:is([data-tab=reading],[data-tab=next]) .gh>:not(.sr){visibility:hidden}
 .entry-head{isolation:isolate}
 /* Blurred when the site is built (src/lib/painting-light.mjs), so it can travel with the card. The outset draws past the box without making the page scroll sideways. */
 .entry-painting::before{content:"";position:absolute;z-index:-1;inset:34% -9% -8%;border:0 solid;border-image:var(--light-wide) 0 fill/0/175px stretch;filter:saturate(1.9) brightness(1.5);opacity:var(--art-glow,.6);pointer-events:none}
-:root[data-theme=dark] .entry-head:has(.entry-painting) figcaption{color:#C7C7CC}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .entry-head:has(.entry-painting) figcaption{color:#C7C7CC}}
 :root[data-theme=light] .entry-painting::before{filter:saturate(1.6) brightness(2.1);opacity:.32}
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]) .entry-painting::before{filter:saturate(1.6) brightness(2.1);opacity:.32}}
 @media(max-width:760px){.entry-painting::before,:root[data-theme=light] .entry-painting::before,:root:not([data-theme=dark]) .entry-painting::before{inset:3% 0 -7%;border-image:var(--light-phone) 0 fill/0/100px stretch;filter:saturate(1.7) brightness(1.4)}}
@@ -973,16 +978,16 @@ html.layout-pending .entry-painting{visibility:visible}
 .painting-moves::view-transition-group(post-glow){z-index:1}
 .painting-moves::view-transition-group(post-box){z-index:2;overflow:clip;border-radius:8px}
 .painting-moves::view-transition-group(post-painting){z-index:3}
-.painting-moves::view-transition-group(post-title){z-index:4}
-.painting-moves::view-transition-old(post-box),.painting-moves::view-transition-new(post-box),.painting-moves::view-transition-old(post-title),.painting-moves::view-transition-new(post-title),.painting-moves::view-transition-old(post-glow),.painting-moves::view-transition-new(post-glow){width:100%;height:100%;object-fit:fill;opacity:1}
-.painting-moves::view-transition-new(post-title){animation:arrive .3s .07s ease-out both}
+.painting-moves::view-transition-group(post-title),.painting-moves::view-transition-group(post-credit){z-index:4}
+.painting-moves::view-transition-old(post-box),.painting-moves::view-transition-new(post-box),.painting-moves::view-transition-old(post-title),.painting-moves::view-transition-new(post-title),.painting-moves::view-transition-old(post-credit),.painting-moves::view-transition-new(post-credit),.painting-moves::view-transition-old(post-glow),.painting-moves::view-transition-new(post-glow){width:100%;height:100%;object-fit:fill;opacity:1}
+.painting-moves::view-transition-new(post-title),.painting-moves::view-transition-new(post-credit){animation:arrive .3s .07s ease-out both}
 .painting-moves::view-transition-new(post-glow){animation:arrive .45s ease-out both}
-.painting-moves::view-transition-old(post-title){animation:arrive .14s ease reverse both}
+.painting-moves::view-transition-old(post-title),.painting-moves::view-transition-old(post-credit){animation:arrive .14s ease reverse both}
 .painting-moves::view-transition-old(post-glow){animation:arrive .3s ease reverse both}
 /* The list leaves before the essay's words arrive, and the other way round on return: two texts are never read through each other. */
 .painting-moves::view-transition-old(root){opacity:1}
 .painting-moves::view-transition-new(root){animation:arrive .2s ease both}
-.painting-moves:not(.painting-back) :is(.e-content,.entry-painting figcaption){animation:arrive .28s .16s ease-out both}
+.painting-moves:not(.painting-back) .e-content{animation:arrive .28s .16s ease-out both}
 .painting-moves::view-transition-old(post-text){opacity:1;animation:arrive .12s ease reverse both}
 .painting-back::view-transition-new(root){animation:arrive .26s .08s ease both}
 .painting-moves:not(.painting-whole)::view-transition-old(post-painting),.painting-moves:not(.painting-whole)::view-transition-new(post-painting){animation-duration:.22s}
@@ -993,7 +998,6 @@ html.layout-pending .entry-painting{visibility:visible}
 .painting-whole.painting-back::view-transition-new(post-painting){animation:none;opacity:0}
 @keyframes leave-crop{from{transform:scale(var(--move-zoom,1))}}
 @keyframes enter-crop{to{transform:scale(var(--move-zoom,1))}}
-.painting-leaves .entry-painting figcaption{visibility:hidden}
 @keyframes arrive{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.pc-thumb img{transition:none}@view-transition{navigation:none}}
 
@@ -1109,7 +1113,8 @@ body:has(>.lib-hero):not(.tools-stuck) .shell-backdrop{height:var(--shell-h)}
   .post-cards{position:relative;isolation:isolate}
 }
 @media(prefers-reduced-motion:reduce){.post-card::before{transition:none!important}}
-html:has(.zoom-dialog[open]){overflow:hidden;scrollbar-gutter:auto}
+/* While the painting flies, the page keeps the scrollbar's space, so it never shifts sideways in view. */
+html:has(.zoom-dialog[open]:not(.in-flight)){overflow:hidden;scrollbar-gutter:auto}
 
 /* Light mode on phones: a white title on the shaded painting, which ends cleanly above the page. Dark letters with a pale halo looked pasted on (Tiago, 24 December 2026). */
 @media screen and (max-width:760px){
@@ -1132,6 +1137,8 @@ html:has(.zoom-dialog[open]){overflow:hidden;scrollbar-gutter:auto}
 #siteShell .nav-extra.has-line{position:relative}
 .has-line :is([aria-current],[aria-pressed=true])::after{opacity:0!important}
 .slide-line{position:absolute;left:0;width:1px;margin:0;padding:0;pointer-events:none;transform-origin:0 0;list-style:none}
+/* The menu's items are `display:contents` on wide screens; the line needs a box of its own there. */
+#siteShell .nav-extra.has-line>.slide-line{display:block}
 :not(.has-line)>.slide-line{display:none}
 @media(min-width:761px){
   #siteShell .nav-extra:not(.has-line) a[aria-current=page]::after,#siteShell .nav-extra.has-line .slide-line{view-transition-name:nav-line}
@@ -1249,6 +1256,8 @@ dialog.drawer.fades.open{opacity:1}
 .zoom-dialog.lifted :is(.zoom-credit,.zoom-close){opacity:var(--room,0)}
 .zoom-dialog.lifted img{touch-action:pinch-zoom;cursor:grab;z-index:1;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .entry-painting>div.is-lifted{background:none}
+.zoom-dialog .zoom-words.zoom-words{position:fixed;z-index:2;box-sizing:border-box;margin:0;grid-template:minmax(0,1fr) auto/100%;transform-origin:0 0;pointer-events:none}
+.zoom-words .entry-painting::before{display:none}
 /* Phone and tablet corrections found on 24 December 2026. */
 @media(min-width:761px) and (max-width:1100px){.entry-painting::before,.episode-video::before{left:-24px;right:-24px}}@media(min-width:1101px) and (max-width:1300px){.entry-painting::before{left:-12px;right:-12px}}
 @media(max-width:760px) and (max-height:640px){#mobileSiteMenu .nav-extra a{min-height:0;padding:clamp(6px,1.5dvh,11px) 10px;font-size:18px}}
