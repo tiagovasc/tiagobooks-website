@@ -58,6 +58,26 @@
     event.viewTransition.ready.then(() => small ? travel(left.place, place(small), true) : travel(place(large.card), left.place, false), () => {});
     name(small ? [[small, NAME]] : parts(large), event.viewTransition, ['painting-moves', ...whole ? ['painting-whole'] : [], ...small ? ['painting-back'] : []]);
   });
+  // The line under the main menu glides from the page left to the page opened. The browser's own version also animates its width,
+  // which ties it to the new page's start-up work; as a pure transform it stays smooth whatever the page is doing.
+  addEventListener('pagereveal', event => {
+    if (still.matches) return;
+    if (event.viewTransition) window.menuGlide = event.viewTransition.finished;
+    event.viewTransition?.ready.then(() => {
+      const pseudoElement = '::view-transition-group(nav-line)', own = document.getAnimations().find(a => a.effect?.pseudoElement === pseudoElement);
+      const start = own?.effect.getKeyframes()[0]; if (!start?.transform || !parseFloat(start.width)) return;
+      own.cancel(); const now = getComputedStyle(root, pseudoElement), end = new DOMMatrix(now.transform), first = new DOMMatrix(start.transform), width = parseFloat(now.width);
+      if (!width) return;
+      const glide = root.animate({ transform: [`translate(${first.e}px,${end.f}px) scaleX(${parseFloat(start.width) / width})`, `translate(${end.e}px,${end.f}px) scaleX(1)`], transformOrigin: ['0 0', '0 0'] }, { pseudoElement, duration: 320, easing: 'cubic-bezier(.3,.6,.2,1)', fill: 'both' });
+      // It sets off once two frames in a row have come on time: drawing a page for the first time can hold the screen, and would swallow the glide.
+      glide.pause(); const began = performance.now(); let last = 0, steady = 0;
+      const wait = () => requestAnimationFrame(() => {
+        const time = performance.now(), gap = time - last; last = time; steady = gap > 9 && gap < 45 ? steady + 1 : 0;
+        if (steady > 1 || time - began > 140) glide.play(); else wait();
+      });
+      wait();
+    }, () => {});
+  });
   // The full painting starts loading as soon as a post is pointed at or touched, so it is there when the post opens.
   const asked = new Set();
   const fetchAhead = event => {

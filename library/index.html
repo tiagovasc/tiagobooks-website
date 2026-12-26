@@ -576,6 +576,7 @@ span.favorite{cursor:default}
 <link rel="stylesheet" href="/tbr.css">
 <script type="module" src="/tbr.js"></script>
 <script src="/js/library-warm.js"></script>
+<script src="/js/painting-move.js"></script>
 <link rel="stylesheet" href="/unified.css"><link rel="alternate" type="application/atom+xml" title="Tiago Faleiro" href="/posts_feed"><link rel="canonical" href="https://tiagobooks.com/"><script src="/unified.js" defer></script><script>try{if(localStorage.getItem('tiago-menu-carry')&&'blocking' in HTMLScriptElement.prototype)document.write('<script src="/js/first-frame.js" defer blocking="render"><\/script>')}catch{}</script>
 </head>
 <body>
@@ -1382,7 +1383,14 @@ var SEED = [];
 
       h+='<button type="button" data-status="'+p[0]+'" aria-pressed="'+on+'"'+(loadingLibrary||n||on?'':' class="zero"')+'>'+p[1]+(loadingLibrary&&!warmPresentation?' <span class="n is-held" aria-hidden="true">'+hold[p[0]]+'</span>':' <span class="n">'+fmtN(n)+'</span>')+'</button>';
     });
-    $("statusSeg").innerHTML=h;
+    // The buttons stay in place and only what changed is written, so nothing in the row flickers.
+    var seg=$("statusSeg"),now=seg.querySelectorAll("button"),fresh=document.createElement("div");fresh.innerHTML=h;
+    if(now.length!==fresh.children.length)seg.innerHTML=h;
+    else Array.from(fresh.children).forEach(function(b,i){
+      if(now[i].getAttribute("aria-pressed")!==b.getAttribute("aria-pressed"))now[i].setAttribute("aria-pressed",b.getAttribute("aria-pressed"));
+      if(now[i].className!==b.className)now[i].className=b.className;
+      if(now[i].innerHTML!==b.innerHTML)now[i].innerHTML=b.innerHTML;
+    });
     requestAnimationFrame(updateStatusScroll);
     document.body.dataset.tab=inTbr?'tbr':ui.status;
     document.querySelector('.library-intro').textContent={all:'Books I own.',read:'Books I’ve read.',reading:'Books I’m reading right now.',next:'Books I plan to read next.',unread:'Books I own but haven’t read.',paused:'Books I started reading but have paused for now.'}[ui.status]||'Books I own.';

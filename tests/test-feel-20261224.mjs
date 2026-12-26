@@ -35,3 +35,14 @@ test('a painting closes back onto the page without a jump',()=>{
   assert.match(feel,/classList\.add\('zoom-words'\)/);assert.match(feel,/words\.inert=true/);assert.match(css,/html:has\(\.zoom-dialog\[open\]:not\(\.in-flight\)\)\{overflow:hidden;scrollbar-gutter:auto\}/);
   assert.match(js,/if \(lifted\) lifted\.close\(finish, fade\); else fade\(\);/);assert.match(js,/prefers-reduced-motion:reduce\)'\)\.matches \|\| !dialog\.animate\) return finish\(\)/);
 });
+test('choosing a tab moves only the line, at once, and the list follows',()=>{
+  assert.match(feel,/line\.animate\(\[\{transform:start\},\{transform:to\}\],GLIDE\)/,'transform only, so the page cannot make it stutter');
+  assert.match(feel,/requestAnimationFrame\(\(\)=>setTimeout\(\(\)=>\{if\(mine!==due\)return;replay=true/);
+  assert.match(feel,/const STILL='#statusSeg button,/,'the words do not shrink');assert.match(css,/:is\(\.library-tools #statusSeg button,\.section-tools \.tag-chips a\)\{transition:none\}/);
+  assert.match(read('library/index.html'),/if\(now\.length!==fresh\.children\.length\)seg\.innerHTML=h;/,'the row is not redrawn');
+});
+test('between pages the menu line glides once, on every page',()=>{
+  const move=read('public/js/painting-move.js');assert.match(move,/window\.menuGlide = event\.viewTransition\.finished/);assert.match(feel,/window\.menuGlide\.then\(begin,begin\)/);
+  assert.doesNotMatch(move.match(/const glide = root\.animate\([\s\S]*?\);/)[0],/width:/);
+  for(const f of ['blog.html','library.html','pages/about.html'])assert.match(read('dist/'+f),/<script src="\/js\/painting-move\.js\?v=/,f);
+});

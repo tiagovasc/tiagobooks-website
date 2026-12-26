@@ -1137,6 +1137,8 @@ html:has(.zoom-dialog[open]:not(.in-flight)){overflow:hidden;scrollbar-gutter:au
 #siteShell .nav-extra.has-line{position:relative}
 .has-line :is([aria-current],[aria-pressed=true])::after{opacity:0!important}
 .slide-line{position:absolute;left:0;width:1px;margin:0;padding:0;pointer-events:none;transform-origin:0 0;list-style:none}
+/* Only the line moves: the words of the tabs neither shrink nor fade (Tiago, 26 December 2026). */
+:root:root :is(.library-tools #statusSeg button,.section-tools .tag-chips a){transition:none}
 /* The menu's items are `display:contents` on wide screens; the line needs a box of its own there. */
 #siteShell .nav-extra.has-line>.slide-line{display:block}
 :not(.has-line)>.slide-line{display:none}
@@ -1144,7 +1146,7 @@ html:has(.zoom-dialog[open]:not(.in-flight)){overflow:hidden;scrollbar-gutter:au
   #siteShell .nav-extra:not(.has-line) a[aria-current=page]::after,#siteShell .nav-extra.has-line .slide-line{view-transition-name:nav-line}
 }
 ::view-transition{pointer-events:none}
-::view-transition-group(nav-line){animation-name:revert;animation-duration:.28s;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both}
+::view-transition-group(nav-line){animation-name:revert;animation-duration:.32s;animation-timing-function:cubic-bezier(.3,.6,.2,1);animation-fill-mode:both}
 ::view-transition-new(nav-line){width:100%;height:100%}
 /* Pressing is handled in one place, so nothing shrinks twice. */
 @media(prefers-reduced-motion:no-preference){button,.shell-action,.author-subscribe,.footer-subscribe{-webkit-tap-highlight-color:transparent}:is(.round,.nbtn,.seg button,.details-btn,.mini-link,.dseg button,.own,.m-item,.to-top):active{transform:none}}

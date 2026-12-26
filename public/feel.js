@@ -23,7 +23,7 @@ window.siteFeel=(()=>{
 
   // ---------- 1. Buttons sink under the finger and settle back ----------
   const PRESS='button,.shell-action,.author-subscribe,.footer-subscribe,.ep-read,summary.nbtn';
-  const STILL='.nav-more-toggle,.mobile-menu-close,.favorite,.stars,.date-track,.delbtn,.search-clear,.date-year,:disabled,[aria-disabled=true]';
+  const STILL='#statusSeg button,.nav-more-toggle,.mobile-menu-close,.favorite,.stars,.date-track,.delbtn,.search-clear,.date-year,:disabled,[aria-disabled=true]';
   const depths=new WeakMap();let held=null;
   function depth(el){let s=depths.get(el);if(!s){s=new Spring(1,900,55,x=>{el.style.scale=x===1?'':x.toFixed(4)});depths.set(el,s)}return s}
   function release(){
@@ -39,12 +39,13 @@ window.siteFeel=(()=>{
   for(const type of ['pointerup','pointercancel','dragstart'])addEventListener(type,release,{passive:true,capture:true});
   document.addEventListener('pointerout',e=>{if(held&&!held.el.contains(e.relatedTarget))release()},{passive:true});
 
-  // ---------- 2. The line under the chosen section travels ----------
+  // ---------- 2. The line under the chosen section glides ----------
+  /* One glide per choice, handed to the browser's compositor, so work on the page cannot make it stutter (Tiago, 26 December 2026).
+     Between pages of the main menu the glide belongs to the page change (painting-move.js): here the line only takes its place. */
+  const GLIDE={duration:320,easing:'cubic-bezier(.3,.6,.2,1)'},betweenPages='onpagereveal' in window;
   function slidingLine(row,tag='span'){
     const line=document.createElement(tag);line.className='slide-line';line.setAttribute('aria-hidden','true');if(tag==='li')line.role='presentation';
-    // The menu's line travels between pages as a picture of itself, so it has a true width there; a stretched one is drawn too long on the way.
-    let from=null;const draw=()=>{const w=Math.max(1,R.x-L.x);if(tag==='li'){line.style.width=w+'px';line.style.transform=`translateX(${L.x}px)`}else line.style.transform=`translateX(${L.x}px) scaleX(${w})`};
-    const L=new Spring(0,300,30,draw,.05),R=new Spring(0,300,30,draw,.05);
+    let from=null,at='',glide=null;
     function place(jump){
       const on=row.querySelector('[aria-current]:not(.slide-line),[aria-pressed="true"]');
       const shown=on&&on.offsetParent&&!(row.classList.contains('nav-extra')&&phone.matches);
@@ -52,21 +53,36 @@ window.siteFeel=(()=>{
       if(line.parentNode!==row)row.append(line);
       // The menu's own row has no box on wide screens, so the line is measured from whatever really holds it.
       const host=line.offsetParent||row,base=host.getBoundingClientRect(),r=on.getBoundingClientRect(),css=getComputedStyle(on,'::after'),l=parseFloat(css.left)||0,right=parseFloat(css.right)||0;
-      const x=r.left-base.left-host.clientLeft+host.scrollLeft+l,end=r.right-base.left-host.clientLeft+host.scrollLeft-right;
+      const x=r.left-base.left-host.clientLeft+host.scrollLeft+l,w=Math.max(1,r.width-l-right);
       const top=r.bottom-base.top-host.clientTop+host.scrollTop-(parseFloat(css.bottom)||0)-(parseFloat(css.height)||1);
       line.style.top=top+'px';line.style.height=css.height;line.style.backgroundColor=css.backgroundColor;
       const key=on.dataset.status||on.dataset.collection||on.getAttribute('href');
-      if(jump||from===null||from===key||!quick()){
-        // Only the counts beside the names changed: keep the line under its name.
-        if(from===key&&live.has(L)&&!jump){L.t=x;R.t=end}else{L.set(x);R.set(end)}
-      }else{const ahead=x>L.t;L.to(x,ahead?190:560,ahead?25:39);R.to(end,ahead?560:190,ahead?39:25)}
-      from=key;
+      // The menu's line has a true width: a stretched one is drawn too long while the page changes.
+      const to=tag==='li'?`translateX(${x}px)`:`translateX(${x}px) scaleX(${w})`;if(tag==='li')line.style.width=w+'px';
+      if(to===at&&key===from)return;
+      const start=getComputedStyle(line).transform,moves=!jump&&from!==null&&from!==key&&quick();
+      // Only the counts beside the names changed: a glide under way keeps going, to the corrected place.
+      if(!moves&&glide?.playState==='running'&&key===from){glide.effect.setKeyframes([glide.effect.getKeyframes()[0],{transform:to}].map(k=>({transform:k.transform})))}
+      else{glide?.cancel();glide=moves?line.animate([{transform:start},{transform:to}],GLIDE):null}
+      line.style.transform=at=to;from=key;
     }
-    new MutationObserver(()=>place()).observe(row,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-current','aria-pressed']});
+    if(tag!=='li'||!betweenPages)new MutationObserver(()=>place()).observe(row,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-current','aria-pressed']});
     const sized=new ResizeObserver(()=>place(true));sized.observe(row);if(row.parentElement)sized.observe(row.closest('#siteShell')||row.parentElement);phone.addEventListener('change',()=>place(true));place(true);document.fonts?.ready.then(()=>place(true));
   }
   for(const row of document.querySelectorAll('.section-tools .tag-chips,.library-tools #statusSeg'))slidingLine(row);
-  const mainNav=document.querySelector('#siteShell .nav-extra');if(mainNav)slidingLine(mainNav,'li');
+  const mainNav=document.querySelector('#siteShell .nav-extra');// While a page change is gliding the line into place, a second one drawn here would already stand at the end.
+  if(mainNav){const begin=()=>slidingLine(mainNav,'li');if(window.menuGlide)window.menuGlide.then(begin,begin);else begin()}
+  // A tab is marked and its line sets off first; the list, which takes longer, is rebuilt once that has been drawn.
+  let replay=false,due=0;
+  addEventListener('click',e=>{
+    if(replay||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!quick())return;
+    const tab=e.target.closest?.('.section-tools .tag-chips a[data-blog-tag],.library-tools #statusSeg button');if(!tab)return;
+    const attr=tab.matches('a')?'aria-current':'aria-pressed',row=tab.parentElement;if(tab.getAttribute(attr)==='true')return;
+    e.preventDefault();e.stopImmediatePropagation();
+    for(const other of row.querySelectorAll(attr==='aria-current'?'[aria-current]':'[aria-pressed=true]'))if(attr==='aria-current')other.removeAttribute(attr);else other.setAttribute(attr,'false');
+    tab.setAttribute(attr,'true');const mine=++due;
+    requestAnimationFrame(()=>setTimeout(()=>{if(mine!==due)return;replay=true;try{tab.click()}finally{replay=false}}));
+  },true);
 
   // ---------- 3. Panels that rise from the bottom of a phone can be pulled down ----------
   let pull=null;
