@@ -37,8 +37,14 @@ const {
 const canonical = new URL(path === '/' ? '/' : path, site.url).toString();
 // Tab titles name the page first; the home page is simply the site's name.
 const pageTitle = title && path !== '/' ? `${title} · ${site.title}` : site.title;
-// Every page has a link preview: its own picture, or the site's share card.
-const imageUrl = absoluteSiteLink(image || '/uploads/share-card.png');
+const homeShare = path === '/' ? {
+  description: 'Essays on philosophy, religion, and consciousness since 2017, plus my reading library, the Anagoge podcast, and talks.',
+  image: '/uploads/tiago-faleiro-social-card.jpg',
+  alt: 'Tiago Faleiro. Writing, books & conversations. Detail from William Blake’s The Ancient of Days.',
+} : undefined;
+const shareTitle = homeShare ? site.title : title ?? site.title;
+const shareDescription = homeShare?.description ?? description;
+const imageUrl = absoluteSiteLink(homeShare?.image ?? (image || '/uploads/share-card.png'));
 const isBlog = navPath === '/' || navPath === '/blog' || navPath.startsWith('/posts') || navPath.startsWith('/tag/');
 const tagMap = isBlog && !backToBlog ? await getTagMap() : new Map();
 const listed = isBlog && !backToBlog ? (await getListedPosts()).filter(post=>isBlogPostVisible(post)) : [];
@@ -72,12 +78,21 @@ const activeTag = path.startsWith('/tag/') ? decodeURIComponent(path.slice(5)) :
     <meta property="og:site_name" content={site.title} />
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:title" content={title ?? site.title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={shareTitle} />
+    <meta property="og:description" content={shareDescription} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:image" content={imageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={imageUrl} />
+    {homeShare && <>
+      <meta property="og:image:type" content="image/jpeg" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={homeShare.alt} />
+      <meta name="twitter:title" content={shareTitle} />
+      <meta name="twitter:description" content={shareDescription} />
+      <meta name="twitter:image:alt" content={homeShare.alt} />
+    </>}
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     {updated && <meta property="article:modified_time" content={updated.toISOString()} />}
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
