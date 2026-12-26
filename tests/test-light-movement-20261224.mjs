@@ -21,7 +21,7 @@ test('no post ends with an author box',()=>{
 test('every page ends with the painting, and its owner link still works',()=>{
   for(const file of ['blog.html','library.html','pages/about.html','search.html','404.html']){
     const html=read('dist/'+file);assert.match(html,/<footer class="site-footer"><img class="footer-art"/,file);
-    assert.match(html,/class="footer-subscribe" href="https:\/\/tiagovf\.substack\.com\/subscribe" target="_blank" rel="noopener"/,file);
+    assert.match(html,/class="footer-subscribe" href="https:\/\/tiagovf\.substack\.com\/subscribe" target="_self"/,file);
     assert.match(html,/id="adminAccess" href="\/login">Sign in/,file);
   }
   assert.ok(existsSync('public/uploads/tiago-faleiro-portrait-small.webp'));

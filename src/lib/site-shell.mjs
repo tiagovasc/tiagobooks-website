@@ -3,7 +3,7 @@ const icon=(body)=>`<svg viewBox="0 0 20 20" aria-hidden="true">${body}</svg>`;
 export function renderSiteHeader(site, path='/'){
   const current=(href)=>href==='/'||href==='/blog'?path==='/'||/^\/(blog|posts|tag)(\/|$)/.test(path):href===path;
   const nav=site.nav.filter(n=>!n.href.startsWith('/tag/'));
-  const link=n=>`<a href="${esc(n.href)}"${current(n.href)?' aria-current="page"':''}${/^https:/.test(n.href)?' target="_blank" rel="noopener"':''}>${esc(n.label)}</a>`;
+  const link=n=>`<a href="${esc(n.href)}"${current(n.href)?' aria-current="page"':''}${n.sameTab?' target="_self"':/^https:/.test(n.href)?' target="_blank" rel="noopener"':''}>${esc(n.label)}</a>`;
   const selected=nav.find(n=>current(n.href));
   const navigation=`<div class="nav-more"><button type="button" class="nav-more-toggle${selected?' is-current':''}" aria-label="Open website menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="navExtra">${icon('<path d="M3 5h14M3 10h14M3 15h14"/>')}</button><ul class="nav-extra" id="navExtra">${nav.map(n=>`<li>${link(n)}</li>`).join('')}</ul></div>`;
   // 4 Nov 2026: GitHub points to this website's repository (was the old book-library repo).
@@ -23,5 +23,5 @@ export function personalizeSiteHeader(html, canEdit){
 export function renderSiteFooter(){
   // Every page ends with a painting that rises out of the page (24 Dec 2026).
   const art='/uploads/artwork/albert-bierstadt-sunset-in-the-yosemite-valley';
-  return `<footer class="site-footer"><img class="footer-art" src="${art}-1440.webp" srcset="${art}-1440.webp 1440w, ${art}.webp 2560w" sizes="(max-width:760px) 760px, 100vw" alt="" loading="lazy" decoding="async"><div class="footer-in"><p class="footer-name">Tiago Faleiro</p><p class="footer-line">New essays, by email.</p><a class="footer-subscribe" href="https://tiagovf.substack.com/subscribe" target="_blank" rel="noopener">Subscribe</a><div class="footer-links"><a href="/posts_feed">RSS</a><a href="https://www.youtube.com/@AnagogePodcast">YouTube</a><a href="https://open.spotify.com/show/4ifa95kknLrUQblYTUMQ7T">Spotify</a><a href="https://podcasts.apple.com/us/podcast/anagoge-podcast/id1512482918">Apple Podcasts</a><a id="adminAccess" href="/login">Sign in</a></div></div></footer>`;
+  return `<footer class="site-footer"><img class="footer-art" src="${art}-1440.webp" srcset="${art}-1440.webp 1440w, ${art}.webp 2560w" sizes="(max-width:760px) 760px, 100vw" alt="" loading="lazy" decoding="async"><div class="footer-in"><p class="footer-name">Tiago Faleiro</p><p class="footer-line">New essays, by email.</p><a class="footer-subscribe" href="https://tiagovf.substack.com/subscribe" target="_self">Subscribe</a><div class="footer-links"><a href="/posts_feed">RSS</a><a href="https://www.youtube.com/@AnagogePodcast">YouTube</a><a href="https://open.spotify.com/show/4ifa95kknLrUQblYTUMQ7T">Spotify</a><a href="https://podcasts.apple.com/us/podcast/anagoge-podcast/id1512482918">Apple Podcasts</a><a id="adminAccess" href="/login">Sign in</a></div></div></footer>`;
 }

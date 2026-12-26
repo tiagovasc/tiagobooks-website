@@ -10,7 +10,7 @@
       img.setAttribute('aria-label', img.alt ? `Enlarge image: ${img.alt}` : 'Enlarge image');
     });
     if (document.documentElement.hasAttribute('data-newtab')) {
-      document.querySelectorAll('a[href^="http"]').forEach(a => {
+      document.querySelectorAll('a[href^="http"]:not([target="_self"])').forEach(a => {
         if (a.hostname.replace(/^www\./,'') !== location.hostname.replace(/^www\./,'')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
       });
     }
