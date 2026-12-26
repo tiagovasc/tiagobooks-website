@@ -39,8 +39,8 @@ const canonical = new URL(path === '/' ? '/' : path, site.url).toString();
 const pageTitle = title && path !== '/' ? `${title} · ${site.title}` : site.title;
 const homeShare = path === '/' ? {
   description: 'Essays on philosophy, religion, and consciousness since 2017, plus my reading library, the Anagoge podcast, and talks.',
-  image: '/uploads/tiago-faleiro-social-card-v3.jpg',
-  alt: 'Tiago Faleiro. Writing, books & conversations. Detail from William Blake’s The Ancient of Days.',
+  image: '/uploads/tiago-faleiro-social-card-v4.jpg',
+  alt: 'Tiago Faleiro. Searching for truth, goodness, and beauty. Detail from William Blake’s The Ancient of Days.',
 } : undefined;
 const shareTitle = homeShare ? site.title : title ?? site.title;
 const shareDescription = homeShare?.description ?? description;
