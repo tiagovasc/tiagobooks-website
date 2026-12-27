@@ -4,6 +4,37 @@ function apply(){const mode=appearance().theme;if(['light','dark'].includes(mode
 apply();
 if(!window.CLOUD_LIBRARY)document.getElementById('appearanceBtn')?.addEventListener('click',()=>{const ui=appearance();const dark=ui.theme==='dark'||(!['dark','light'].includes(ui.theme)&&matchMedia('(prefers-color-scheme:dark)').matches);ui.theme=dark?'light':'dark';try{localStorage.setItem(key,JSON.stringify(ui))}catch{}apply()});
 window.addEventListener('storage',apply);window.addEventListener('pageshow',e=>{if(e.persisted)apply()});
+
+// Keep the embedded form inert until someone chooses Subscribe.
+const subscribeTemplate = document.getElementById('subscribe-dialog-template');
+if (subscribeTemplate && typeof HTMLDialogElement !== 'undefined') {
+  const subscribeLinks = document.querySelectorAll('a[href="https://tiagovf.substack.com/subscribe"]');
+  let subscribeDialog;
+  let returnFocus;
+  for (const link of subscribeLinks) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const inPhoneMenu = menuDialog?.open && menuDialog.contains(link);
+      returnFocus = inPhoneMenu ? moreButton : link;
+      if (inPhoneMenu) closeMore();
+      if (!subscribeDialog) {
+        subscribeDialog = subscribeTemplate.content.firstElementChild.cloneNode(true);
+        document.body.append(subscribeDialog);
+        subscribeDialog.addEventListener('click', event => {
+          if (event.target !== subscribeDialog) return;
+          const rect = subscribeDialog.getBoundingClientRect();
+          if (event.clientX < rect.left || event.clientX > rect.right
+            || event.clientY < rect.top || event.clientY > rect.bottom) subscribeDialog.close();
+        });
+        subscribeDialog.addEventListener('close', () => returnFocus?.focus({preventScroll: true}));
+      }
+      subscribeDialog.showModal();
+    });
+  }
+}
+
 // Active navigation is rendered with each document, before its first paint.
 function measureShell(){const style=document.documentElement.style,shell=document.getElementById('siteShell'),section=document.getElementById('sectionTools')||document.getElementById('notch');const set=(key,value)=>{if(style.getPropertyValue(key)!==value)style.setProperty(key,value)};if(shell)set('--shell-h',shell.getBoundingClientRect().bottom+'px');if(!section)set('--section-h','0px');if(section){set('--section-h',section.offsetHeight+'px');set('--notch-h',(parseFloat(getComputedStyle(section).top)||0)+section.offsetHeight+'px')}}
 measureShell();if(window.ResizeObserver){const observer=new ResizeObserver(measureShell);for(const el of [document.getElementById('siteShell'),document.getElementById('sectionTools')||document.getElementById('notch')])if(el)observer.observe(el)}window.addEventListener('resize',measureShell);

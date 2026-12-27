@@ -75,7 +75,7 @@ const SECURITY={
   'Cross-Origin-Opener-Policy':'same-origin'
 };
 // The page is a single file with inline script and style, so 'unsafe-inline' is required; everything else stays on this origin.
-const CSP="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
+const CSP="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-src https://tiagovf.substack.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 
 export function authenticated(req){
   if(!process.env.LIBRARY_PASSWORD||!process.env.SESSION_SECRET)return false;

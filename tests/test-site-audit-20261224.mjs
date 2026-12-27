@@ -58,10 +58,15 @@ test('the About page shows the portrait, both supervisors and every authored par
     const words=paragraph.replace(/[_*]/g,'').slice(0,40).trim();assert.equal(text.split(words).length,2,words);
   }
 });
-test('Subscribe sits before About in every menu and opens Substack in the same tab',()=>{
+test('Subscribe sits before About, with a same-tab fallback and one inert signup dialog',()=>{
   for(const file of ['dist/blog.html','dist/pages/about.html','dist/library.html']){
-    const nav=read(file).match(/<nav class="unified-nav"[\s\S]*?<\/nav>/)[0],items=[...nav.matchAll(/<a ([^>]*)>([^<]+)<\/a>/g)];
+    const html=read(file);
+    const nav=html.match(/<nav class="unified-nav"[\s\S]*?<\/nav>/)[0],items=[...nav.matchAll(/<a ([^>]*)>([^<]+)<\/a>/g)];
     assert.deepEqual(items.slice(-2).map(m=>m[2]),['Subscribe','About'],file);
     assert.match(items.at(-2)[1],/href="https:\/\/tiagovf\.substack\.com\/subscribe" target="_self"/);
+    const template=html.match(/<template id="subscribe-dialog-template">[\s\S]*?<\/template>/)?.[0];
+    assert.match(template??'',/<dialog id="subscribe-dialog" aria-labelledby="subscribe-title">/);
+    assert.match(template,/<iframe src="https:\/\/tiagovf\.substack\.com\/embed"/);
+    assert.doesNotMatch(html.replace(template,''),/https:\/\/tiagovf\.substack\.com\/embed/);
   }
 });

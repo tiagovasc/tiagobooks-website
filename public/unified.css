@@ -1298,3 +1298,65 @@ dialog.drawer.fades.open{opacity:1}
 .writing-site:has(.ss-form) main{min-height:calc(100vh - 120px)}
 /* Footer links are easier to hit with a thumb; they look the same. */
 @media(max-width:760px){.footer-links{row-gap:18px}.footer-links a{padding:9px 0;margin:-9px 0}}
+
+/* Newsletter signup dialog, shared by writing and Library pages. */
+  #subscribe-dialog {
+    width: min(460px, calc(100vw - 24px));
+    box-sizing: border-box;
+    max-height: calc(100dvh - 24px);
+    padding: 0;
+    border: 1px solid #735b36;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 24px 80px rgb(0 0 0 / 42%);
+  }
+  #subscribe-dialog::backdrop {
+    background: rgb(0 0 0 / 56%);
+    backdrop-filter: blur(4px);
+  }
+  .subscribe-dialog-heading {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: 146px;
+    box-sizing: border-box;
+    padding: 44px 24px 20px;
+    background:
+      linear-gradient(0deg, rgb(15 12 9 / 94%), rgb(15 12 9 / 18%)),
+      #241b14 url('/uploads/artwork/albert-bierstadt-sunset-in-the-yosemite-valley-1440.webp') center 53% / cover;
+    border-bottom: 2px solid #f5b810;
+    color: #fff;
+  }
+  .subscribe-dialog-heading h2 {
+    margin: 0;
+    font: 400 clamp(25px, 5vw, 35px)/1.12 Georgia, serif;
+    letter-spacing: -.025em;
+  }
+  .subscribe-dialog-heading h2:focus { outline: none; }
+  .subscribe-dialog-form { padding-inline: 8px; }
+  .subscribe-dialog-form iframe { border-radius: 0; }
+  #subscribe-dialog button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font: 24px/1 system-ui;
+    color: #fff;
+    background: rgb(15 12 9 / 76%);
+    border: 1px solid rgb(255 255 255 / 28%);
+    border-radius: 50%;
+  }
+  #subscribe-dialog button:hover { background: #231a12; }
+  .subscribe-dialog-form iframe {
+    display: block;
+    width: min(100%, 420px);
+    height: 320px;
+    margin-inline: auto;
+    border: 0;
+    background: white;
+  }
+  @media (max-width: 430px) {
+    .subscribe-dialog-form iframe { height: 360px; }
+  }
