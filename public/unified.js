@@ -21,6 +21,11 @@ if (subscribeTemplate && typeof HTMLDialogElement !== 'undefined') {
       if (inPhoneMenu) closeMore();
       if (!subscribeDialog) {
         subscribeDialog = subscribeTemplate.content.firstElementChild.cloneNode(true);
+        const form = subscribeDialog.querySelector('.subscribe-dialog-form');
+        const frame = document.createElement('iframe');
+        frame.title = 'Subscribe to Tiago Faleiro on Substack';
+        frame.src = form.dataset.embed;
+        form.append(frame);
         document.body.append(subscribeDialog);
         subscribeDialog.addEventListener('click', event => {
           if (event.target !== subscribeDialog) return;

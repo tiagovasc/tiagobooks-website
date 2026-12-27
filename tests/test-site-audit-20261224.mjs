@@ -66,7 +66,8 @@ test('Subscribe sits before About, with a same-tab fallback and one inert signup
     assert.match(items.at(-2)[1],/href="https:\/\/tiagovf\.substack\.com\/subscribe" target="_self"/);
     const template=html.match(/<template id="subscribe-dialog-template">[\s\S]*?<\/template>/)?.[0];
     assert.match(template??'',/<dialog id="subscribe-dialog" aria-labelledby="subscribe-title">/);
-    assert.match(template,/<iframe src="https:\/\/tiagovf\.substack\.com\/embed"/);
+    assert.match(template,/data-embed="https:\/\/tiagovf\.substack\.com\/embed"/);
+    assert.doesNotMatch(template,/<iframe\b/);
     assert.doesNotMatch(html.replace(template,''),/https:\/\/tiagovf\.substack\.com\/embed/);
   }
 });
